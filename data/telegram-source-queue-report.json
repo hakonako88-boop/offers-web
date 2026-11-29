@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-29T13:55:46.222Z",
+  "updatedAt": "2026-11-29T14:04:26.876Z",
   "summary": {
     "pending": 1082,
-    "needs_review": 79,
+    "needs_review": 78,
     "rejected": 355,
     "ignored": 368,
     "published": 169,
@@ -29,7 +29,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/99482",
       "resultUrl": "",
       "lastCheckedAt": "2026-11-29T13:43:34.025Z",
@@ -400,6 +400,19 @@
       "nextAttemptAt": ""
     },
     {
+      "id": "telegram-una-ganga:99469:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99469,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/una_ganga/99469",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-11-29T14:04:05.548Z",
+      "nextAttemptAt": "2026-11-29T14:24:26.876Z"
+    },
+    {
       "id": "telegram-una-ganga:99470:amazon:0",
       "source": "telegram-una-ganga",
       "messageId": 99470,
@@ -410,19 +423,6 @@
       "sourceUrl": "https://t.me/una_ganga/99470",
       "resultUrl": "",
       "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:99469:miravia:0",
-      "source": "telegram-una-ganga",
-      "messageId": 99469,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/una_ganga/99469",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-11-29T13:55:26.215Z",
       "nextAttemptAt": ""
     },
     {
@@ -911,13 +911,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99460,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99460",
       "resultUrl": "",
-      "lastCheckedAt": "2026-11-29T12:36:58.120Z",
-      "nextAttemptAt": "2026-11-29T13:57:16.907Z"
+      "lastCheckedAt": "2026-11-29T14:04:05.548Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:99459:amazon:0",
