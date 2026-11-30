@@ -1,14 +1,40 @@
 {
-  "updatedAt": "2026-11-30T23:13:14.749Z",
+  "updatedAt": "2026-11-30T23:23:49.614Z",
   "summary": {
-    "pending": 1224,
-    "ignored": 375,
-    "rejected": 382,
-    "published": 188,
+    "pending": 1222,
+    "ignored": 374,
+    "rejected": 384,
+    "published": 187,
     "duplicate": 36,
     "needs_review": 23
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:99655:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99655,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/99655",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-chollosdiario:46180:amazon:0",
+      "source": "telegram-chollosdiario",
+      "messageId": 46180,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/chollosdiario/46180",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:99654:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -809,7 +835,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/99621",
       "resultUrl": "",
       "lastCheckedAt": "2026-11-30T23:02:37.289Z",
@@ -887,7 +913,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/99619",
       "resultUrl": "",
       "lastCheckedAt": "2026-11-30T23:02:37.289Z",
@@ -1107,12 +1133,12 @@
       "messageId": 99613,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/99613",
       "resultUrl": "",
-      "lastCheckedAt": "2026-11-30T22:44:34.971Z",
-      "nextAttemptAt": "2026-11-30T23:04:52.415Z"
+      "lastCheckedAt": "2026-11-30T23:23:30.861Z",
+      "nextAttemptAt": "2026-12-01T00:03:49.614Z"
     },
     {
       "id": "telegram-una-ganga:99612:miravia:0",
@@ -1275,38 +1301,12 @@
       "source": "telegram-ofertos",
       "messageId": 46868,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/Ofertos/46868",
       "resultUrl": "",
-      "lastCheckedAt": "2026-11-30T21:55:01.453Z",
-      "nextAttemptAt": "2026-11-30T23:15:22.434Z"
-    },
-    {
-      "id": "telegram-brickclones:24220:aliexpress:0",
-      "source": "telegram-brickclones",
-      "messageId": 24220,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/BrickClones/24220",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-lacestadelacompra:39071:amazon:0",
-      "source": "telegram-lacestadelacompra",
-      "messageId": 39071,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/laCestadelaCompra/39071",
-      "resultUrl": "",
-      "lastCheckedAt": "",
+      "lastCheckedAt": "2026-11-30T23:23:30.861Z",
       "nextAttemptAt": ""
     }
   ]
