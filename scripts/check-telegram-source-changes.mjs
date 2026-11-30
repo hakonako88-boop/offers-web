@@ -254,7 +254,8 @@ async function writeOutput(name, value) {
 }
 
 export function sourceMessagesToQueue(source, messages, previousId, now = new Date()) {
-  if (Number.isSafeInteger(previousId)) return messages.filter(entry => entry.messageId > previousId);
+  if (Number.isSafeInteger(previousId)) return messages.filter(entry => entry.messageId > previousId ||
+    (source.singleProductOnly && primaryWithAlternative(entry) && Date.parse(entry.publishedAt)<=now.getTime() && Date.parse(entry.publishedAt)>=now.getTime()-2*3600000));
   // Only an explicitly configured new source may import a bounded recent
   // preview. Other channels still initialize without reposting their history.
   const hours = Math.min(24, Math.max(0, Number(source.initialLookbackHours) || 0));
@@ -265,6 +266,12 @@ export function sourceMessagesToQueue(source, messages, previousId, now = new Da
   }).slice(-30);
 }
 
+export function primaryWithAlternative(message) {
+  if(message.links?.length!==2 || message.links[0].store!==message.links[1].store)return false;
+  const main=message.text?.match(/\bEnlace:\s*(https?:\/\/\S+)/iu)?.[1];
+  const alt=message.text?.match(/\bAlternativa:\s*(https?:\/\/\S+)/iu)?.[1];
+  return main===message.links[0].url && alt===message.links[1].url;
+}
 export async function checkTelegramSources({ fetchImpl = fetch, now = new Date() } = {}) {
   const sourceConfig = await readJson(SOURCES_PATH, { channels: [] });
   const oldState = await readJson(STATE_PATH, { version: 1, channels: {} });
@@ -326,7 +333,8 @@ export async function checkTelegramSources({ fetchImpl = fetch, now = new Date()
           // Product-only sources still advance their checkpoint for channel
           // lists and self-promotion, but those posts never enter the queue.
           if (message.blocked || (source.productOnly && !message.links.length)) continue;
-          if (source.singleProductOnly && message.links.length !== 1) continue;
+          const links=source.singleProductOnly && primaryWithAlternative(message)?message.links.slice(0,1):message.links;
+          if (source.singleProductOnly && links.length !== 1) continue;
           if (!message.links.length) {
             const id = `${source.id}:${message.messageId}:ignored`;
             if (!queueItems.has(id)) queueItems.set(id, {
@@ -337,7 +345,7 @@ export async function checkTelegramSources({ fetchImpl = fetch, now = new Date()
               attempts: 0, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
             });
           }
-          message.links.forEach((link, linkIndex) => {
+          links.forEach((link, linkIndex) => {
             const id = `${source.id}:${message.messageId}:${link.store.toLowerCase()}:${linkIndex}`;
             if (!queueItems.has(id)) queueItems.set(id, {
               id, source: source.id, username, messageId: message.messageId, sourceUrl,
