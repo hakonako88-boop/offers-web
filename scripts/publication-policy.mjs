@@ -111,6 +111,10 @@ export function publicationAllowance({ store, offers = [], now = new Date(), byp
     };
   }
   const storeName = normalizedStore(store);
+  // One-day Madrid exception: keep pacing and quality checks, not daily quotas.
+  if (local.date === '2026-11-30' && !isNoloSource) {
+    return { allowed: true, remaining: 1, reason: 'slot-available', local, storeLimit: null, globalLimit: null };
+  }
   const sourceToday = today.filter((offer) => offer.communitySource === 'nolodejesescapar'
     || offer.source === 'nolodejesescapar');
   if (isNoloSource) {
