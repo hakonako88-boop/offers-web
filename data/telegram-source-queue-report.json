@@ -1,14 +1,40 @@
 {
-  "updatedAt": "2026-11-30T16:36:50.553Z",
+  "updatedAt": "2026-11-30T16:44:29.721Z",
   "summary": {
-    "pending": 1150,
-    "rejected": 367,
+    "pending": 1153,
     "ignored": 384,
     "published": 182,
+    "rejected": 365,
     "duplicate": 35,
     "needs_review": 33
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:99591:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99591,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/una_ganga/99591",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-11-30T16:44:08.709Z",
+      "nextAttemptAt": "2026-11-30T17:04:29.721Z"
+    },
+    {
+      "id": "telegram-lacestadelacompra:39070:amazon:0",
+      "source": "telegram-lacestadelacompra",
+      "messageId": 39070,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/laCestadelaCompra/39070",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-tiesometro:8171:aliexpress:0",
       "source": "telegram-tiesometro",
@@ -261,13 +287,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99579,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/99579",
       "resultUrl": "",
-      "lastCheckedAt": "2026-11-30T16:36:29.797Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-11-30T16:44:08.709Z",
+      "nextAttemptAt": "2026-11-30T17:04:29.721Z"
     },
     {
       "id": "telegram-lacestadelacompra:39068:amazon:0",
@@ -393,7 +419,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/99575",
       "resultUrl": "",
       "lastCheckedAt": "2026-11-30T16:04:07.611Z",
@@ -1281,32 +1307,6 @@
       "sourceUrl": "https://t.me/Ofertos/46829",
       "resultUrl": "",
       "lastCheckedAt": "2026-11-30T14:35:59.769Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-tiesometro:8168:aliexpress:0",
-      "source": "telegram-tiesometro",
-      "messageId": 8168,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/tiesometro/8168",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:99555:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 99555,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/una_ganga/99555",
-      "resultUrl": "",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
