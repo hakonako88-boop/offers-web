@@ -1,14 +1,40 @@
 {
-  "updatedAt": "2026-11-30T22:25:19.156Z",
+  "updatedAt": "2026-11-30T22:33:34.392Z",
   "summary": {
-    "pending": 1213,
+    "pending": 1210,
     "needs_review": 24,
-    "ignored": 376,
-    "rejected": 376,
+    "ignored": 377,
+    "rejected": 380,
     "published": 186,
     "duplicate": 36
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:99648:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99648,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "sourceUrl": "https://t.me/una_ganga/99648",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-una-ganga:99647:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99647,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/99647",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:99646:miravia:0",
       "source": "telegram-una-ganga",
@@ -1107,12 +1133,12 @@
       "messageId": 46860,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/Ofertos/46860",
       "resultUrl": "",
-      "lastCheckedAt": "2026-11-30T21:44:49.251Z",
-      "nextAttemptAt": "2026-11-30T22:25:17.029Z"
+      "lastCheckedAt": "2026-11-30T22:33:12.046Z",
+      "nextAttemptAt": "2026-11-30T23:53:34.392Z"
     },
     {
       "id": "telegram-ofertos:46860:miravia:0",
@@ -1262,51 +1288,25 @@
       "source": "telegram-una-ganga",
       "messageId": 99596,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99596",
       "resultUrl": "",
-      "lastCheckedAt": "2026-11-30T21:05:48.176Z",
-      "nextAttemptAt": "2026-11-30T22:26:08.747Z"
+      "lastCheckedAt": "2026-11-30T22:33:12.046Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:99595:miravia:0",
       "source": "telegram-una-ganga",
       "messageId": 99595,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99595",
       "resultUrl": "",
-      "lastCheckedAt": "2026-11-30T21:05:48.176Z",
-      "nextAttemptAt": "2026-11-30T22:26:08.747Z"
-    },
-    {
-      "id": "telegram-brickclones:24219:aliexpress:0",
-      "source": "telegram-brickclones",
-      "messageId": 24219,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/BrickClones/24219",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:99594:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 99594,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/una_ganga/99594",
-      "resultUrl": "",
-      "lastCheckedAt": "",
+      "lastCheckedAt": "2026-11-30T22:33:12.046Z",
       "nextAttemptAt": ""
     }
   ]
