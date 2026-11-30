@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-11-30T16:24:07.416Z",
+  "updatedAt": "2026-11-30T16:36:50.553Z",
   "summary": {
     "pending": 1150,
-    "ignored": 385,
-    "rejected": 368,
-    "published": 183,
+    "rejected": 367,
+    "ignored": 384,
+    "published": 182,
     "duplicate": 35,
     "needs_review": 33
   },
   "recent": [
+    {
+      "id": "telegram-tiesometro:8171:aliexpress:0",
+      "source": "telegram-tiesometro",
+      "messageId": 8171,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/tiesometro/8171",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:99590:amazon:0",
       "source": "telegram-una-ganga",
@@ -248,13 +261,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99579,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99579",
       "resultUrl": "",
-      "lastCheckedAt": "2026-11-30T15:03:25.334Z",
-      "nextAttemptAt": "2026-11-30T16:23:43.724Z"
+      "lastCheckedAt": "2026-11-30T16:36:29.797Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-lacestadelacompra:39068:amazon:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/99555",
       "resultUrl": "",
       "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:46827:miravia:0",
-      "source": "telegram-ofertos",
-      "messageId": 46827,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/Ofertos/46827",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-11-30T13:28:50.129Z",
       "nextAttemptAt": ""
     }
   ]
