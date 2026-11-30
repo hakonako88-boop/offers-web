@@ -177,6 +177,7 @@ export default async function OfferPage({ params }: OfferPageProps) {
               <span>{deal.priceCondition ? 'PRECIO CON CONDICIONES · DESDE' : deal.oldPrice > deal.price ? 'PRECIO DE OFERTA' : 'PRECIO LOCALIZADO'}</span>
               <strong>{money.format(deal.price)}</strong>
               {deal.priceCondition && <p role="note">{priceConditionSummary(deal.priceCondition)}</p>}
+              {deal.active && deal.coupon && <CouponCopy code={deal.coupon} discount={deal.couponDiscount} minimumSpend={deal.couponMinimumSpend} />}
               <dl className={styles.comparison}>
                 {deal.oldPrice > deal.price && <div><dt>Precio anterior anunciado</dt><dd><s>{money.format(deal.oldPrice)}</s></dd></div>}
                 {savings > 0 && <div><dt>Ahorro frente al anterior</dt><dd>{money.format(savings)} · {discount}%</dd></div>}
@@ -186,7 +187,6 @@ export default async function OfferPage({ params }: OfferPageProps) {
               {observations.length >= 2 && observations.at(-1)?.price === deal.price && <p>Frente al registro del {observations.at(-2)!.date}: {observations.at(-2)!.price === deal.price ? "sin cambio de precio" : `${observations.at(-2)!.price > deal.price ? "ha bajado" : "ha subido"} ${money.format(Math.abs(observations.at(-2)!.price - deal.price))}`}. Son precios publicados, no un mínimo histórico.</p>}
             </div>
             {deal.active ? <a className="offerCta" href={deal.affiliateUrl} target="_blank" rel="nofollow sponsored noreferrer">Ir a la oferta en {deal.store} <span aria-hidden="true">→</span></a> : <div className="expiredNotice"><b>Oferta finalizada</b><p>Este fue el último precio registrado. La tienda puede haber cambiado el precio o retirado el producto.</p></div>}
-            {deal.coupon && <CouponCopy code={deal.coupon} discount={deal.couponDiscount} minimumSpend={deal.couponMinimumSpend} />}
             {deal.coupon && Number(deal.couponMinimumSpend) > deal.price && <p>El mínimo de cesta es {money.format(deal.couponMinimumSpend!)}. Si la tienda cuenta el precio mostrado de {money.format(deal.price)} para ese mínimo, faltan {money.format(deal.couponMinimumSpend! - deal.price)} en artículos válidos. Comprueba el total antes de pagar.</p>}
             {deal.priceCondition && <details className="offerConditions"><summary>Condiciones completas de esta oferta</summary><p>{deal.priceCondition}</p></details>}
             <div className="offerShare"><span>¿Conoces a alguien a quien le interese?</span><div><a href={whatsappShareUrl} target="_blank" rel="noreferrer">Compartir por WhatsApp</a><a href={telegramShareUrl} target="_blank" rel="noreferrer">Enviar por Telegram</a></div></div>

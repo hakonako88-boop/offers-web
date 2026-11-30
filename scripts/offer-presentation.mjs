@@ -367,6 +367,7 @@ export function formatTelegramDealCard({
   const headline = `<b>${escapeCaptionField(trimAtWord(improveOfferTitle(title), 130), 220)}</b>\n${escapeCaptionField(kicker.split(' · ')[0], 80)} · #${escapeCaptionField(storeTag, 40)}${discountLabel}`;
   const priceBlock = [
     `💶 PRECIO OFERTA: <b>${escapeCaptionField(price, 60)}</b>`,
+    codes.length ? `\n${actionLine}\n` : '',
     previousPrice ? `↘️ Antes: <s>${escapeCaptionField(previousPrice, 60)}</s>` : '',
     savings ? `💰 <b>Te ahorras ${escapeCaptionField(savings, 60)}</b>` : '',
   ].filter(Boolean).join('\n');
@@ -375,7 +376,7 @@ export function formatTelegramDealCard({
   const render = (withDescription = true, withOptionalNote = true) => [
     headline,
     priceBlock,
-    codes.length || withOptionalNote ? actionLine : '',
+    !codes.length && withOptionalNote ? actionLine : '',
     withDescription && details ? `✨ ${escapeHtml(trimAtWord(details, 150))}` : '',
     withOptionalNote && codes.length && highlight ? `📌 ${escapeCaptionField(highlight,120)}` : '',
     `🔔 Sigue @aldiachollos · #Publi`,
