@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-11-30T05:13:43.356Z",
+  "updatedAt": "2026-11-30T05:22:36.451Z",
   "summary": {
     "pending": 1130,
-    "rejected": 362,
+    "rejected": 363,
     "published": 163,
     "ignored": 391,
     "needs_review": 52,
     "duplicate": 32
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:99544:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99544,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/99544",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:99543:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -534,13 +547,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99522,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99522",
       "resultUrl": "",
-      "lastCheckedAt": "2026-11-30T03:53:02.351Z",
-      "nextAttemptAt": "2026-11-30T05:13:23.637Z"
+      "lastCheckedAt": "2026-11-30T05:22:22.015Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-chollosdiario:46170:amazon:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/Ofertos/46806",
       "resultUrl": "",
       "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:99491:miravia:0",
-      "source": "telegram-una-ganga",
-      "messageId": 99491,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/una_ganga/99491",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-11-29T21:13:03.508Z",
       "nextAttemptAt": ""
     }
   ]
