@@ -1,0 +1,30 @@
+name: Cambiar anclado de GTA por Cyber Monday
+on: workflow_dispatch
+permissions: {}
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar canal y anclado, fijar el especial y retirar solo GTA
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          const chat_id='@aldiachollos', target=8831;
+          async function call(method,args={}) {
+            const res=await fetch('https://api.telegram.org/bot'+process.env.TOKEN+'/'+method,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id,...args})});
+            const data=await res.json(); if(!data.ok)throw Error(method+': '+data.description);return data.result;
+          }
+          const chat=await call('getChat');
+          if(chat.type!=='channel'||chat.username?.toLowerCase()!=='aldiachollos')throw Error('Canal incorrecto');
+          const old=chat.pinned_message;
+          const gta=old&&/\b(?:GTA\s*(?:VI|6)|Grand Theft Auto\s*(?:VI|6))\b/i.test([old.caption,old.text].join(' '));
+          console.log('Anterior:',old?.message_id,'GTA:',Boolean(gta));
+          const check=await fetch('https://t.me/s/aldiachollos/8831');
+          const block=(await check.text()).split('data-post="aldiachollos/8831"')[1]?.split('data-post=')[0];
+          if(!block||!block.includes('CYBER MONDAY'))throw Error('No se confirma el especial');
+          await call('pinChatMessage',{message_id:target,disable_notification:true});
+          if(gta && old.message_id!==target)await call('unpinChatMessage',{message_id:old.message_id});
+          if((await call('getChat')).pinned_message?.message_id!==target)throw Error('Anclado no confirmado');
+          console.log('Anclado confirmado:',target,'; GTA retirado:',Boolean(gta));
+          JS
