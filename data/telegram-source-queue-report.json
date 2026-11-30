@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-11-30T10:25:30.199Z",
+  "updatedAt": "2026-11-30T10:33:44.793Z",
   "summary": {
-    "pending": 1147,
-    "ignored": 401,
-    "rejected": 353,
+    "pending": 1146,
+    "rejected": 351,
     "published": 170,
+    "ignored": 400,
     "needs_review": 47,
     "duplicate": 34
   },
   "recent": [
+    {
+      "id": "telegram-ofertos:46846:aliexpress:0",
+      "source": "telegram-ofertos",
+      "messageId": 46846,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/Ofertos/46846",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:99566:amazon:0",
       "source": "telegram-una-ganga",
@@ -560,13 +573,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99553,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/99553",
       "resultUrl": "",
-      "lastCheckedAt": "2026-11-30T10:25:12.293Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-11-30T10:33:25.168Z",
+      "nextAttemptAt": "2026-11-30T10:53:44.793Z"
     },
     {
       "id": "telegram-una-ganga:99552:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/paramanitas/5364",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:99519:amazon:0",
-      "source": "telegram-una-ganga",
-      "messageId": 99519,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/una_ganga/99519",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
