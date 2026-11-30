@@ -1,0 +1,27 @@
+name: Aplicar fotos oficiales de Hogar y Tecnología
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  avatars:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar permisos y cambiar las fotos
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const api=async(method,body)=>{const form=body instanceof FormData;const r=await fetch('https://api.telegram.org/bot'+process.env.TOKEN+'/'+method,{method:'POST',headers:form?{}:{'Content-Type':'application/json'},body:form?body:JSON.stringify(body)});const d=await r.json();if(!d.ok)throw Error(d.description);return d.result};
+          const bot=await api('getMe',{});
+          for(const [chat_id,slug,title] of [[-1005786846040,'hogar','Chollos al Día | Hogar y Cocina'],[-1005998079160,'tecnologia','Chollos al Día | Móviles y Tecnología']]){
+            try{
+              const before=await api('getChat',{chat_id});if(before.title!==title||before.type!=='channel')throw Error('Destino no confirmado');
+              const member=await api('getChatMember',{chat_id,user_id:bot.id});console.log(slug,'publicar:',!!member.can_post_messages,'cambiar foto:',!!member.can_change_info);
+              if(!member.can_change_info)throw Error('Falta permiso para cambiar información');
+              const f=new FormData();f.set('chat_id',String(chat_id));f.set('photo',new Blob([fs.readFileSync('public/images/avatar-'+slug+'.png')],{type:'image/png'}),slug+'.png');
+              await api('setChatPhoto',f);const after=await api('getChat',{chat_id});if(!after.photo?.big_file_unique_id)throw Error('Foto sin verificar');console.log(slug,'foto confirmada');
+            }catch(e){console.error(slug,e.message);process.exitCode=1}
+          }
+          JS
