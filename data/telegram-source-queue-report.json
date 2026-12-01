@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-01T14:33:14.131Z",
+  "updatedAt": "2026-12-01T14:43:48.289Z",
   "summary": {
     "pending": 1261,
-    "rejected": 403,
+    "rejected": 404,
     "ignored": 358,
     "published": 179,
     "duplicate": 37,
     "needs_review": 23
   },
   "recent": [
+    {
+      "id": "telegram-tecnofertastop:61241:amazon:0",
+      "source": "telegram-tecnofertastop",
+      "messageId": 61241,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/tecnofertastop/61241",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:99711:amazon:0",
       "source": "telegram-una-ganga",
@@ -300,13 +313,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99701,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99701",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-01T13:14:42.374Z",
-      "nextAttemptAt": "2026-12-01T14:35:03.221Z"
+      "lastCheckedAt": "2026-12-01T14:43:27.130Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-ofertos:46911:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/una_ganga/99670",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:99669:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 99669,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/una_ganga/99669",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
