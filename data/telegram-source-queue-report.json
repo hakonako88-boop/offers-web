@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-01T06:12:53.641Z",
+  "updatedAt": "2026-12-01T06:23:21.280Z",
   "summary": {
-    "pending": 1217,
+    "pending": 1215,
     "ignored": 360,
-    "rejected": 397,
+    "rejected": 400,
     "published": 184,
     "duplicate": 36,
     "needs_review": 23
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:99676:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99676,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/99676",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:99675:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -770,7 +783,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/99639",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-01T05:02:45.745Z",
@@ -794,13 +807,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99638,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99638",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-01T04:52:55.021Z",
-      "nextAttemptAt": "2026-12-01T06:13:25.101Z"
+      "lastCheckedAt": "2026-12-01T06:22:57.154Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-gangashogar:73431:amazon:0",
@@ -835,7 +848,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/99636",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-01T05:42:47.594Z",
@@ -963,26 +976,26 @@
       "source": "telegram-una-ganga",
       "messageId": 99628,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99628",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-01T04:52:55.021Z",
-      "nextAttemptAt": "2026-12-01T06:13:25.101Z"
+      "lastCheckedAt": "2026-12-01T06:22:57.154Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:99626:miravia:0",
       "source": "telegram-una-ganga",
       "messageId": 99626,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99626",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-01T04:52:55.021Z",
-      "nextAttemptAt": "2026-12-01T06:13:25.101Z"
+      "lastCheckedAt": "2026-12-01T06:22:57.154Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:99627:aliexpress:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/99616",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-01T05:13:50.508Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:46877:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 46877,
-      "store": "Amazon",
-      "status": "published",
-      "attempts": 0,
-      "reason": "Oferta verificada y publicada con la afiliación de ChollosAlDía",
-      "sourceUrl": "https://t.me/Ofertos/46877",
-      "resultUrl": "https://www.amazon.es/dp/B0DXQ27X44?tag=chollos00a-21&linkCode=osi&th=1&psc=1",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
