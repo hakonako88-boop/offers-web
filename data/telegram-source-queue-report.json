@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-01T09:24:10.753Z",
+  "updatedAt": "2026-12-01T09:33:47.333Z",
   "summary": {
-    "pending": 1229,
-    "rejected": 402,
+    "pending": 1228,
+    "rejected": 403,
     "ignored": 354,
     "published": 185,
     "duplicate": 37,
     "needs_review": 23
   },
   "recent": [
+    {
+      "id": "telegram-chollosdiario:46183:amazon:0",
+      "source": "telegram-chollosdiario",
+      "messageId": 46183,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/chollosdiario/46183",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:99687:amazon:0",
       "source": "telegram-una-ganga",
@@ -1171,13 +1184,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99639,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99639",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-01T08:03:32.035Z",
-      "nextAttemptAt": "2026-12-01T09:23:55.329Z"
+      "lastCheckedAt": "2026-12-01T09:33:29.469Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-chollosdiario:46179:amazon:0",
@@ -1197,13 +1210,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99638,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99638",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-01T08:03:32.035Z",
-      "nextAttemptAt": "2026-12-01T09:23:55.329Z"
+      "lastCheckedAt": "2026-12-01T09:33:29.469Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-gangashogar:73431:amazon:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/99634",
       "resultUrl": "",
       "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:99632:miravia:0",
-      "source": "telegram-una-ganga",
-      "messageId": 99632,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/una_ganga/99632",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-01T07:09:33.887Z",
       "nextAttemptAt": ""
     }
   ]
