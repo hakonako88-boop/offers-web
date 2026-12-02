@@ -1,14 +1,40 @@
 {
-  "updatedAt": "2026-12-02T12:44:12.339Z",
+  "updatedAt": "2026-12-02T12:55:00.467Z",
   "summary": {
     "pending": 1352,
-    "rejected": 422,
+    "rejected": 424,
     "published": 171,
     "ignored": 344,
     "duplicate": 39,
     "needs_review": 23
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:99830:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99830,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/99830",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-una-ganga:99829:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99829,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/una_ganga/99829",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-02T12:54:42.363Z",
+      "nextAttemptAt": "2026-12-02T13:15:00.467Z"
+    },
     {
       "id": "telegram-una-ganga:99828:amazon:0",
       "source": "telegram-una-ganga",
@@ -81,7 +107,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/99825",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-02T12:14:20.418Z",
@@ -417,13 +443,13 @@
       "source": "telegram-ofertos",
       "messageId": 46958,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/Ofertos/46958",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-02T11:30:39.383Z",
-      "nextAttemptAt": "2026-12-02T12:51:00.507Z"
+      "lastCheckedAt": "2026-12-02T12:54:42.363Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-ofertos:46957:aliexpress:0",
@@ -989,13 +1015,13 @@
       "source": "telegram-ofertos",
       "messageId": 46940,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/Ofertos/46940",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-02T11:30:39.383Z",
-      "nextAttemptAt": "2026-12-02T12:51:00.507Z"
+      "lastCheckedAt": "2026-12-02T12:54:42.363Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:99805:amazon:0",
@@ -1279,32 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/una_ganga/99786",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:99785:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 99785,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/una_ganga/99785",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-tiesometro:8181:aliexpress:0",
-      "source": "telegram-tiesometro",
-      "messageId": 8181,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/tiesometro/8181",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
