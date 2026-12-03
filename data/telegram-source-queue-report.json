@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-03T16:45:28.876Z",
+  "updatedAt": "2026-12-03T16:56:04.369Z",
   "summary": {
     "pending": 1457,
     "published": 168,
     "ignored": 346,
-    "rejected": 417,
+    "rejected": 418,
     "duplicate": 41,
     "needs_review": 28
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:99940:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99940,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/99940",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:99939:miravia:0",
       "source": "telegram-una-ganga",
@@ -94,7 +107,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/99935",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-03T16:15:15.298Z",
@@ -392,12 +405,12 @@
       "messageId": 99925,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/una_ganga/99925",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-03T16:08:18.893Z",
-      "nextAttemptAt": "2026-12-03T16:48:40.232Z"
+      "lastCheckedAt": "2026-12-03T16:55:42.466Z",
+      "nextAttemptAt": "2026-12-03T18:16:04.369Z"
     },
     {
       "id": "telegram-lacestadelacompra:39096:amazon:0",
@@ -690,13 +703,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99917,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99917",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-03T15:25:48.084Z",
-      "nextAttemptAt": "2026-12-03T16:46:10.407Z"
+      "lastCheckedAt": "2026-12-03T16:55:42.466Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-ofertos:47023:amazon:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/99904",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-03T13:27:05.086Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-brickclones:24257:aliexpress:0",
-      "source": "telegram-brickclones",
-      "messageId": 24257,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/BrickClones/24257",
-      "resultUrl": "",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
