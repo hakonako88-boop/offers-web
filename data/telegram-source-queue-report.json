@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-03T19:16:14.708Z",
+  "updatedAt": "2026-12-03T19:25:40.239Z",
   "summary": {
     "pending": 1473,
-    "ignored": 346,
-    "rejected": 420,
+    "ignored": 347,
+    "rejected": 418,
     "published": 165,
     "duplicate": 41,
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:99950:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99950,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/99950",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-errores-de-precio:15852:ignored",
       "source": "telegram-errores-de-precio",
@@ -547,13 +560,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99939,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/99939",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-03T19:15:52.618Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-03T19:25:20.546Z",
+      "nextAttemptAt": "2026-12-03T19:45:40.239Z"
     },
     {
       "id": "telegram-una-ganga:99938:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/tiesometro/8197",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47020:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47020,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47020",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
