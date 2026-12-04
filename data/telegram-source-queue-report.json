@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T10:24:52.977Z",
+  "updatedAt": "2026-12-04T10:35:43.288Z",
   "summary": {
     "pending": 1526,
     "rejected": 411,
@@ -9,6 +9,19 @@
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-ofertos:47069:amazon:0",
+      "source": "telegram-ofertos",
+      "messageId": 47069,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/Ofertos/47069",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:99989:amazon:0",
       "source": "telegram-una-ganga",
@@ -521,13 +534,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99977,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/99977",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-04T09:05:04.244Z",
-      "nextAttemptAt": "2026-12-04T10:25:25.887Z"
+      "lastCheckedAt": "2026-12-04T10:35:20.321Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-ofertas-supermercados-es:2181:ignored",
@@ -614,7 +627,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/Ofertos/47057",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-04T10:15:02.136Z",
@@ -627,7 +640,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/Ofertos/47057",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-04T10:15:02.136Z",
@@ -1285,19 +1298,6 @@
     },
     {
       "id": "telegram-paramanitas:5396:amazon:5",
-      "source": "telegram-paramanitas",
-      "messageId": 5396,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/paramanitas/5396",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-paramanitas:5396:amazon:4",
       "source": "telegram-paramanitas",
       "messageId": 5396,
       "store": "Amazon",
