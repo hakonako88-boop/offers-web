@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-04T04:44:15.475Z",
+  "updatedAt": "2026-12-04T04:54:24.165Z",
   "summary": {
-    "pending": 1502,
-    "ignored": 355,
-    "rejected": 413,
+    "pending": 1504,
+    "rejected": 412,
+    "ignored": 354,
     "published": 162,
     "duplicate": 41,
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:99966:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 99966,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/99966",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:99965:amazon:0",
       "source": "telegram-una-ganga",
@@ -131,13 +144,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99956,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/99956",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-04T04:43:57.336Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-04T04:54:06.529Z",
+      "nextAttemptAt": "2026-12-04T05:14:24.165Z"
     },
     {
       "id": "telegram-chollosdiario:46211:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/una_ganga/99936",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-errores-de-precio:15851:ignored",
-      "source": "telegram-errores-de-precio",
-      "messageId": 15851,
-      "store": "Otra",
-      "status": "ignored",
-      "attempts": 0,
-      "reason": "Sin enlace compatible de Amazon, AliExpress o Miravia",
-      "sourceUrl": "https://t.me/erroresde_precio/15851",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
