@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-04T21:55:00.621Z",
+  "updatedAt": "2026-12-04T22:03:46.322Z",
   "summary": {
-    "pending": 1591,
+    "pending": 1592,
     "published": 159,
     "rejected": 400,
     "ignored": 370,
@@ -9,6 +9,19 @@
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-tiesometro:8214:aliexpress:0",
+      "source": "telegram-tiesometro",
+      "messageId": 8214,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/tiesometro/8214",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-chollosdiario:46220:amazon:0",
       "source": "telegram-chollosdiario",
@@ -600,12 +613,12 @@
       "messageId": 100028,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/100028",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-04T21:34:16.838Z",
-      "nextAttemptAt": "2026-12-04T21:54:34.018Z"
+      "lastCheckedAt": "2026-12-04T22:03:30.310Z",
+      "nextAttemptAt": "2026-12-04T22:43:46.322Z"
     },
     {
       "id": "telegram-tecnofertastop:61296:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/paramanitas/5400",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:100006:ignored",
-      "source": "telegram-una-ganga",
-      "messageId": 100006,
-      "store": "Otra",
-      "status": "ignored",
-      "attempts": 0,
-      "reason": "Sin enlace compatible de Amazon, AliExpress o Miravia",
-      "sourceUrl": "https://t.me/una_ganga/100006",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
