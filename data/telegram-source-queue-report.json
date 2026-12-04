@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-04T15:26:00.673Z",
+  "updatedAt": "2026-12-04T15:33:50.661Z",
   "summary": {
-    "pending": 1533,
-    "ignored": 364,
-    "rejected": 414,
+    "pending": 1535,
+    "rejected": 412,
+    "ignored": 360,
     "published": 156,
     "duplicate": 41,
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-chollosdiario:46216:amazon:0",
+      "source": "telegram-chollosdiario",
+      "messageId": 46216,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/chollosdiario/46216",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100012:amazon:0",
       "source": "telegram-una-ganga",
@@ -365,13 +378,13 @@
       "source": "telegram-una-ganga",
       "messageId": 99998,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/99998",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-04T15:25:45.464Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-04T15:33:31.777Z",
+      "nextAttemptAt": "2026-12-04T15:53:50.661Z"
     },
     {
       "id": "telegram-una-ganga:99997:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/tecnofertastop/61280",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:99975:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 99975,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/una_ganga/99975",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
