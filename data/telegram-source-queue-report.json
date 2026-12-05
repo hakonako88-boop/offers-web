@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-05T18:44:58.893Z",
+  "updatedAt": "2026-12-05T18:54:18.504Z",
   "summary": {
-    "pending": 1645,
+    "pending": 1644,
     "ignored": 365,
     "published": 157,
     "duplicate": 44,
@@ -9,6 +9,19 @@
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-errores-de-precio:15856:ignored",
+      "source": "telegram-errores-de-precio",
+      "messageId": 15856,
+      "store": "Otra",
+      "status": "ignored",
+      "attempts": 0,
+      "reason": "Sin enlace compatible de Amazon, AliExpress o Miravia",
+      "sourceUrl": "https://t.me/erroresde_precio/15856",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-tiesometro:8223:aliexpress:0",
       "source": "telegram-tiesometro",
@@ -198,7 +211,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/100101",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-05T18:13:49.131Z",
@@ -432,7 +445,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/100093",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-05T18:33:28.844Z",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/BrickClones/24289",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-lacestadelacompra:39108:amazon:0",
-      "source": "telegram-lacestadelacompra",
-      "messageId": 39108,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/laCestadelaCompra/39108",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
