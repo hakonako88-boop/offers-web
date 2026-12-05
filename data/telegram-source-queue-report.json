@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-05T20:16:03.028Z",
+  "updatedAt": "2026-12-05T20:23:57.775Z",
   "summary": {
     "pending": 1653,
-    "ignored": 363,
     "published": 158,
-    "rejected": 407,
+    "rejected": 408,
+    "ignored": 362,
     "duplicate": 43,
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100109:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100109,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100109",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100108:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -391,13 +404,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100101,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100101",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-05T18:58:54.063Z",
-      "nextAttemptAt": "2026-12-05T20:19:12.026Z"
+      "lastCheckedAt": "2026-12-05T20:23:39.066Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-ofertos:47132:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-05T15:12:16.344Z",
       "nextAttemptAt": "2026-12-05T15:54:51.535Z"
-    },
-    {
-      "id": "telegram-ofertos:47112:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47112,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47112",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
