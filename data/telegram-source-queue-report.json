@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-05T13:28:02.683Z",
+  "updatedAt": "2026-12-05T13:34:49.529Z",
   "summary": {
-    "pending": 1634,
-    "ignored": 370,
-    "rejected": 397,
+    "pending": 1636,
+    "rejected": 396,
+    "ignored": 369,
     "published": 161,
     "duplicate": 43,
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-chollosdiario:46225:amazon:0",
+      "source": "telegram-chollosdiario",
+      "messageId": 46225,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/chollosdiario/46225",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100084:amazon:0",
       "source": "telegram-una-ganga",
@@ -339,13 +352,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100076,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/100076",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-05T13:27:44.475Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-05T13:34:32.872Z",
+      "nextAttemptAt": "2026-12-05T13:54:49.529Z"
     },
     {
       "id": "telegram-ofertos:47119:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/una_ganga/100043",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-chollosdiario:46221:amazon:0",
-      "source": "telegram-chollosdiario",
-      "messageId": 46221,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/chollosdiario/46221",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
