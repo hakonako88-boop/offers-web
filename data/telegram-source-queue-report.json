@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-05T00:03:16.288Z",
+  "updatedAt": "2026-12-05T00:13:48.578Z",
   "summary": {
-    "pending": 1595,
-    "ignored": 371,
+    "pending": 1594,
+    "ignored": 372,
     "published": 158,
-    "rejected": 400,
+    "rejected": 401,
     "duplicate": 41,
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100045:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100045,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/una_ganga/100045",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-tiesometro:8217:aliexpress:0",
       "source": "telegram-tiesometro",
@@ -729,13 +742,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100028,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100028",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-04T22:45:03.164Z",
-      "nextAttemptAt": "2026-12-05T00:05:20.860Z"
+      "lastCheckedAt": "2026-12-05T00:13:30.132Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-tecnofertastop:61296:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-04T17:02:34.760Z",
       "nextAttemptAt": "2026-12-04T17:26:36.235Z"
-    },
-    {
-      "id": "telegram-chollosdiario:46216:amazon:0",
-      "source": "telegram-chollosdiario",
-      "messageId": 46216,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/chollosdiario/46216",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
