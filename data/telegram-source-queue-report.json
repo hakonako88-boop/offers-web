@@ -1,14 +1,40 @@
 {
-  "updatedAt": "2026-12-05T07:13:45.259Z",
+  "updatedAt": "2026-12-05T07:24:05.088Z",
   "summary": {
-    "pending": 1607,
-    "duplicate": 41,
-    "ignored": 375,
-    "rejected": 401,
+    "pending": 1608,
+    "ignored": 374,
+    "rejected": 402,
     "published": 155,
+    "duplicate": 40,
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-tiesometro:8220:aliexpress:0",
+      "source": "telegram-tiesometro",
+      "messageId": 8220,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/tiesometro/8220",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-una-ganga:100066:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100066,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100066",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100065:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -235,13 +261,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100050,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100050",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-05T05:52:58.799Z",
-      "nextAttemptAt": "2026-12-05T07:13:12.558Z"
+      "lastCheckedAt": "2026-12-05T07:23:47.934Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-chollosdiario:46222:amazon:0",
@@ -1281,32 +1307,6 @@
       "sourceUrl": "https://t.me/Ofertos/47088",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-04T19:03:30.515Z",
-      "nextAttemptAt": "2026-12-04T19:25:07.550Z"
-    },
-    {
-      "id": "telegram-ofertos:47087:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47087,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47087",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47086:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47086,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47086",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-04T19:03:32.059Z",
       "nextAttemptAt": "2026-12-04T19:25:07.550Z"
     }
   ]
