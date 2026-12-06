@@ -14,6 +14,11 @@ test('varied emoji labels only claim a price drop when both prices support it', 
  for(const input of inputs) assert.doesNotMatch(telegramOfferOpening({...input,price:40,previousPrice:20}),/Bajada de precio|Ahora por menos/);
 });
 
+test('never describes a one-cent saving as a price drop', () => {
+ const titles=Array.from({length:100},(_,i)=>`Funda Nintendo Switch modelo ${i}`);
+ for(const title of titles) assert.doesNotMatch(telegramOfferOpening({title,store:'Amazon',price:'10,50 €',previousPrice:'10,51 €'}),/Bajada de precio|Ahora por menos/);
+});
+
 test('caption has a single price and a distinct copyable coupon block',()=>{
  const caption=formatTelegramDealCard({title:'Robot aspirador de prueba',store:'AliExpress',price:'199,99 €',previousPrice:'299,99 €',savings:'100,00 €',coupon:'AHORRA20',discount:33});
  assert.equal(caption.split('199,99 €').length-1,1);

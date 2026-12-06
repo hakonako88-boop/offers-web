@@ -25,6 +25,13 @@ test('scores a complete useful discounted offer above catalogue filler', () => {
   assert.ok(filler.score < good.score);
 });
 
+test('selected source does not publish an insignificant advertised saving', () => {
+  const offer = { communitySource: 'nolodejesescapar', title: 'Funda Nintendo Switch con cremallera', price: 10.50, previousPrice: 10.51, image: '/tg/funda.jpg', url: 'https://example.com/product' };
+  assert.equal(offerQuality(offer).publishable, false);
+  assert.equal(offerQuality({ ...offer, previousPrice: 20 }).publishable, true);
+  assert.equal(offerQuality({ ...offer, previousPrice: null }).publishable, true);
+});
+
 test('caps an expensive offer whose reference price is implausible', () => {
   const result = offerQuality({ title: 'Tablet Samsung profesional', price: '614,17 €', previousPrice: '1546,95 €', image: '/tg/tablet.jpg', url: 'https://example.com/tablet', date: Math.floor(Date.now() / 1000) });
   assert.equal(result.publishable, false);

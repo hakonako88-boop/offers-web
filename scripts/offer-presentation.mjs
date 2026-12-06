@@ -283,7 +283,7 @@ export function telegramOfferOpening({title='',store='',coupon='',discount=0,pri
   const current = amount(price);
   const previous = amount(previousPrice);
   const labels = ['🔥 Chollo', '🛍️ Oferta', '💚 Un buen hallazgo', '👀 Oferta para tu radar'];
-  if (Number.isFinite(current) && current > 0 && Number.isFinite(previous) && previous > current) {
+  if (Number.isFinite(current) && current > 0 && Number.isFinite(previous) && previous > current && previous - current >= 0.5 && (previous - current) / previous >= 0.01) {
     labels.push('📉 Bajada de precio', '💸 Ahora por menos');
   }
   if (Number(discount) >= 30 && previous > current && current > 0) labels.push('⚡ Ofertón');

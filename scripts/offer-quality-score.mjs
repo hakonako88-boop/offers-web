@@ -44,6 +44,6 @@ export function offerQuality(offer = {}) {
   return {
     score, breakdown, discount, saving,
     level: score >= 80 ? 'excelente' : score >= 70 ? 'buena' : score >= 50 ? 'revisar' : 'descartar',
-    publishable: selectedSource ? Boolean(complete && !suspiciousReference) : score >= 70 && !suspiciousReference && meaningfulSaving(offer) && interest >= 0,
+    publishable: selectedSource ? Boolean(complete && !suspiciousReference && meaningfulSaving(offer)) : score >= 70 && !suspiciousReference && meaningfulSaving(offer) && interest >= 0,
   };
 }
