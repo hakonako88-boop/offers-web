@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-06T08:23:50.536Z",
+  "updatedAt": "2026-12-06T08:33:46.193Z",
   "summary": {
     "pending": 1699,
     "duplicate": 39,
     "published": 155,
     "ignored": 376,
-    "rejected": 400,
+    "rejected": 401,
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-ofertos:47149:amazon:0",
+      "source": "telegram-ofertos",
+      "messageId": 47149,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/Ofertos/47149",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-paramanitas:5416:amazon:0",
       "source": "telegram-paramanitas",
@@ -393,7 +406,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/100137",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-06T07:13:07.410Z",
@@ -508,13 +521,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100128,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100128",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-06T07:03:51.867Z",
-      "nextAttemptAt": "2026-12-06T08:24:10.838Z"
+      "lastCheckedAt": "2026-12-06T08:33:30.767Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:100127:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/Ofertos/47140",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-lacestadelacompra:39114:amazon:0",
-      "source": "telegram-lacestadelacompra",
-      "messageId": 39114,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/laCestadelaCompra/39114",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
