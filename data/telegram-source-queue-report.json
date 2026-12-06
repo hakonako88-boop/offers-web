@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-06T07:52:44.111Z",
+  "updatedAt": "2026-12-06T08:03:16.410Z",
   "summary": {
-    "pending": 1683,
-    "duplicate": 40,
+    "pending": 1679,
     "published": 157,
     "rejected": 402,
-    "ignored": 371,
+    "ignored": 376,
+    "duplicate": 39,
     "needs_review": 30
   },
   "recent": [
+    {
+      "id": "telegram-errores-de-precio:15857:ignored",
+      "source": "telegram-errores-de-precio",
+      "messageId": 15857,
+      "store": "Otra",
+      "status": "ignored",
+      "attempts": 0,
+      "reason": "Sin enlace compatible de Amazon, AliExpress o Miravia",
+      "sourceUrl": "https://t.me/erroresde_precio/15857",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-tiesometro:8226:aliexpress:0",
       "source": "telegram-tiesometro",
@@ -29,7 +42,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/100143",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-06T07:42:45.996Z",
@@ -146,7 +159,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/100134",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-06T07:42:45.996Z",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/Ofertos/47128",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-paramanitas:5410:amazon:0",
-      "source": "telegram-paramanitas",
-      "messageId": 5410,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/paramanitas/5410",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
