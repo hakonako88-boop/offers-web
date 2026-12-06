@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-06T18:23:49.673Z",
+  "updatedAt": "2026-12-06T18:34:22.462Z",
   "summary": {
     "pending": 1722,
     "published": 151,
     "needs_review": 25,
-    "rejected": 417,
+    "rejected": 418,
     "ignored": 381,
     "duplicate": 26
   },
   "recent": [
+    {
+      "id": "telegram-ofertos:47171:amazon:0",
+      "source": "telegram-ofertos",
+      "messageId": 47171,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/Ofertos/47171",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100176:amazon:0",
       "source": "telegram-una-ganga",
@@ -677,13 +690,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100168,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100168",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-06T17:05:00.201Z",
-      "nextAttemptAt": "2026-12-06T18:25:24.221Z"
+      "lastCheckedAt": "2026-12-06T18:34:03.078Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:100167:aliexpress:0",
@@ -1293,19 +1306,6 @@
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/Ofertos/47155",
       "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47153:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47153,
-      "store": "Amazon",
-      "status": "published",
-      "attempts": 0,
-      "reason": "Publicada automáticamente en Telegram y la web",
-      "sourceUrl": "https://t.me/Ofertos/47153",
-      "resultUrl": "https://www.amazon.es/dp/B08NGGTMHZ?tag=chollos00a-21",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
