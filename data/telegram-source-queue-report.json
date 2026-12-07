@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-07T20:12:33.351Z",
+  "updatedAt": "2026-12-07T20:17:39.391Z",
   "summary": {
     "pending": 1868,
-    "ignored": 401,
+    "ignored": 400,
     "published": 147,
-    "rejected": 413,
+    "rejected": 414,
     "duplicate": 27,
     "needs_review": 13
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100257:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100257,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/una_ganga/100257",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-tiesometro:8238:aliexpress:0",
       "source": "telegram-tiesometro",
@@ -820,13 +833,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100241,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100241",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-07T18:54:30.907Z",
-      "nextAttemptAt": "2026-12-07T20:14:45.663Z"
+      "lastCheckedAt": "2026-12-07T20:17:23.247Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-lacestadelacompra:39141:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47219:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47219,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47219",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-07T15:12:55.606Z",
-      "nextAttemptAt": "2026-12-07T15:59:23.298Z"
     }
   ]
 }
