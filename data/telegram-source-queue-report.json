@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-07T05:13:34.597Z",
+  "updatedAt": "2026-12-07T05:23:26.039Z",
   "summary": {
     "pending": 1776,
-    "rejected": 414,
+    "rejected": 415,
     "published": 150,
     "ignored": 391,
     "duplicate": 26,
     "needs_review": 19
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100209:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100209,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100209",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100208:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -313,13 +326,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100192,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100192",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-07T03:53:23.619Z",
-      "nextAttemptAt": "2026-12-07T05:13:41.971Z"
+      "lastCheckedAt": "2026-12-07T05:23:07.644Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-tecnofertastop:61323:aliexpress:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/chollosdiario/46235",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-errores-de-precio:15859:aliexpress:7",
-      "source": "telegram-errores-de-precio",
-      "messageId": 15859,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/erroresde_precio/15859",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
