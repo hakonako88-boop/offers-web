@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-07T13:15:43.622Z",
+  "updatedAt": "2026-12-07T13:25:21.176Z",
   "summary": {
     "pending": 1837,
-    "rejected": 414,
-    "published": 151,
-    "ignored": 390,
+    "rejected": 413,
     "duplicate": 29,
+    "ignored": 389,
+    "published": 151,
     "needs_review": 19
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100237:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100237,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100237",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100236:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -114,6 +127,19 @@
       "nextAttemptAt": "2026-12-07T13:47:02.727Z"
     },
     {
+      "id": "telegram-ofertos:47225:amazon:0",
+      "source": "telegram-ofertos",
+      "messageId": 47225,
+      "store": "Amazon",
+      "status": "published",
+      "attempts": 0,
+      "reason": "Oferta verificada y publicada con la afiliación de ChollosAlDía",
+      "sourceUrl": "https://t.me/Ofertos/47225",
+      "resultUrl": "https://www.amazon.es/dp/B0G5113DT4?tag=chollos00a-21&linkCode=osi&th=1&psc=1",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
       "id": "telegram-ofertos:47227:amazon:0",
       "source": "telegram-ofertos",
       "messageId": 47227,
@@ -136,19 +162,6 @@
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/Ofertos/47226",
       "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47225:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47225,
-      "store": "Amazon",
-      "status": "published",
-      "attempts": 0,
-      "reason": "Oferta verificada y publicada con la afiliación de ChollosAlDía",
-      "sourceUrl": "https://t.me/Ofertos/47225",
-      "resultUrl": "https://www.amazon.es/dp/B0G5113DT4?tag=chollos00a-21&linkCode=osi&th=1&psc=1",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
     },
@@ -678,12 +691,12 @@
       "messageId": 47203,
       "store": "Amazon",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "attempts": 2,
+      "reason": "Ningún resultado superó la verificación de producto y oferta (2/3)",
       "sourceUrl": "https://t.me/Ofertos/47203",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-07T09:12:50.420Z",
-      "nextAttemptAt": "2026-12-07T09:34:59.653Z"
+      "lastCheckedAt": "2026-12-07T13:22:31.549Z",
+      "nextAttemptAt": "2026-12-07T14:05:21.176Z"
     },
     {
       "id": "telegram-ofertos:47200:amazon:0",
@@ -692,7 +705,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceUrl": "https://t.me/Ofertos/47200",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -717,12 +730,12 @@
       "messageId": 47198,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/Ofertos/47198",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-07T12:35:00.050Z",
-      "nextAttemptAt": "2026-12-07T13:15:17.726Z"
+      "lastCheckedAt": "2026-12-07T13:25:03.942Z",
+      "nextAttemptAt": "2026-12-07T14:45:21.176Z"
     },
     {
       "id": "telegram-ofertos:47199:amazon:0",
@@ -1249,11 +1262,11 @@
       "source": "telegram-tecnofertastop",
       "messageId": 61325,
       "store": "Amazon",
-      "status": "pending",
+      "status": "published",
       "attempts": 0,
-      "reason": "Producto localizado; pendiente de selección para publicar",
+      "reason": "Oferta verificada y publicada con la afiliación de ChollosAlDía",
       "sourceUrl": "https://t.me/tecnofertastop/61325",
-      "resultUrl": "",
+      "resultUrl": "https://www.amazon.es/dp/B0GJ3NLJWJ?tag=chollos00a-21&linkCode=osi&th=1&psc=1",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
     },
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-07T12:14:45.237Z",
       "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-tecnofertastop:61324:amazon:0",
-      "source": "telegram-tecnofertastop",
-      "messageId": 61324,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/tecnofertastop/61324",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-07T07:02:14.638Z",
-      "nextAttemptAt": "2026-12-07T07:29:02.694Z"
     }
   ]
 }
