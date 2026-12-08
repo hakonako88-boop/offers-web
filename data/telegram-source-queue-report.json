@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-08T13:15:24.404Z",
+  "updatedAt": "2026-12-08T13:25:45.874Z",
   "summary": {
-    "pending": 1938,
-    "rejected": 408,
+    "pending": 1937,
     "ignored": 411,
-    "published": 142,
+    "published": 143,
     "duplicate": 27,
+    "rejected": 408,
     "needs_review": 13
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100314:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100314,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100314",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-chollosdiario:46255:amazon:0",
       "source": "telegram-chollosdiario",
@@ -197,12 +210,12 @@
       "messageId": 100307,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/una_ganga/100307",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-08T12:34:57.586Z",
-      "nextAttemptAt": "2026-12-08T13:15:14.327Z"
+      "lastCheckedAt": "2026-12-08T13:25:24.256Z",
+      "nextAttemptAt": "2026-12-08T14:45:45.874Z"
     },
     {
       "id": "telegram-paramanitas:5435:amazon:0",
@@ -730,12 +743,12 @@
       "messageId": 47271,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/Ofertos/47271",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-08T12:43:49.672Z",
-      "nextAttemptAt": "2026-12-08T13:24:04.886Z"
+      "lastCheckedAt": "2026-12-08T13:25:24.256Z",
+      "nextAttemptAt": "2026-12-08T14:45:45.874Z"
     },
     {
       "id": "telegram-ofertos:47271:miravia:0",
@@ -743,12 +756,12 @@
       "messageId": 47271,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/Ofertos/47271",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-08T12:43:49.672Z",
-      "nextAttemptAt": "2026-12-08T13:24:04.886Z"
+      "lastCheckedAt": "2026-12-08T13:25:24.256Z",
+      "nextAttemptAt": "2026-12-08T14:45:45.874Z"
     },
     {
       "id": "telegram-ofertos:47269:aliexpress:0",
@@ -1015,13 +1028,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100293,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100293",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-08T12:04:43.195Z",
-      "nextAttemptAt": "2026-12-08T13:24:59.849Z"
+      "lastCheckedAt": "2026-12-08T13:25:24.256Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:100292:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/chollosdiario/46251",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:100273:amazon:0",
-      "source": "telegram-una-ganga",
-      "messageId": 100273,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/una_ganga/100273",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
