@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-08T00:14:09.389Z",
+  "updatedAt": "2026-12-08T00:24:35.841Z",
   "summary": {
-    "pending": 1890,
-    "rejected": 416,
+    "pending": 1889,
     "published": 147,
+    "rejected": 416,
     "duplicate": 29,
-    "ignored": 396,
+    "ignored": 397,
     "needs_review": 13
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100270:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100270,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100270",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100269:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -131,13 +144,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100262,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100262",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-07T23:02:57.792Z",
-      "nextAttemptAt": "2026-12-08T00:23:16.877Z"
+      "lastCheckedAt": "2026-12-08T00:24:14.108Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:100261:amazon:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/100241",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-07T20:17:23.247Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-lacestadelacompra:39141:amazon:0",
-      "source": "telegram-lacestadelacompra",
-      "messageId": 39141,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/laCestadelaCompra/39141",
-      "resultUrl": "",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
