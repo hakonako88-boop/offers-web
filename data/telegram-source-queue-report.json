@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-08T03:14:03.578Z",
+  "updatedAt": "2026-12-08T03:23:41.535Z",
   "summary": {
     "pending": 1895,
     "duplicate": 27,
-    "rejected": 415,
+    "rejected": 416,
     "ignored": 399,
     "published": 146,
     "needs_review": 13
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100279:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100279,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100279",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100278:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -261,13 +274,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100262,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100262",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-08T01:52:50.263Z",
-      "nextAttemptAt": "2026-12-08T03:13:04.031Z"
+      "lastCheckedAt": "2026-12-08T03:23:24.222Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:100261:amazon:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/100244",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-07T21:27:04.349Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-chollosdiario:46245:amazon:0",
-      "source": "telegram-chollosdiario",
-      "messageId": 46245,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/chollosdiario/46245",
-      "resultUrl": "",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
