@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-10T16:24:50.453Z",
+  "updatedAt": "2026-12-10T16:34:05.956Z",
   "summary": {
     "pending": 2102,
     "ignored": 447,
-    "rejected": 368,
+    "rejected": 369,
     "published": 138,
     "needs_review": 12,
     "duplicate": 35
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100504:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100504,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100504",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100503:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -222,13 +235,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100495,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100495",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-10T15:03:38.075Z",
-      "nextAttemptAt": "2026-12-10T16:23:55.854Z"
+      "lastCheckedAt": "2026-12-10T16:33:47.055Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-brickclones:24381:aliexpress:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/100471",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-10T13:25:02.109Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47391:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47391,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47391",
-      "resultUrl": "",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
