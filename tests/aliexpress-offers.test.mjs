@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { offerReplyMarkup } from '../scripts/offer-presentation.mjs';
 import {
   createAliExpressSignature,
   formatAliExpressCaption,
@@ -8,6 +9,27 @@ import {
   normalizeAliExpressProduct,
   topicsForAliExpressRun,
 } from '../scripts/aliexpress-offers.mjs';
+
+const inconsistentDiscountProduct = {
+  product_id: 123456,
+  product_title: 'Auriculares inalámbricos',
+  product_main_image_url: 'https://images.example/product.jpg',
+  promotion_link: 'https://s.click.aliexpress.com/e/example',
+  target_original_price: '100.00',
+  target_sale_price: '50.00',
+  discount: '90%',
+  lastest_volume: 250,
+};
+
+test('never advertises a larger discount than the given prices support', () => {
+  const offer = normalizeAliExpressProduct(inconsistentDiscountProduct, 'Tecnología', ['auriculares']);
+  assert.equal(offer.discount, 50);
+});
+
+test('does not select a below-threshold offer based on an exaggerated percentage', () => {
+  const offer = normalizeAliExpressProduct({ ...inconsistentDiscountProduct, target_sale_price: '80.00' }, 'Tecnología', ['auriculares']);
+  assert.equal(offer, null);
+});
 
 test('signs AliExpress API parameters in canonical order', () => {
   const signature = createAliExpressSignature({
@@ -50,7 +72,9 @@ test('keeps only discounted AliExpress products with an affiliate link', () => {
   assert.match(formatAliExpressTelegramCaption(offer), /PRECIO OFERTA/);
   assert.match(formatAliExpressTelegramCaption(offer), /ESOFERTA10/);
   assert.match(formatAliExpressTelegramCaption(offer), /250\+ pedidos recientes/);
-  assert.match(formatAliExpressTelegramCaption(offer), /🛒 <b>Ver en AliExpress<\/b>/);
+  const buttons = offerReplyMarkup(offer).inline_keyboard.flat();
+  assert.equal(buttons.find((button) => button.url)?.url, 'https://s.click.aliexpress.com/e/example');
+  assert.equal(buttons.find((button) => button.text === '🎟️ COPIAR CUPÓN')?.copy_text?.text, 'ESOFERTA10');
   assert.doesNotMatch(formatAliExpressTelegramCaption(offer), /Categoría/);
 });
 

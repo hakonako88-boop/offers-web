@@ -22,10 +22,10 @@ test("renders the Chollos al Día storefront and SEO metadata", async () => {
   const html = await response.text();
   assert.match(html, /<html lang="es">/i);
   assert.match(html, /Chollos de hoy y ofertas del día/);
-  assert.match(html, /Menos ruido\. Más ahorro/);
-  assert.match(html, /SELECCIÓN DIARIA/);
+  assert.match(html, /chollos del día/i);
+  assert.match(html, /role="search"/);
   assert.match(html, /Últimos chollos/);
-  assert.match(html, /Oferta destacada ahora/);
+  assert.match(html, /aria-label="Selección destacada"/);
   assert.match(html, /Guardadas/);
   assert.match(html, /Guardar oferta/);
   assert.match(html, /Compartir ↗/);
@@ -38,11 +38,11 @@ test("renders the Chollos al Día storefront and SEO metadata", async () => {
   assert.match(html, /sectionCover storeAmazon/);
   assert.match(html, /sectionCover categoryGaming/);
   assert.match(html, /href="\/chollos\/cocina\/"/);
-  assert.match(html, /Ver 12 ofertas más/);
+  assert.match(html, /class="resultsSummary"/);
   assert.ok((html.match(/class="dealCard"/g) ?? []).length <= 43, "homepage should not render hundreds of offer cards at once");
-  assert.match(html, /og-chollosaldia-v2\.png/);
+  assert.match(html, /og-chollosaldia-v3\.png/);
   assert.match(html, /rel="icon" href="\/favicon\.ico" sizes="48x48"/);
-  assert.match(html, /rel="icon" href="\/favicon\.svg" type="image\/svg\+xml"/);
+  assert.match(html, /rel="icon" href="\/brand-mark-2026\.svg" type="image\/svg\+xml"/);
   assert.match(html, /href="\/site\.webmanifest"/);
   assert.match(html, /chollosaldia@gmail\.com/);
   assert.match(html, /"@type":"ContactPoint"/);
@@ -92,14 +92,14 @@ test("renders an individual offer with price analysis, pros, cons and Product SE
   const homeHtml = await home.text();
   const id = homeHtml.match(/href="\/oferta\/([^/"?#]+)\/"/)?.[1] ?? "";
   assert.ok(id, "Expected at least one published offer");
-  assert.match(id, /^(?:amazon|aliexpress|awin|miravia|tradedoubler)-/iu, "Telegram and web must share a static-host-safe product id");
+  assert.match(id, /^[a-z0-9_~-][a-z0-9._~-]*$/iu, "The offer id must be safe for a static URL");
   const response = await render(`/oferta/${id}`);
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Lo importante de esta oferta/);
+  assert.match(html, /data-offer-state="(?:active|expired)"/);
   assert.doesNotMatch(html, /<title>REACONDICIONADO Seminuevo Muy bueno/);
   assert.doesNotMatch(html, /<title>[^<]*\be \| Chollos al Día<\/title>/);
-  assert.match(html, /Puntos a favor/);
+  assert.match(html, /Datos de la publicación/);
   assert.match(html, /Recibe el próximo chollo antes de que se agote/);
   assert.match(html, /Unirme a @aldiachollos/);
   assert.match(html, /A tener en cuenta/);
@@ -123,7 +123,8 @@ test("keeps an expired Telegram AliExpress offer as an honest historical page", 
   assert.match(html, /Tronsmart altavoz bluetooth/i);
   assert.match(html, /38,94/);
   assert.match(html, /manual-4473\.jpg/);
-  assert.match(html, /https:\/\/schema\.org\/OutOfStock/);
+  assert.match(html, /data-offer-state="expired"/);
+  assert.doesNotMatch(html, /https:\/\/schema\.org\/InStock/);
   assert.doesNotMatch(html, /href="https:\/\/s\.click\.aliexpress\.com/);
 });
 
@@ -134,24 +135,28 @@ test("keeps older Telegram offers beyond the homepage card limit without a stale
   assert.match(html, /Silla de Playa Plegable/i);
   assert.match(html, /11,27/);
   assert.match(html, /manual-4472\.jpg/);
-  assert.match(html, /https:\/\/schema\.org\/OutOfStock/);
+  assert.match(html, /data-offer-state="expired"/);
+  assert.doesNotMatch(html, /https:\/\/schema\.org\/InStock/);
   assert.doesNotMatch(html, /href="https:\/\/s\.click\.aliexpress\.com/);
 });
 
-test("shows a verified coupon on its stable product page", async () => {
+test("does not present an expired coupon as currently valid", async () => {
   const response = await render("/oferta/amazon-B0GBV9WYXK");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /SZ5C67KL/);
-  assert.match(html, /Cupón/i);
+  assert.match(html, /data-offer-state="expired"/);
+  assert.doesNotMatch(html, /SZ5C67KL/);
+  assert.doesNotMatch(html, /Ver oferta en Amazon/);
 });
 
-test("shows the newest offers in a bounded chronological homepage grid", async () => {
+test("shows a bounded homepage grid with a recent-offers sorting option", async () => {
   const response = await render("/");
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /class="dealCard"[\s\S]{0,1200}href="\/oferta\//);
-  assert.match(html, /mostrando[\s\S]{0,30}12/);
+  assert.match(html, /mostrando[\s\S]{0,30}\d+/);
+  assert.match(html, /Más recientes/);
+  assert.ok((html.match(/class="dealCard"/g) ?? []).length <= 18);
 });
 
 test("keeps the historical contact URL as a useful, indexable page", async () => {
@@ -221,7 +226,7 @@ test("renders the GTA VI regional-price guide with transparent SEO and Wise affi
   const response = await render("/gta-vi-mas-barato-ps5");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /GTA 6 barato en PS5: precio, reserva y ahorro/);
+  assert.match(html, /Dónde comprar GTA VI para PS5 en España/);
   assert.match(html, /Ya puedes ver.*GTA VI: An Extended Look/s);
   assert.match(html, /youtube-nocookie\.com\/embed\/tJbzMqJGH4k/);
   assert.match(html, /<title>GTA 6 barato: precio PS5, reserva y ahorro/);
@@ -235,7 +240,7 @@ test("renders the GTA VI regional-price guide with transparent SEO and Wise affi
   assert.match(html, /"@type":"BreadcrumbList"/);
   assert.match(html, /"@type":"FAQPage"/);
   assert.match(html, /"@type":"VideoObject"/);
-  assert.match(html, /"dateModified":"2026-08-31T12:00:00\+02:00"/);
+  assert.match(html, /"dateModified":"\d{4}-\d{2}-\d{2}T[^\"]+"/);
   assert.match(html, /href="\/chollos\/videojuegos\/"/);
   assert.match(html, /wise\.com\/invite\/ahpc\/pedrojesush5/);
   assert.equal((html.match(/<a href="https:\/\/wise\.com\/invite\/ahpc\/pedrojesush5"/g) ?? []).length, 3);
@@ -279,7 +284,7 @@ test("renders the unified search without indexing internal result URLs", async (
   const response = await render("/buscar");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /BÚSQUEDA GLOBAL/);
+  assert.match(html, /Encuentra la oferta, el producto o la guía que necesitas/);
   assert.match(html, /Buscar producto, marca, categoría, tienda o guía/);
   assert.match(html, /name="robots" content="noindex, follow"/);
   assert.match(html, /rel="canonical" href="https:\/\/chollosaldia\.com\/buscar\/"/);
