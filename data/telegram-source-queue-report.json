@@ -1,14 +1,40 @@
 {
-  "updatedAt": "2026-12-10T11:18:31.843Z",
+  "updatedAt": "2026-12-10T11:24:39.816Z",
   "summary": {
-    "pending": 2085,
-    "ignored": 447,
+    "pending": 2086,
     "rejected": 378,
+    "ignored": 445,
     "duplicate": 34,
     "published": 132,
     "needs_review": 12
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100485:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100485,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100485",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-una-ganga:100484:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100484,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100484",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100483:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -94,7 +120,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 1,
-      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/Ofertos/47405",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-10T11:01:51.495Z",
@@ -133,7 +159,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 1,
-      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/Ofertos/47404",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-10T11:01:52.292Z",
@@ -237,7 +263,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/Ofertos/47400",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-10T10:44:10.355Z",
@@ -794,13 +820,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100465,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100465",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-10T10:03:18.112Z",
-      "nextAttemptAt": "2026-12-10T11:23:35.856Z"
+      "lastCheckedAt": "2026-12-10T11:24:17.627Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:100464:amazon:0",
@@ -1281,32 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/100433",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-10T05:52:36.754Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-tiesometro:8256:aliexpress:0",
-      "source": "telegram-tiesometro",
-      "messageId": 8256,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/tiesometro/8256",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:100431:miravia:0",
-      "source": "telegram-una-ganga",
-      "messageId": 100431,
-      "store": "Miravia",
-      "status": "published",
-      "attempts": 0,
-      "reason": "Oferta verificada y publicada con la afiliación de ChollosAlDía",
-      "sourceUrl": "https://t.me/una_ganga/100431",
-      "resultUrl": "https://www.awin1.com/cread.php?awinmid=37168&awinaffid=2023977&ued=https%3A%2F%2Fwww.miravia.es%2Fp%2Fi1374822376539680-s6188128322033184.html",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
