@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-10T18:34:55.748Z",
+  "updatedAt": "2026-12-10T18:43:54.717Z",
   "summary": {
     "pending": 2099,
-    "ignored": 464,
     "rejected": 350,
+    "ignored": 462,
     "published": 139,
     "needs_review": 12,
     "duplicate": 38
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100511:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100511,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/una_ganga/100511",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-10T18:43:33.579Z",
+      "nextAttemptAt": "2026-12-10T19:03:54.717Z"
+    },
     {
       "id": "telegram-paramanitas:5454:aliexpress:0",
       "source": "telegram-paramanitas",
@@ -417,13 +430,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100502,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100502",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-10T17:15:31.354Z",
-      "nextAttemptAt": "2026-12-10T18:35:52.884Z"
+      "lastCheckedAt": "2026-12-10T18:43:33.579Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-chollosdiario:46275:amazon:0",
@@ -471,7 +484,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/100499",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-10T18:03:05.028Z",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/tecnofertastop/61363",
       "resultUrl": "https://www.amazon.es/dp/B0FPNH326D?tag=chollos00a-21&linkCode=osi&th=1&psc=1",
       "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47398:miravia:0",
-      "source": "telegram-ofertos",
-      "messageId": 47398,
-      "store": "Miravia",
-      "status": "published",
-      "attempts": 2,
-      "reason": "Oferta verificada y publicada con la afiliación de ChollosAlDía",
-      "sourceUrl": "https://t.me/Ofertos/47398",
-      "resultUrl": "https://www.awin1.com/cread.php?awinmid=37168&awinaffid=2023977&ued=https%3A%2F%2Fwww.miravia.es%2Fp%2Fi1374649302152583-s6187571780101511.html",
-      "lastCheckedAt": "2026-12-10T10:32:30.108Z",
       "nextAttemptAt": ""
     }
   ]
