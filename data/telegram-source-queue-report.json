@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-10T11:24:39.816Z",
+  "updatedAt": "2026-12-10T11:34:02.902Z",
   "summary": {
-    "pending": 2086,
-    "rejected": 378,
+    "pending": 2087,
+    "rejected": 377,
     "ignored": 445,
     "duplicate": 34,
     "published": 132,
     "needs_review": 12
   },
   "recent": [
+    {
+      "id": "telegram-chollosdiario:46273:amazon:0",
+      "source": "telegram-chollosdiario",
+      "messageId": 46273,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/chollosdiario/46273",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100485:amazon:0",
       "source": "telegram-una-ganga",
@@ -262,12 +275,12 @@
       "messageId": 47400,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/Ofertos/47400",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-10T10:44:10.355Z",
-      "nextAttemptAt": "2026-12-10T11:24:31.898Z"
+      "lastCheckedAt": "2026-12-10T11:33:45.742Z",
+      "nextAttemptAt": "2026-12-10T12:54:02.902Z"
     },
     {
       "id": "telegram-ofertos:47399:amazon:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/100435",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-10T06:42:45.035Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:100433:miravia:0",
-      "source": "telegram-una-ganga",
-      "messageId": 100433,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/una_ganga/100433",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-10T05:52:36.754Z",
       "nextAttemptAt": ""
     }
   ]
