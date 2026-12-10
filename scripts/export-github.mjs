@@ -133,19 +133,34 @@ const historicalIds = [...new Set(storedOffers
   .map((offer) => publicDealId(offer.chollometroId || offer.source_product_id || offer.message_id || ""))
   .filter((id) => id && !offerIds.includes(id)))];
 let historicalOfferCount = 0;
+const exportedOfferIds = new Set(offerIds);
 // Render in small parallel batches: this keeps GitHub Actions fast while
 // avoiding an unbounded burst of in-process requests and file writes.
 for (let offset = 0; offset < historicalIds.length; offset += 12) {
   const results = await Promise.all(historicalIds.slice(offset, offset + 12).map(renderHistoricalOffer));
   historicalOfferCount += results.filter(Boolean).length;
+  results.forEach((rendered, index) => {
+    if (rendered) exportedOfferIds.add(historicalIds[offset + index]);
+  });
 }
 // Preserve links already shared by Telegram before product ids became the
 // canonical offer URL. Search engines and older channel buttons are redirected
 // to the same real product page instead of landing on a 404.
+const legacyDestinations = new Map();
 for (const offer of storedOffers) {
+  if (offer.source === "removed") continue;
   const legacyId = String(offer.message_id || "").trim();
   const stableId = publicDealId(offer.chollometroId || offer.source_product_id || "");
-  if (!legacyId || !stableId || legacyId === stableId || !offerIds.includes(stableId)) continue;
+  if (!legacyId || !stableId || legacyId === stableId) continue;
+  const destinations = legacyDestinations.get(legacyId) || new Set();
+  destinations.add(stableId);
+  legacyDestinations.set(legacyId, destinations);
+}
+for (const [legacyId, destinations] of legacyDestinations) {
+  if (destinations.size !== 1 || exportedOfferIds.has(legacyId)) continue;
+  const [stableId] = destinations;
+  if (!exportedOfferIds.has(stableId)) continue;
+  if (process.env.EXPORT_HISTORICAL_TELEGRAM_REDIRECTS === "false" && !offerIds.includes(stableId)) continue;
   await writeRedirect(`oferta/${encodeURIComponent(legacyId)}`, `/oferta/${encodeURIComponent(stableId)}/`);
 }
 // Only high-value comparisons are submitted in sitemap.xml. Render the rest
