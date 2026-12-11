@@ -98,6 +98,8 @@ jobs:
         run: npm run test:storefront
       - name: Compilar y exportar la web pública
         if: steps.source.outputs.needed == 'true'
+        env:
+          EXPORT_HISTORICAL_TELEGRAM_REDIRECTS: ${{ vars.EXPORT_HISTORICAL_TELEGRAM_REDIRECTS || 'true' }}
         run: npm run build:github
       - name: Rechazar una compilación si ya existe contenido más reciente
         if: steps.source.outputs.needed == 'true'

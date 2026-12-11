@@ -20,16 +20,20 @@ function publicDealId(value) {
   return String(value || "").trim().replace(/[^a-z0-9._~-]+/giu, "-").replace(/^-+|-+$/gu, "");
 }
 
-async function render(route, destination) {
+async function render(route, destination, expectedOfferId = "") {
   let response = await worker.fetch(new Request(`https://chollosaldia.com${route}`, { headers: { accept: "text/html" } }), { ASSETS: assets }, context);
   if (response.status >= 300 && response.status < 400 && response.headers.get("location")) {
     const redirectedUrl = new URL(response.headers.get("location"), `https://chollosaldia.com${route}`);
     response = await worker.fetch(new Request(redirectedUrl, { headers: { accept: "text/html" } }), { ASSETS: assets }, context);
   }
   if (!response.ok) throw new Error(`No se pudo exportar ${route}: ${response.status}`);
+  const html = await response.text();
+  if (expectedOfferId && !html.includes(`data-offer-id="${expectedOfferId}"`)) {
+    throw new Error(`La ficha exportada no coincide con la oferta solicitada: ${route}`);
+  }
   const target = path.join(output, destination);
   await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, await response.text(), "utf8");
+  await writeFile(target, html, "utf8");
 }
 
 /**
@@ -49,6 +53,9 @@ async function renderHistoricalOffer(id) {
   if (!response.ok) return false;
   const html = await response.text();
   if (html.includes("Esta oferta ya no está disponible") || html.includes("Oferta no encontrada")) return false;
+  // A legacy message id can collide with another product's canonical id.
+  // A successful HTTP response alone does not prove it is the requested item.
+  if (!html.includes(`data-offer-id="${id}"`)) return false;
   const target = path.join(output, "oferta", encodedId, "index.html");
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, html, "utf8");
@@ -119,7 +126,7 @@ const offerIds = [...new Set([...sitemap.matchAll(/<loc>https:\/\/chollosaldia\.
   .filter(Boolean))];
 for (const id of offerIds) {
   const encodedId = encodeURIComponent(id);
-  await render(`/oferta/${encodedId}`, `oferta/${encodedId}/index.html`);
+  await render(`/oferta/${encodedId}`, `oferta/${encodedId}/index.html`, id);
 }
 
 // Keep every previously published, reconstructable offer URL available. The

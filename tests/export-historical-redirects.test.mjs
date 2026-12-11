@@ -18,7 +18,10 @@ test('preserves old Telegram links only for the correct exported offer', (t) => 
       if (p === '/sitemap.xml') return new Response('<loc>https://chollosaldia.com/oferta/active/</loc>');
       if (p === '/productos-manifest.json') return Response.json({products: []});
       if (p === '/oferta/missing') return new Response('Not found', {status: 404});
-      return new Response('<html><body>Real page: ' + p + '</body></html>');
+      if (p === '/oferta/active' && process.env.TEST_ACTIVE_COLLISION === 'true') return new Response('<article data-offer-id="different-product">Wrong product</article>');
+      if (p === '/oferta/collision') return new Response('<article data-offer-id="different-product">Wrong product</article>');
+      const id = p.startsWith('/oferta/') ? p.slice('/oferta/'.length) : '';
+      return new Response('<html><body><article data-offer-id="' + id + '">Real page: ' + p + '</article></body></html>');
     }};
   `);
   fs.writeFileSync(path.join(dir, 'data', 'offers.json'), JSON.stringify([
@@ -29,6 +32,7 @@ test('preserves old Telegram links only for the correct exported offer', (t) => 
     {message_id: 602, source_product_id: '600'},
     {message_id: 700, source_product_id: 'active'},
     {message_id: 700, source_product_id: 'aliexpress:3256812511037916'},
+    {message_id: 800, source_product_id: 'collision'},
   ]));
   execFileSync(process.execPath, [path.resolve('scripts/export-github.mjs')], { cwd: dir, stdio: 'pipe' });
   const read = (id) => fs.readFileSync(path.join(dir, 'out-github', 'oferta', id, 'index.html'), 'utf8');
@@ -38,9 +42,13 @@ test('preserves old Telegram links only for the correct exported offer', (t) => 
   assert.equal(fs.existsSync(path.join(dir, 'out-github', 'oferta', '4001', 'index.html')), false);
   assert.match(read('600'), /Real page: \/oferta\/600/);
   assert.equal(fs.existsSync(path.join(dir, 'out-github', 'oferta', '700', 'index.html')), false);
+  assert.equal(fs.existsSync(path.join(dir, 'out-github', 'oferta', '800', 'index.html')), false, 'a page for another product must not become a redirect target');
   execFileSync(process.execPath, [path.resolve('scripts/export-github.mjs')], {
     cwd: dir, stdio: 'pipe', env: { ...process.env, EXPORT_HISTORICAL_TELEGRAM_REDIRECTS: 'false' },
   });
   assert.equal(fs.existsSync(path.join(dir, 'out-github', 'oferta', '4473', 'index.html')), false);
   assert.match(read('4000'), /url=\/oferta\/active\//);
+  assert.throws(() => execFileSync(process.execPath, [path.resolve('scripts/export-github.mjs')], {
+    cwd: dir, stdio: 'pipe', env: { ...process.env, TEST_ACTIVE_COLLISION: 'true' },
+  }), (error) => /La ficha exportada no coincide/.test(String(error.stderr)));
 });
