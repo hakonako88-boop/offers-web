@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-11T14:43:44.111Z",
+  "updatedAt": "2026-12-11T14:54:08.490Z",
   "summary": {
-    "pending": 2184,
-    "rejected": 352,
+    "pending": 2181,
+    "rejected": 353,
     "published": 141,
     "duplicate": 39,
-    "ignored": 462,
+    "ignored": 463,
     "needs_review": 7
   },
   "recent": [
@@ -287,13 +287,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100565,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100565",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-11T13:24:29.023Z",
-      "nextAttemptAt": "2026-12-11T14:44:51.914Z"
+      "lastCheckedAt": "2026-12-11T14:53:48.611Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-chollosdiario:46284:amazon:0",
@@ -379,12 +379,12 @@
       "messageId": 100562,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/una_ganga/100562",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-11T14:03:17.390Z",
-      "nextAttemptAt": "2026-12-11T14:43:38.823Z"
+      "lastCheckedAt": "2026-12-11T14:53:48.611Z",
+      "nextAttemptAt": "2026-12-11T16:14:08.490Z"
     },
     {
       "id": "telegram-ofertos:47466:amazon:0",
@@ -777,19 +777,6 @@
       "nextAttemptAt": ""
     },
     {
-      "id": "telegram-ofertos:47449:miravia:0",
-      "source": "telegram-ofertos",
-      "messageId": 47449,
-      "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
-      "sourceUrl": "https://t.me/Ofertos/47449",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-11T13:24:29.023Z",
-      "nextAttemptAt": "2026-12-11T14:44:51.914Z"
-    },
-    {
       "id": "telegram-ofertos:47447:miravia:0",
       "source": "telegram-ofertos",
       "messageId": 47447,
@@ -800,6 +787,19 @@
       "sourceUrl": "https://t.me/Ofertos/47447",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-11T14:43:26.460Z",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-ofertos:47449:miravia:0",
+      "source": "telegram-ofertos",
+      "messageId": 47449,
+      "store": "Miravia",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "sourceUrl": "https://t.me/Ofertos/47449",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-11T14:53:48.611Z",
       "nextAttemptAt": ""
     },
     {
