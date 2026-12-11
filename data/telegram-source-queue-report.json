@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-11T12:14:14.030Z",
+  "updatedAt": "2026-12-11T12:23:37.479Z",
   "summary": {
-    "pending": 2184,
-    "needs_review": 9,
-    "ignored": 461,
-    "rejected": 351,
+    "pending": 2183,
+    "ignored": 464,
+    "rejected": 350,
+    "needs_review": 8,
     "published": 139,
     "duplicate": 41
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100567:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100567,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100567",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100566:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -42,7 +55,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/100565",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-11T12:03:03.670Z",
@@ -400,6 +413,19 @@
       "nextAttemptAt": ""
     },
     {
+      "id": "telegram-una-ganga:100557:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100557,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/una_ganga/100557",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-11T12:23:20.484Z",
+      "nextAttemptAt": "2026-12-11T12:43:37.479Z"
+    },
+    {
       "id": "telegram-una-ganga:100558:amazon:0",
       "source": "telegram-una-ganga",
       "messageId": 100558,
@@ -410,19 +436,6 @@
       "sourceUrl": "https://t.me/una_ganga/100558",
       "resultUrl": "",
       "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:100557:miravia:0",
-      "source": "telegram-una-ganga",
-      "messageId": 100557,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/una_ganga/100557",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-11T12:13:50.483Z",
       "nextAttemptAt": ""
     },
     {
@@ -536,7 +549,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/Ofertos/47449",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-11T12:03:03.670Z",
@@ -548,12 +561,12 @@
       "messageId": 47447,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/Ofertos/47447",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-11T11:54:05.815Z",
-      "nextAttemptAt": "2026-12-11T12:14:22.264Z"
+      "lastCheckedAt": "2026-12-11T12:23:20.484Z",
+      "nextAttemptAt": "2026-12-11T13:03:37.479Z"
     },
     {
       "id": "telegram-ofertos:47448:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/una_ganga/100527",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-tiesometro:8269:aliexpress:0",
-      "source": "telegram-tiesometro",
-      "messageId": 8269,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/tiesometro/8269",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
