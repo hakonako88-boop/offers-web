@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-11T15:34:56.252Z",
+  "updatedAt": "2026-12-11T15:44:13.639Z",
   "summary": {
     "pending": 2179,
-    "ignored": 464,
+    "ignored": 463,
     "published": 143,
-    "rejected": 349,
+    "rejected": 350,
     "duplicate": 38,
     "needs_review": 7
   },
   "recent": [
+    {
+      "id": "telegram-chollosdiario:46286:amazon:0",
+      "source": "telegram-chollosdiario",
+      "messageId": 46286,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/chollosdiario/46286",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-tiesometro:8275:aliexpress:0",
       "source": "telegram-tiesometro",
@@ -276,7 +289,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/100568",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-11T14:23:48.060Z",
@@ -625,13 +638,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100559,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100559",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-11T14:14:11.443Z",
-      "nextAttemptAt": "2026-12-11T15:34:29.464Z"
+      "lastCheckedAt": "2026-12-11T15:43:53.177Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-ofertos:47457:amazon:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/100547",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-11T12:13:50.483Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-brickclones:24390:aliexpress:0",
-      "source": "telegram-brickclones",
-      "messageId": 24390,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/BrickClones/24390",
-      "resultUrl": "",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
