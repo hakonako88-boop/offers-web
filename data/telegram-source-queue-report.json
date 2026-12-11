@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-11T00:13:17.811Z",
+  "updatedAt": "2026-12-11T00:23:47.311Z",
   "summary": {
     "pending": 2136,
-    "published": 140,
     "ignored": 462,
-    "rejected": 349,
+    "rejected": 350,
+    "published": 139,
     "needs_review": 12,
     "duplicate": 38
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100528:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100528,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100528",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100527:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -470,12 +483,12 @@
       "messageId": 100517,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/100517",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-10T23:53:13.635Z",
-      "nextAttemptAt": "2026-12-11T00:13:32.365Z"
+      "lastCheckedAt": "2026-12-11T00:23:27.067Z",
+      "nextAttemptAt": "2026-12-11T01:03:47.311Z"
     },
     {
       "id": "telegram-ofertos:47439:amazon:0",
@@ -794,13 +807,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100511,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100511",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-10T22:53:31.787Z",
-      "nextAttemptAt": "2026-12-11T00:13:49.437Z"
+      "lastCheckedAt": "2026-12-11T00:23:27.067Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-paramanitas:5454:aliexpress:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/100498",
       "resultUrl": "",
       "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:100497:miravia:0",
-      "source": "telegram-una-ganga",
-      "messageId": 100497,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/una_ganga/100497",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-10T20:03:03.753Z",
       "nextAttemptAt": ""
     }
   ]
