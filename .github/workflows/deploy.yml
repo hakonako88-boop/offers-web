@@ -1,4 +1,6 @@
 name: Publicar ChollosAlDía
+env:
+  OFFER_EXTENDED_TITLES: ${{ vars.OFFER_EXTENDED_TITLES || 'true' }}
 
 on:
   push:

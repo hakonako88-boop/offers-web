@@ -10,6 +10,28 @@ import {
   topicsForAliExpressRun,
 } from '../scripts/aliexpress-offers.mjs';
 
+test('preserves a model at the end of a moderately long product title in the Telegram caption', (t) => {
+  const previous = process.env.OFFER_EXTENDED_TITLES;
+  t.after(() => { if (previous === undefined) delete process.env.OFFER_EXTENDED_TITLES; else process.env.OFFER_EXTENDED_TITLES = previous; });
+  process.env.OFFER_EXTENDED_TITLES = 'true';
+  const offer = normalizeAliExpressProduct({
+    product_id: 123456,
+    product_title: 'Teléfono móvil con pantalla AMOLED, cámara principal y batería de larga duración con memoria ampliable Modelo NX-999',
+    product_main_image_url: 'https://images.example/product.jpg',
+    promotion_link: 'https://s.click.aliexpress.com/e/example',
+    target_sale_price: '50.00',
+    target_original_price: '100.00',
+    lastest_volume: 250,
+    promo_code: 'AHORRA10',
+  }, 'Tecnología', ['teléfono']);
+  assert.ok(offer);
+  const caption = formatAliExpressTelegramCaption(offer);
+  assert.match(caption, /NX-999/);
+  assert.match(caption, /<code>AHORRA10<\/code>/);
+  assert.match(caption, /PRECIO OFERTA/);
+  assert.ok(caption.length <= 1024);
+});
+
 const inconsistentDiscountProduct = {
   product_id: 123456,
   product_title: 'Auriculares inalámbricos',

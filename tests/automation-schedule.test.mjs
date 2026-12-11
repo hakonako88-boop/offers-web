@@ -1,8 +1,17 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { createRequire } from 'node:module';
 import { publicationAllowance } from '../scripts/publication-policy.mjs';
 import './publication-reliability.test.mjs';
+const yaml = createRequire(import.meta.url)('js-yaml');
+
+test('title formatting can be disabled for each publishing workflow', () => {
+  for (const name of ['deploy.yml', 'publish-selected-source.yml', 'telegram-design-preview.yml']) {
+    const config = yaml.load(fs.readFileSync(new URL(`../.github/workflows/${name}`, import.meta.url), 'utf8'));
+    assert.equal(config.env?.OFFER_EXTENDED_TITLES, "${{ vars.OFFER_EXTENDED_TITLES || 'true' }}", name);
+  }
+});
 
 const workflow = fs.readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
 const sourcePollWorkflow = fs.readFileSync(new URL('../.github/workflows/telegram-source-poll.yml', import.meta.url), 'utf8');
