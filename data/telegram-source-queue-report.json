@@ -1,26 +1,39 @@
 {
-  "updatedAt": "2026-12-11T22:05:38.528Z",
+  "updatedAt": "2026-12-11T22:14:35.451Z",
   "summary": {
     "pending": 2246,
-    "ignored": 467,
+    "ignored": 466,
     "rejected": 346,
-    "published": 142,
+    "published": 143,
     "duplicate": 39,
     "needs_review": 7
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100601:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100601,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/una_ganga/100601",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100600:miravia:0",
       "source": "telegram-una-ganga",
       "messageId": 100600,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/100600",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-11T21:44:41.528Z",
-      "nextAttemptAt": "2026-12-11T22:05:02.133Z"
+      "lastCheckedAt": "2026-12-11T22:14:15.132Z",
+      "nextAttemptAt": "2026-12-11T22:54:35.451Z"
     },
     {
       "id": "telegram-una-ganga:100599:amazon:0",
@@ -614,7 +627,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/100589",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-11T21:53:50.477Z",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/tecnofertastop/61383",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-lacestadelacompra:39180:amazon:0",
-      "source": "telegram-lacestadelacompra",
-      "messageId": 39180,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/laCestadelaCompra/39180",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
