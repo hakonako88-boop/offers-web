@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-11T23:23:38.917Z",
+  "updatedAt": "2026-12-11T23:33:03.783Z",
   "summary": {
     "pending": 2248,
-    "rejected": 347,
     "ignored": 466,
+    "rejected": 347,
     "published": 142,
     "duplicate": 39,
     "needs_review": 7
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100605:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100605,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100605",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100604:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -417,13 +430,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100597,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100597",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-11T22:04:53.331Z",
-      "nextAttemptAt": "2026-12-11T23:25:38.528Z"
+      "lastCheckedAt": "2026-12-11T23:32:43.086Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:100596:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/una_ganga/100582",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-tecnofertastop:61384:amazon:0",
-      "source": "telegram-tecnofertastop",
-      "messageId": 61384,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/tecnofertastop/61384",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
