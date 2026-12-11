@@ -61,3 +61,33 @@ test('long escaped content never cuts an HTML tag or exceeds the photo caption b
  for(const tag of ['b','code','s']) assert.equal((caption.match(new RegExp(`<${tag}>`,'g'))||[]).length,(caption.match(new RegExp(`</${tag}>`,'g'))||[]).length);
  assert.ok(caption.endsWith('#Publi'));
 });
+
+test('extended titles can be disabled without changing the product wording', (t) => {
+ const original=process.env.OFFER_EXTENDED_TITLES;
+ t.after(()=>{if(original===undefined)delete process.env.OFFER_EXTENDED_TITLES;else process.env.OFFER_EXTENDED_TITLES=original;});
+ process.env.OFFER_EXTENDED_TITLES='false';
+ const title='Teléfono móvil con pantalla AMOLED, cámara principal y batería de larga duración con memoria ampliable Modelo NX-999';
+ assert.doesNotMatch(improveOfferTitle(title),/NX-999/);
+ assert.ok(improveOfferTitle(title).length<=95);
+});
+
+test('shortening a long unspaced title never splits an emoji', () => {
+ const title = `${'a'.repeat(129)}📺📺`;
+ const result = improveOfferTitle(title);
+ assert.doesNotMatch(result, /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u);
+});
+
+test('preserves the original brand and model for headphones and fans', (t) => {
+ const previous = process.env.OFFER_EXTENDED_TITLES;
+ t.after(() => { if (previous === undefined) delete process.env.OFFER_EXTENDED_TITLES; else process.env.OFFER_EXTENDED_TITLES = previous; });
+ process.env.OFFER_EXTENDED_TITLES = 'true';
+ for (const [title, model] of [
+  ['Sony auriculares inalámbricos Bluetooth modelo WH-1000XM5', 'WH-1000XM5'],
+  ['Ventilador Cecotec EnergySilence 9000 50 W', 'EnergySilence 9000'],
+  ['Ventilador SPARK modelo X123 40 W', 'X123'],
+ ]) {
+  const caption = formatTelegramDealCard({title, store:'Amazon', price:'25,00 €'});
+  assert.ok(caption.includes(model), `Missing model ${model}`);
+  assert.ok(caption.includes('25,00 €'));
+ }
+});

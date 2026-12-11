@@ -90,7 +90,8 @@ function trimAtWord(value, maximum = 108) {
   const text = compact(value);
   if (text.length <= maximum) return text;
   const cut = text.slice(0, maximum + 1).lastIndexOf(' ');
-  return `${text.slice(0, cut > 48 ? cut : maximum).trim()}…`;
+  const shortened = text.slice(0, cut > 48 ? cut : maximum).trim().replace(/[\uD800-\uDBFF]$/u, '').trimEnd();
+  return `${shortened}…`;
 }
 
 function dimensions(value = '') {
@@ -111,6 +112,7 @@ function brandBefore(title, pattern) {
  * product does not match one of the common deal types.
  */
 export function improveOfferTitle(value = '') {
+  const extendedTitles = process.env.OFFER_EXTENDED_TITLES !== 'false';
   let original = compact(value)
     .replace(/^(?:🔥|✨|💥|⚡|🛍️|\s)+/gu, '')
     .replace(/^(?:(?:super\s+)?ofert(?:a|ón)|chollo|precio\s+incre[ií]ble)\s*[:!·|—-]*\s*/iu, '')
@@ -185,6 +187,7 @@ export function improveOfferTitle(value = '') {
   }
 
   if (/ventilador/.test(text)) {
+    if (extendedTitles && !/^SPARK\s*-\s*ventilador de 10["”]/iu.test(original)) return trimAtWord(original, 130);
     const brand = original.match(/\b(SPARK)\b/iu)?.[1] || '';
     const inches = original.match(/\b(?:de\s+)?(\d{1,2})\s*(?:"|pulgadas?\b)/iu)?.[1] || '';
     const power = original.match(/\b(\d{2,4})\s*W\b/iu)?.[1] || '';
@@ -197,13 +200,14 @@ export function improveOfferTitle(value = '') {
   }
 
   if (/auriculares|headphones|earbuds/.test(text)) {
-    if (/^auriculares(?:\s+inal[aá]mbricos)?\b/i.test(original)) return trimAtWord(original);
+    if (extendedTitles) return trimAtWord(original, 130);
+    if (/^auriculares(?:\s+inal[aá]mbricos)?\b/i.test(original)) return trimAtWord(original, extendedTitles ? 130 : 108);
     const brand = brandBefore(original, /(?:auriculares|headphones|earbuds)/i);
     const wireless = /inalambr|bluetooth|wireless/.test(text) ? ' inalámbricos' : '';
-    return brand ? trimAtWord(`Auriculares${wireless} ${brand}`) : trimAtWord(original,94);
+    return brand ? trimAtWord(`Auriculares${wireless} ${brand}`) : trimAtWord(original, extendedTitles ? 130 : 94);
   }
 
-  return trimAtWord(original, 94);
+  return trimAtWord(original, extendedTitles ? 130 : 94);
 }
 
 export function categoryHashtag(value = '') {

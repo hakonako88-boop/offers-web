@@ -1,4 +1,6 @@
 name: Actualizar prueba visual de Telegram sin duplicar
+env:
+  OFFER_EXTENDED_TITLES: ${{ vars.OFFER_EXTENDED_TITLES || 'true' }}
 on:
   push:
     branches: [main]

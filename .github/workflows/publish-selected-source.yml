@@ -1,4 +1,6 @@
 name: Publicar oferta seleccionada
+env:
+  OFFER_EXTENDED_TITLES: ${{ vars.OFFER_EXTENDED_TITLES || 'true' }}
 on:
   workflow_dispatch:
     inputs:
