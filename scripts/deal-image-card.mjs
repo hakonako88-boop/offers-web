@@ -100,10 +100,11 @@ export function cardOverlay({ title = '', store, price, extraHeight = 0 } = {}) 
       <text x="1006" y="79" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="800" fill="#123e30">${escapeXml(theme.label)}</text>
       <line x1="0" y1="120" x2="1200" y2="120" stroke="#ff641c" stroke-width="4"/>
       <g transform="translate(0 ${extraHeight})">
-      <rect x="48" y="922" width="1104" height="218" rx="28" fill="#123e30"/>
-      <rect x="48" y="962" width="10" height="134" rx="5" fill="#ff7a2c"/>
-      <text x="96" y="985" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" letter-spacing="3" fill="#ffbd88">PRECIO</text>
-      <text x="92" y="1103" font-family="Arial, Helvetica, sans-serif" font-size="${priceText(price).length > 10 ? 88 : 121}" font-weight="900" fill="#ffffff">${currentPrice}</text>
+      <rect x="48" y="922" width="1104" height="218" rx="28" fill="#fff5ec" stroke="#f66116" stroke-width="5"/>
+      <path d="M296 938V1124" stroke="#e78c55" stroke-width="4" stroke-dasharray="9 10"/>
+      <path d="M185 947l-44 55h29l-10 34 47-57h-30z" fill="#f66116"/>
+      <text x="172" y="1094" text-anchor="middle" font-family="Arial, sans-serif" font-size="39" font-weight="800" fill="#123e30">Precio</text>
+      <text x="724" y="1081" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${Math.min(146,Math.floor(1080/Math.max(1,priceText(price).length)))}" font-weight="900" fill="#b63000">${currentPrice}</text>
       <rect x="0" y="1150" width="1200" height="50" fill="#123e30"/>
       <text x="48" y="1183" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#ffffff">@aldiachollos</text>
       <text x="1152" y="1183" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffffff">chollosaldia.com · Publicidad</text>
