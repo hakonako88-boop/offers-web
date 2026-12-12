@@ -1,14 +1,53 @@
 {
-  "updatedAt": "2026-12-12T17:06:05.540Z",
+  "updatedAt": "2026-12-12T17:14:58.903Z",
   "summary": {
-    "pending": 2289,
+    "pending": 2291,
     "ignored": 473,
     "rejected": 340,
     "published": 140,
-    "duplicate": 42,
+    "duplicate": 43,
     "needs_review": 5
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100658:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100658,
+      "store": "AliExpress",
+      "status": "duplicate",
+      "attempts": 0,
+      "reason": "El mismo producto ya se publicó durante los últimos 14 días; se evita repetirlo",
+      "sourceUrl": "https://t.me/una_ganga/100658",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-12T17:12:35.596Z",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-ofertos:47540:amazon:0",
+      "source": "telegram-ofertos",
+      "messageId": 47540,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/Ofertos/47540",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-ofertos:47539:amazon:0",
+      "source": "telegram-ofertos",
+      "messageId": 47539,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/Ofertos/47539",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-paramanitas:5473:amazon:0",
       "source": "telegram-paramanitas",
@@ -28,12 +67,12 @@
       "messageId": 100657,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/100657",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-12T16:45:18.975Z",
-      "nextAttemptAt": "2026-12-12T17:05:42.061Z"
+      "lastCheckedAt": "2026-12-12T17:14:37.788Z",
+      "nextAttemptAt": "2026-12-12T17:54:58.903Z"
     },
     {
       "id": "telegram-una-ganga:100656:amazon:0",
@@ -289,7 +328,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/Ofertos/47535",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1268,45 +1307,6 @@
       "sourceUrl": "https://t.me/Ofertos/47509",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-12T13:17:17.160Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-tiesometro:8282:aliexpress:0",
-      "source": "telegram-tiesometro",
-      "messageId": 8282,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/tiesometro/8282",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:100629:amazon:0",
-      "source": "telegram-una-ganga",
-      "messageId": 100629,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/una_ganga/100629",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47508:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47508,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47508",
-      "resultUrl": "",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
