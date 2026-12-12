@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-12T06:13:18.390Z",
+  "updatedAt": "2026-12-12T06:22:42.558Z",
   "summary": {
-    "pending": 2258,
-    "rejected": 346,
+    "pending": 2259,
     "ignored": 468,
     "published": 141,
+    "rejected": 345,
     "duplicate": 39,
     "needs_review": 7
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100626:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100626,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100626",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100625:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -28,12 +41,12 @@
       "messageId": 100624,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/100624",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-12T05:52:54.517Z",
-      "nextAttemptAt": "2026-12-12T06:13:16.640Z"
+      "lastCheckedAt": "2026-12-12T06:22:24.846Z",
+      "nextAttemptAt": "2026-12-12T07:02:42.558Z"
     },
     {
       "id": "telegram-una-ganga:100623:amazon:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/Ofertos/47482",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47481:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47481,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47481",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
