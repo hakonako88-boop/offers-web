@@ -597,6 +597,7 @@ if (canPublishNow && publicationPolicy.allowed && !uniqueCandidates.length && !p
 }
 
 let sent = 0;
+let recovered = 0;
 let attempted = 0;
 let recentChannelHtml = '';
 try {
@@ -640,6 +641,7 @@ for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
         consumedSignalIds.add(offer.communitySignalId);
         retrySignals.delete(offer.communitySignalId);
       }
+      recovered += 1;
       sent += 1;
       console.log(`AliExpress product ${offer.id} is already visible as Telegram message ${existingTelegramMessageId}; recovered state without reposting.`);
       continue;
@@ -679,6 +681,7 @@ for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
 writeJson(STATE_FILE, {
   nextTopic: (Number(state.nextTopic || 0) + topics.length) % ALIEXPRESS_SEARCH_TOPICS.length,
   lastRunAt: new Date().toISOString(),
+  lastResult: { qualified: uniqueCandidates.length, published: sent - recovered, recovered },
 });
 // Keep signals that did not produce the one permitted post (including API
 // failures and candidates left behind by the daily cap) in a timed retry,
