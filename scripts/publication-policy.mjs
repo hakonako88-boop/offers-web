@@ -24,6 +24,15 @@ function madridParts(now) {
 }
 
 function cumulativeLimit(minuteOfDay, weekend) {
+  if (process.env.EXPANDED_DEAL_SCHEDULE === 'true') {
+    let total = 0;
+    for (const [start,end,count] of [[480,600,5],[600,780,7],[780,960,6],[960,1140,7],[1140,1320,10],[1320,1440,5]]) {
+      if (minuteOfDay < start) break;
+      if (minuteOfDay < end) return total + 1 + Math.floor((minuteOfDay-start)*count/(end-start));
+      total += count;
+    }
+    return total;
+  }
   const slots = weekend
     ? [[600, 2], [720, 5], [840, 8], [960, 11], [1080, 15], [1200, 18], [1320, 21]]
     : [[480, 1], [600, 4], [720, 7], [840, 11], [960, 14], [1080, 18], [1200, 22], [1320, 25]];
@@ -42,7 +51,21 @@ function blackFridayLimit(date, minuteOfDay) {
 }
 
 function firstPublicationMinute(weekend) {
+  if (process.env.EXPANDED_DEAL_SCHEDULE === 'true') return 480;
   return weekend ? 600 : 480;
+}
+
+export function canCheckAmazonExtra(policy) {
+  return process.env.EXPANDED_DEAL_SCHEDULE === 'true' && policy.reason === 'time-slot-full'
+    && policy.publishedToday === policy.globalLimit && policy.storeCount < policy.storeLimit;
+}
+
+export function amazonExtraSlot(policy, offer) {
+  return canCheckAmazonExtra(policy) && offer.verifiedDeal === true
+    && Number.isFinite(offer.priceAmount) && offer.priceAmount > 0 && Number.isFinite(offer.basisAmount)
+    && offer.basisAmount - offer.priceAmount >= 20 && offer.priceAmount <= offer.basisAmount * 0.6
+    && offer.discount >= 40 && offer.discount < 100
+    && offer.discount === Math.round(100 * (offer.basisAmount - offer.priceAmount) / offer.basisAmount);
 }
 
 export function publicationWindow({ now = new Date() } = {}) {

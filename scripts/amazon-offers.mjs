@@ -53,6 +53,8 @@ export function normalizeAmazonItem(item, category, { selectedSource = false } =
     category,
     price: price.displayAmount,
     priceAmount: Number(price.amount),
+    basisAmount: Number(listing.price?.savingBasis?.money?.amount || 0),
+    verifiedDeal: isDeal && price.currency === 'EUR' && listing.price?.savingBasis?.money?.currency === 'EUR',
     previousPrice: listing.price?.savingBasis?.money?.displayAmount || '',
     discount,
     savings: savings?.money?.displayAmount || '',

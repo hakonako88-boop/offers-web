@@ -2,6 +2,31 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import { publicationAllowance } from '../scripts/publication-policy.mjs';
+
+test('expanded Madrid schedule paces ordinary slots and protects the night and exceptional Amazon slot', async t => {
+  const { publicationWindow, amazonExtraSlot } = await import('../scripts/publication-policy.mjs');
+  const old = process.env.EXPANDED_DEAL_SCHEDULE;
+  t.after(() => { if (old === undefined) delete process.env.EXPANDED_DEAL_SCHEDULE; else process.env.EXPANDED_DEAL_SCHEDULE = old; });
+  process.env.EXPANDED_DEAL_SCHEDULE = 'true';
+  const at = time => new Date('2026-12-12T' + time + ':00+01:00');
+  for (const [time,limit] of Object.entries({'00:00':0,'07:59':0,'08:00':1,'09:59':5,'12:59':12,'15:59':18,'18:59':25,'21:59':35,'23:59':40})) {
+    assert.equal(publicationWindow({now:at(time)}).globalLimit,limit,time);
+  }
+  assert.equal(publicationWindow({now:new Date('2027-07-05T06:00:00Z')}).globalLimit,1);
+  const offers = [{store:'Amazon',date:at('08:00').getTime()}];
+  const policy = publicationAllowance({store:'Amazon',offers,now:at('08:12')});
+  const deal = {verifiedDeal:true,priceAmount:30,basisAmount:50,discount:40};
+  assert.equal(policy.allowed,false);
+  assert.equal(amazonExtraSlot(policy,deal),true);
+  assert.equal(amazonExtraSlot(policy,{...deal,discount:90}),false);
+  for (const change of [{verifiedDeal:false},{basisAmount:0},{priceAmount:31},{discount:39},{priceAmount:5,basisAmount:10}])
+    assert.equal(amazonExtraSlot(policy,{...deal,...change}),false);
+  assert.equal(amazonExtraSlot(publicationAllowance({store:'Amazon',offers,now:at('08:05')}),deal),false);
+  assert.equal(amazonExtraSlot({...policy,publishedToday:2},deal),false);
+  process.env.EXPANDED_DEAL_SCHEDULE = 'false';
+  assert.equal(publicationWindow({now:at('09:59')}).allowed,false);
+  assert.equal(amazonExtraSlot(policy,deal),false);
+});
 import './publication-reliability.test.mjs';
 
 const workflow = fs.readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');

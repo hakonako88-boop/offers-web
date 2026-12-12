@@ -49,6 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ROCKY_QUEUE_DETAIL: ${{ vars.ROCKY_QUEUE_DETAIL || 'true' }}
+      EXPANDED_DEAL_SCHEDULE: ${{ vars.EXPANDED_DEAL_SCHEDULE || 'true' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
       TELEGRAM_CONTROL_CODE: ${{ secrets.TELEGRAM_CONTROL_CODE }}
@@ -184,6 +185,7 @@ jobs:
       RECHECK_ALIEXPRESS_SOURCE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-aliexpress]') }}
       BALANCE_ALIEXPRESS_QUEUE: ${{ vars.BALANCE_ALIEXPRESS_QUEUE || 'true' }}
       ROCKY_QUEUE_DETAIL: ${{ vars.ROCKY_QUEUE_DETAIL || 'true' }}
+      EXPANDED_DEAL_SCHEDULE: ${{ vars.EXPANDED_DEAL_SCHEDULE || 'true' }}
       # Una novedad real en las fuentes y una prueba manual pueden ignorar el
       # intervalo editorial; los filtros de calidad y duplicados siguen activos.
       FORCE_AUTOMATIC_PUBLICATION: ${{ (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed') || (github.event_name == 'workflow_dispatch' && inputs.run_automatic_source != 'none') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[recheck-aliexpress]') || contains(github.event.head_commit.message, '[recheck-community]'))) }}
