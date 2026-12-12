@@ -431,7 +431,8 @@ if (process.env.REQUESTED_SOURCE_ITEM_ID) {
 const communitySignals = [];
 const orderedCommunitySignals = prioritizeAliExpressSignals(communityDiscovery.signals.filter((signal) => signal.source === 'nolodejesescapar'
   ? publicationAllowance({ store: signal.sourceStore, offers: existingWebOffers, source: signal.source }).allowed
-  : canCheckCommunitySignals || requestedSourceIds.includes(signal.queueItemId || signal.id)), requestedSourceIds);
+  : canCheckCommunitySignals || requestedSourceIds.includes(signal.queueItemId || signal.id)), requestedSourceIds,
+  process.env.BALANCE_ALIEXPRESS_QUEUE !== 'false');
 // Drain exact queued Telegram links before generic discovery.  The per-run
 // cap and every factual/affiliate validation still apply.  This is deliberate:
 // Telegram is the user's editorial source of truth, whereas the community

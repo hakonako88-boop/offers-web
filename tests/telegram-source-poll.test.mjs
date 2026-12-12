@@ -17,6 +17,17 @@ import {
   retryableQueueCount,
 } from '../scripts/check-telegram-source-changes.mjs';
 import { prioritizeAliExpressSignals } from '../scripts/source-queue-priority.mjs';
+
+test('a busy AliExpress queue reserves slots for fresh links without dropping the backlog', () => {
+  const items = Array.from({length: 10}, (_, i) => ({
+    id: String(i), queueItemId: String(i), sourceStore: 'AliExpress',
+    publishedAt: new Date(Date.UTC(2026, 11, 12, i)).toISOString(),
+  }));
+  const ordered = prioritizeAliExpressSignals(items, ['4'], true).map(x => x.id);
+  assert.deepEqual(ordered.slice(0, 5), ['4','0','9','1','8']);
+  assert.equal(new Set(ordered).size, 10);
+  assert.deepEqual(prioritizeAliExpressSignals(items, [], false).slice(0,2).map(x=>x.id), ['0','1']);
+});
 import {
   isSourceItemReady,
   nextSourceRetryAt,
