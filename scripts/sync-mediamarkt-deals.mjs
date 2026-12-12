@@ -1,3 +1,4 @@
+import { publicationTurn } from './store-queue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -153,6 +154,7 @@ const candidates = selectInterestingOffers([...queued, ...discovered]
   .sort((left, right) => right.score - left.score))
   .filter((offer) => offerQuality({ ...offer, date: Math.floor(Date.now() / 1000) }).publishable)
   .slice(0, MAX_CANDIDATES);
+await publicationTurn(WEB_OFFERS_FILE, existingWebOffers);
 const publicationPolicy = publicationAllowance({ store: 'MediaMarkt', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
 
 let sent = 0;
