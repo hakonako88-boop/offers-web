@@ -8,6 +8,19 @@ import {
   releaseRecentPendingOffers,
 } from '../scripts/telegram-admin-dashboard.mjs';
 
+test('panel distinguishes recent Ofertos links from older pending entries without showing source text', () => {
+  const now = new Date('2026-12-12T13:00:00Z');
+  const items = ['2026-12-12','2026-12-05'].map(day => ({
+    store:'Amazon',source:'telegram-ofertos',status:'pending',publishedAt:day+'T11:00:00Z',text:'PRIVATE_SAMPLE',
+  }));
+  const snapshot = dashboardSnapshot({queue:{items},now});
+  const text = formatDashboard(snapshot,'queue',now);
+  assert.match(text,/Amazon: 1/);
+  assert.match(text,/Ofertos: 1/);
+  assert.doesNotMatch(text,/PRIVATE_SAMPLE/);
+  assert.match(dashboardKeyboard(snapshot).inline_keyboard.flat().find(b=>b.callback_data==='dashboard:queue').text,/COLA · 1$/);
+});
+
 const now = new Date('2026-09-13T18:30:00Z');
 
 test('builds the private dashboard from real queue and publication fields', () => {
