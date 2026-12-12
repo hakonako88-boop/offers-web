@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-12T03:23:06.368Z",
+  "updatedAt": "2026-12-12T03:33:42.315Z",
   "summary": {
     "pending": 2255,
-    "ignored": 466,
+    "ignored": 465,
     "published": 142,
-    "rejected": 347,
+    "rejected": 348,
     "duplicate": 39,
     "needs_review": 7
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100617:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100617,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100617",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100616:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -118,13 +131,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100609,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100609",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-12T02:03:31.114Z",
-      "nextAttemptAt": "2026-12-12T03:23:55.577Z"
+      "lastCheckedAt": "2026-12-12T03:33:23.734Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-tiesometro:8281:aliexpress:0",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/paramanitas/5464",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-tiesometro:8277:aliexpress:0",
-      "source": "telegram-tiesometro",
-      "messageId": 8277,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/tiesometro/8277",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
