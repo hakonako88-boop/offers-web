@@ -75,6 +75,9 @@ main.dealHome .catalogueMain .dealCard .priceRow .priceWas s {
   font-size: 1rem;
 }
 main.dealHome .catalogueMain .dealCard .priceRow .saving {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
   color: #07503c;
   background: #d7f5e6;
   padding: 5px 9px;
@@ -94,6 +97,16 @@ main.dealHome .catalogueMain .dealCard .couponCopyCompact strong {
 main.dealHome .catalogueMain .dealCard :is(button,a,summary):focus-visible {
   outline: 3px solid #006357;
   outline-offset: 3px;
+}
+main.dealHome .catalogueMain .dealCard .dealActions .shareDealButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #b6d6cc;
+  border-radius: 10px;
+  background: #f2faf7;
+  color: #005348;
+  cursor: pointer;
 }
 @media (max-width: 420px) {
   main.dealHome .catalogueMain .dealCard .dealBody .dealActions {
