@@ -57,17 +57,35 @@ main.dealHome .catalogueMain .dealCard h3,main.dealHome .catalogueMain .dealCard
 
 /* La cifra y las condiciones se leen juntas, también al ampliar el texto. */
 main.dealHome .catalogueMain .dealCard .dealBody .priceRow {
-  background: linear-gradient(105deg, #fff1df, #fffaf4);
-  border: 1px solid #f4d6bb;
-  border-inline-start: 4px solid #ef580f;
+  background: #fff5ec;
+  border: 1px solid #ffbc90;
+  border-inline-start: 5px solid #f66116;
   padding: 12px 14px;
   gap: 8px 16px;
 }
 main.dealHome .catalogueMain .dealCard .priceRow .priceCurrent strong {
   display: block;
-  color: #b63204;
-  font-size: clamp(1.85rem, 8vw, 2.3rem);
+  color: #b63000;
+  font-size: clamp(2rem, 9vw, 2.6rem);
   letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+main.dealHome .catalogueMain .dealCard .priceRow .priceWas {
+  border-inline-start: 2px dashed #e78c55;
+  padding-inline-start: 14px;
+}
+main.dealHome .catalogueMain .dealCard .dealBody h3 a {
+  color: #123e30;
+  text-wrap: pretty;
+}
+main.dealHome .catalogueMain .dealCard .dealBody .couponCopyCompact {
+  border: 2px dashed #21816c;
+  background: #effcf6;
+  border-radius: 12px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+main.dealHome .catalogueMain .dealCard .couponCopyCompact b {
   overflow-wrap: anywhere;
 }
 main.dealHome .catalogueMain .dealCard .priceRow .priceWas s {
