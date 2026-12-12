@@ -20,16 +20,20 @@ function publicDealId(value) {
   return String(value || "").trim().replace(/[^a-z0-9._~-]+/giu, "-").replace(/^-+|-+$/gu, "");
 }
 
-async function render(route, destination) {
+async function render(route, destination, expectedOfferId = "") {
   let response = await worker.fetch(new Request(`https://chollosaldia.com${route}`, { headers: { accept: "text/html" } }), { ASSETS: assets }, context);
   if (response.status >= 300 && response.status < 400 && response.headers.get("location")) {
     const redirectedUrl = new URL(response.headers.get("location"), `https://chollosaldia.com${route}`);
     response = await worker.fetch(new Request(redirectedUrl, { headers: { accept: "text/html" } }), { ASSETS: assets }, context);
   }
   if (!response.ok) throw new Error(`No se pudo exportar ${route}: ${response.status}`);
+  const html = await response.text();
+  if (expectedOfferId && !html.includes(`data-offer-id="${expectedOfferId}"`)) {
+    throw new Error(`La ficha exportada no coincide con la oferta solicitada: ${route}`);
+  }
   const target = path.join(output, destination);
   await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, await response.text(), "utf8");
+  await writeFile(target, html, "utf8");
 }
 
 /**
@@ -49,6 +53,9 @@ async function renderHistoricalOffer(id) {
   if (!response.ok) return false;
   const html = await response.text();
   if (html.includes("Esta oferta ya no está disponible") || html.includes("Oferta no encontrada")) return false;
+  // A legacy message id can collide with another product's canonical id.
+  // A successful HTTP response alone does not prove it is the requested item.
+  if (!html.includes(`data-offer-id="${id}"`)) return false;
   const target = path.join(output, "oferta", encodedId, "index.html");
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, html, "utf8");
@@ -119,7 +126,7 @@ const offerIds = [...new Set([...sitemap.matchAll(/<loc>https:\/\/chollosaldia\.
   .filter(Boolean))];
 for (const id of offerIds) {
   const encodedId = encodeURIComponent(id);
-  await render(`/oferta/${encodedId}`, `oferta/${encodedId}/index.html`);
+  await render(`/oferta/${encodedId}`, `oferta/${encodedId}/index.html`, id);
 }
 
 // Keep every previously published, reconstructable offer URL available. The
@@ -133,19 +140,34 @@ const historicalIds = [...new Set(storedOffers
   .map((offer) => publicDealId(offer.chollometroId || offer.source_product_id || offer.message_id || ""))
   .filter((id) => id && !offerIds.includes(id)))];
 let historicalOfferCount = 0;
+const exportedOfferIds = new Set(offerIds);
 // Render in small parallel batches: this keeps GitHub Actions fast while
 // avoiding an unbounded burst of in-process requests and file writes.
 for (let offset = 0; offset < historicalIds.length; offset += 12) {
   const results = await Promise.all(historicalIds.slice(offset, offset + 12).map(renderHistoricalOffer));
   historicalOfferCount += results.filter(Boolean).length;
+  results.forEach((rendered, index) => {
+    if (rendered) exportedOfferIds.add(historicalIds[offset + index]);
+  });
 }
 // Preserve links already shared by Telegram before product ids became the
 // canonical offer URL. Search engines and older channel buttons are redirected
 // to the same real product page instead of landing on a 404.
+const legacyDestinations = new Map();
 for (const offer of storedOffers) {
+  if (offer.source === "removed") continue;
   const legacyId = String(offer.message_id || "").trim();
   const stableId = publicDealId(offer.chollometroId || offer.source_product_id || "");
-  if (!legacyId || !stableId || legacyId === stableId || !offerIds.includes(stableId)) continue;
+  if (!legacyId || !stableId || legacyId === stableId) continue;
+  const destinations = legacyDestinations.get(legacyId) || new Set();
+  destinations.add(stableId);
+  legacyDestinations.set(legacyId, destinations);
+}
+for (const [legacyId, destinations] of legacyDestinations) {
+  if (destinations.size !== 1 || exportedOfferIds.has(legacyId)) continue;
+  const [stableId] = destinations;
+  if (!exportedOfferIds.has(stableId)) continue;
+  if (process.env.EXPORT_HISTORICAL_TELEGRAM_REDIRECTS === "false" && !offerIds.includes(stableId)) continue;
   await writeRedirect(`oferta/${encodeURIComponent(legacyId)}`, `/oferta/${encodeURIComponent(stableId)}/`);
 }
 // Only high-value comparisons are submitted in sitemap.xml. Render the rest

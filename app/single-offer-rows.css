@@ -54,6 +54,73 @@ main.dealHome .catalogueMain .dealCard h3,main.dealHome .catalogueMain .dealCard
 .offerPage .priceHistoryEmpty span{gap:12px;line-height:1.5}
 .offerPage .priceHistoryEmpty strong{display:block;line-height:1.4}
 .offerPage .priceHistoryEmpty h2{font-size:26px}
+
+/* La cifra y las condiciones se leen juntas, también al ampliar el texto. */
+main.dealHome .catalogueMain .dealCard .dealBody .priceRow {
+  background: linear-gradient(105deg, #fff1df, #fffaf4);
+  border: 1px solid #f4d6bb;
+  border-inline-start: 4px solid #ef580f;
+  padding: 12px 14px;
+  gap: 8px 16px;
+}
+main.dealHome .catalogueMain .dealCard .priceRow .priceCurrent strong {
+  display: block;
+  color: #b63204;
+  font-size: clamp(1.85rem, 8vw, 2.3rem);
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+main.dealHome .catalogueMain .dealCard .priceRow .priceWas s {
+  color: #575450;
+  font-size: 1rem;
+}
+main.dealHome .catalogueMain .dealCard .priceRow .saving {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: #07503c;
+  background: #d7f5e6;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: .85rem;
+}
+main.dealHome .catalogueMain .dealCard .couponCopyCompact b {
+  font-family: ui-monospace, monospace;
+  letter-spacing: .045em;
+  font-size: 1.1rem;
+}
+main.dealHome .catalogueMain .dealCard .couponCopyCompact strong {
+  background: #005348;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+main.dealHome .catalogueMain .dealCard :is(button,a,summary):focus-visible {
+  outline: 3px solid #006357;
+  outline-offset: 3px;
+}
+main.dealHome .catalogueMain .dealCard .dealActions .shareDealButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #b6d6cc;
+  border-radius: 10px;
+  background: #f2faf7;
+  color: #005348;
+  cursor: pointer;
+}
+@media (max-width: 420px) {
+  main.dealHome .catalogueMain .dealCard .dealBody .dealActions {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 6px;
+  }
+  main.dealHome .catalogueMain .dealCard .dealActions :is(a,button) {
+    width: 100%;
+    min-height: 44px;
+    white-space: normal;
+    box-sizing: border-box;
+  }
+}
 .offerPage .priceHistoryEmpty table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
 .offerPage .priceHistoryEmpty th,.offerPage .priceHistoryEmpty td{text-align:left;padding:10px;border-bottom:1px solid #d9e1d8}
 
