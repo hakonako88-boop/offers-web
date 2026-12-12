@@ -1,6 +1,24 @@
 import { formatTelegramDealCard, formatWebsiteDealText, improveOfferTitle } from './offer-presentation.mjs';
 
 export const AMAZON_MARKETPLACE = 'www.amazon.es';
+
+function euroCents(value) {
+  const match = String(value).trim().match(/^((?:\d{1,3}(?:\.\d{3})+|\d+))(?:,(\d{2}))?\s*€$/u);
+  if (!match) return 0;
+  const cents = Number(match[1].replaceAll('.', '') + (match[2] || '00'));
+  return Number.isSafeInteger(cents) ? cents : 0;
+}
+
+export function amazonRepostAllowed(offer, history, now = Date.now()) {
+  const cents = euroCents(offer.price);
+  if (!cents || cents !== Math.round(offer.priceAmount * 100)) return false;
+  const rows = history.filter(row => row.asin === offer.asin);
+  return rows.length > 0 && rows.every(row => {
+    const before = euroCents(row.price);
+    return now - Date.parse(row.publishedAt) >= 86400000 &&
+      before - cents >= 300 && cents * 10 <= before * 9;
+  });
+}
 export const SEARCH_TOPICS = [
   { keywords: 'auriculares inalámbricos', searchIndex: 'Electronics', category: 'Tecnología' },
   { keywords: 'robot aspirador', searchIndex: 'HomeAndKitchen', category: 'Hogar' },
@@ -35,7 +53,10 @@ function chooseListing(listings = []) {
 export function normalizeAmazonItem(item, category, { selectedSource = false } = {}) {
   const listing = chooseListing(item?.offersV2?.listings || []);
   const title = String(item?.itemInfo?.title?.displayValue || '').trim();
-  const image = item?.images?.primary?.large?.url || item?.images?.primary?.medium?.url || item?.images?.primary?.small?.url || '';
+  const primary = item?.images?.primary || {};
+  const photos = [primary.large, primary.medium, primary.small].filter(photo => photo?.url);
+  const image = photos.reduce((best, photo) =>
+    photo.width * photo.height > best.width * best.height ? photo : best, photos[0])?.url || '';
   const price = listing?.price?.money;
   const savings = listing?.price?.savings;
   const discount = Number(savings?.percentage || 0);

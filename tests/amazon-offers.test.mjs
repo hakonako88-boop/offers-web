@@ -1,4 +1,26 @@
 import test from 'node:test';
+import { amazonRepostAllowed } from '../scripts/amazon-offers.mjs';
+test('elige la foto principal de mayor resolución indicada por Amazon', () => {
+  const item = structuredClone(qualifyingItem);
+  item.images.primary.large = {url:'https://example.test/a',width:320,height:320};
+  Object.assign(item.images.primary.medium,{width:640,height:640});
+  assert.equal(normalizeAmazonItem(item).image,item.images.primary.medium.url);
+});
+
+test('Amazon: solo vuelve a anunciar un nuevo mínimo significativo del mismo ASIN', () => {
+  const now = Date.parse('2026-12-12T10:00Z');
+  const offer = { asin: 'B000000001', price: '90,00 €', priceAmount: 90 };
+  const prior = { asin: offer.asin, price: '100,00 €', publishedAt: '2026-12-11T10:00Z' };
+  const check = (entries, candidate = offer) => amazonRepostAllowed(candidate, entries, now);
+  assert.ok(check([prior]));
+  for (const price of ['99,99 €', '90,00 €', 'sin precio', '100 USD']) {
+    assert.equal(check([prior, {...prior, price}]), false);
+  }
+  assert.equal(check([{...prior, publishedAt:'2026-12-12T09:00Z'}]), false);
+  assert.equal(check([{...prior,price:'20,00 €'}], {...offer,price:'18,00 €',priceAmount:18}), false);
+  assert.equal(check([prior], {...offer,price:'90,00 USD'}), false);
+  assert.equal(check([{...prior,asin:'B000000002'}]), false);
+});
 import assert from 'node:assert/strict';
 import { formatAmazonCaption, normalizeAmazonItem, topicsForRun } from '../scripts/amazon-offers.mjs';
 

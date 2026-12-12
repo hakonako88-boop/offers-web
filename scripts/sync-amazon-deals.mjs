@@ -1,4 +1,5 @@
 import { selectInterestingOffers } from './editorial-interest.mjs';
+import { amazonRepostAllowed } from './amazon-offers.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -98,7 +99,7 @@ async function getAmazonAccessToken(config) {
 
 async function searchAmazon(accessToken, config, topic) {
   const exactSource = topic.signal?.source === 'nolodejesescapar';
-  const asin = exactSource ? await resolveAmazonAsin(topic.signal.merchantUrl) : '';
+  const asin = exactSource ? await resolveAmazonAsin(topic.signal.merchantUrl) : topic.watchAsin || '';
   if (exactSource && !asin) throw new Error('NoLo: enlace Amazon sin ASIN verificable; se conserva pendiente.');
   const response = await fetch(`https://creatorsapi.amazon/catalog/v1/${asin ? 'getItems' : 'searchItems'}`, {
     method: 'POST',
@@ -233,6 +234,8 @@ const existingWebOffers = readJson(WEB_OFFERS_FILE, []);
 const cutoff = Date.now() - 120 * 24 * 60 * 60 * 1000;
 const published = (publicationState.published || []).filter((entry) => Date.parse(entry.publishedAt || '') > cutoff);
 const seenAsins = new Set(published.map((entry) => entry.asin));
+const watchEnabled = process.env.AMAZON_PRICE_WATCH !== 'false';
+const improved = new Set();
 const lastPublicationAt = published.reduce((latest, entry) => Math.max(latest, Date.parse(entry.publishedAt || '') || 0), 0);
 const canPublishNow = process.env.FORCE_AUTOMATIC_PUBLICATION === 'true'
   || !lastPublicationAt
@@ -267,6 +270,11 @@ const topics = amazonSignals.length
   ? amazonSignals.map((signal) => ({ keywords: signal.searchQuery, searchIndex: 'All', category: signal.category, signal }))
   : canCheckCommunitySignals ? topicsForRun(Number(state.nextTopic || 0), 2) : [];
 const candidates = [];
+const watchList = [...seenAsins].filter(asin => /^[A-Z0-9]{10}$/.test(asin));
+const watchAsin = watchList[(state.watchCursor || 0) % watchList.length];
+const watching = watchEnabled && canCheckCommunitySignals && Boolean(watchAsin);
+if (watching) topics.push({ watchAsin, keywords: watchAsin,
+  category: existingWebOffers.find(row => row.source_product_id === 'amazon-' + watchAsin)?.category || 'Otros' });
 const searchErrors = [];
 const consumedSignalIds = new Set();
 const duplicateSignalIds = new Set();
@@ -301,11 +309,17 @@ if (accessToken) {
             communitySourceUrl: topic.signal.sourceUrl,
           } : null;
         }
-        if (offer && seenAsins.has(offer.asin) && topic.signal) {
+        const repeat = offer && seenAsins.has(offer.asin);
+        const better = repeat && watchEnabled && amazonRepostAllowed(offer, published)
+          && existingWebOffers.filter(row => row.source_product_id === 'amazon-' + offer.asin)
+            .every(row => amazonRepostAllowed(offer, [{asin:offer.asin,price:row.price,
+              publishedAt:new Date(Number(row.date)*1000).toUTCString()}]));
+        if (repeat && !better && topic.signal) {
           duplicateSignalIds.add(topic.signal.id);
           const check = queueChecks[topic.signal.queueItemId];
           if (check?.status === 'unmatched') check.status = 'duplicate';
-        } else if (offer && !seenAsins.has(offer.asin)) {
+        } else if (offer && (!repeat || better)) {
+          if (better) improved.add(offer.asin);
           candidates.push({ ...offer, checkedAt: new Date().toISOString() });
           if (topic.signal?.queueItemId) queueChecks[topic.signal.queueItemId].status = 'candidate';
         }
@@ -320,9 +334,19 @@ if (accessToken) {
 }
 
 const hasPublishableNoloSignal = candidates.some((offer) => offer.communitySource === 'nolodejesescapar');
-const uniqueCandidates = (canPublishNow && (publicationPolicy.allowed || checkExtra || hasPublishableNoloSignal) ? filterDuplicateDeals(Array.from(new Map(
-  selectInterestingOffers(candidates).map((offer) => [offer.asin, offer])
-).values()), existingWebOffers).filter((offer) => offerQuality({ ...offer, date: Math.floor(Date.now() / 1000) }).publishable) : []);
+const eligible = canPublishNow && (publicationPolicy.allowed || checkExtra || hasPublishableNoloSignal);
+const byAsin = new Map();
+for (const offer of eligible ? selectInterestingOffers(candidates) : []) {
+  const prior = byAsin.get(offer.asin);
+  if (!prior || offer.priceAmount < prior.priceAmount) byAsin.set(offer.asin, offer);
+}
+const uniqueCandidates = filterDuplicateDeals([...byAsin.values()].filter(offer => {
+  const protectedRows = improved.has(offer.asin)
+    ? existingWebOffers.filter(row => row.source_product_id !== 'amazon-' + offer.asin)
+    : existingWebOffers;
+  return filterDuplicateDeals([offer], protectedRows).length &&
+    offerQuality({ ...offer, date: Math.floor(Date.now() / 1000) }).publishable;
+}));
 
 let sent = 0;
 let attempted = 0;
@@ -365,7 +389,8 @@ for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
 }
 
 writeJson(STATE_FILE, {
-  nextTopic: (Number(state.nextTopic || 0) + topics.length) % 10,
+  watchCursor: watching ? ((state.watchCursor || 0) + 1) % watchList.length : state.watchCursor || 0,
+  nextTopic: (Number(state.nextTopic || 0) + topics.length - Number(watching)) % 10,
   lastRunAt: new Date().toISOString(),
   lastError: searchErrors[0] || '',
 });
