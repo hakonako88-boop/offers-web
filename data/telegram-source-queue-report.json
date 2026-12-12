@@ -1,26 +1,39 @@
 {
-  "updatedAt": "2026-12-12T16:07:36.865Z",
+  "updatedAt": "2026-12-12T16:15:23.876Z",
   "summary": {
-    "pending": 2287,
-    "ignored": 475,
+    "pending": 2288,
     "rejected": 340,
+    "ignored": 473,
     "published": 140,
     "duplicate": 42,
     "needs_review": 5
   },
   "recent": [
     {
+      "id": "telegram-una-ganga:100655:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100655,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
+      "sourceUrl": "https://t.me/una_ganga/100655",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
       "id": "telegram-una-ganga:100654:miravia:0",
       "source": "telegram-una-ganga",
       "messageId": 100654,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/100654",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-12T15:45:21.635Z",
-      "nextAttemptAt": "2026-12-12T16:07:03.620Z"
+      "lastCheckedAt": "2026-12-12T16:15:01.695Z",
+      "nextAttemptAt": "2026-12-12T16:55:23.876Z"
     },
     {
       "id": "telegram-tecnofertastop:61394:aliexpress:0",
@@ -237,7 +250,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/Ofertos/47535",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1292,19 +1305,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/Ofertos/47507",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47506:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47506,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47506",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
