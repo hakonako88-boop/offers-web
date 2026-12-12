@@ -109,7 +109,9 @@ export function normalizeAliExpressProduct(product, category, titleTerms = [], m
   const calculatedDiscount = previousPrice > price
     ? Math.round(((previousPrice - price) / previousPrice) * 100)
     : 0;
-  const discount = Math.max(percentage(product?.discount), calculatedDiscount);
+  // The advertised percentage can describe a different variant or promotion.
+  // Only the two prices attached to this offer support its displayed discount.
+  const discount = calculatedDiscount;
   const volume = Number.parseInt(product?.lastest_volume || '0', 10) || 0;
   const commission = percentage(product?.commission_rate);
   const normalizedTitle = normalizedText(title);

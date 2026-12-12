@@ -27,6 +27,7 @@ test('workflow YAML parses and only the isolated web job publishes Pages',()=>{
   assert(!web.includes('npm run sync:'));
   assert(config.jobs.website.steps.find(s=>s.uses==='actions/checkout@v5').with.ref==='main');
   assert(web.includes("steps.guard.outputs.current == 'true'"));
+  assert.equal(config.jobs.website.steps.find(s=>s.run==='npm run build:github').env?.EXPORT_HISTORICAL_TELEGRAM_REDIRECTS, "${{ vars.EXPORT_HISTORICAL_TELEGRAM_REDIRECTS || 'true' }}");
 });
 test('editorial and bot completion can deploy GITHUB_TOKEN-authored content without push recursion',()=>{
   const config=yaml.load(web);

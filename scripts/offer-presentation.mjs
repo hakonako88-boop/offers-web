@@ -76,8 +76,12 @@ export function purchaseButtonLabel(store = '') {
 export function offerReplyMarkup(offer = {}, purchaseLabel = '', verifiedPage = false) {
   const rows = [];
   if (offer.url) rows.push([{ text: purchaseLabel || purchaseButtonLabel(offer.store), url: offer.url }]);
-  const code = couponOptions(offer.coupon || '').codes[0];
-  if (code && code.length <= 256) rows.push([{ text: '🎟️ COPIAR CUPÓN', copy_text: { text: code } }]);
+  const codes = couponOptions(offer.coupon || '').codes.filter(code => code.length <= 256);
+  for (const [index, code] of codes.slice(0, 3).entries()) {
+    const label = codes.length === 1 ? '🎟️ COPIAR CUPÓN'
+      : code.length <= 20 ? `🎟️ Copiar ${code}` : `🎟️ Copiar cupón ${index + 1}`;
+    rows.push([{ text: label, copy_text: { text: code } }]);
+  }
   const webUrl = trackedPublicOfferUrl(offer);
   if (webUrl && verifiedPage) rows.push([
     { text: '📋 VER FICHA', url: webUrl },

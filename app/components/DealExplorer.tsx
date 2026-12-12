@@ -257,7 +257,7 @@ export function DealExplorer({ featuredIds = [], initialDeals, posts, aliexpress
 
       <section className="hero buyerIntro shell" aria-labelledby="hero-title">
         <div className="heroCopy">
-          <span className="heroKicker">TU RADAR DE OFERTAS · NOVIEMBRE 2026</span>
+          <span className="heroKicker">TU RADAR DE OFERTAS</span>
           <h1 id="hero-title">Las mejores ofertas<br />y <em>chollos del día</em></h1>
           <p className="heroLead">Busca un producto o empieza por la selección. Precios y condiciones, a la vista.</p>
           <form className="heroSearch" role="search" onSubmit={(event) => { event.preventDefault(); document.getElementById("ofertas")?.scrollIntoView({ behavior: "smooth" }); }}>
