@@ -22,6 +22,19 @@ const qualifyingItem = {
   },
 };
 
+test('only explicit EUR prices can support an extra Amazon slot', () => {
+  const item = structuredClone(qualifyingItem);
+  const price = item.offersV2.listings[0].price;
+  assert.equal(normalizeAmazonItem(item,'Tecnología').verifiedDeal,false);
+  price.money.currency = 'EUR';
+  price.savingBasis.money = { amount:79.99, currency:'EUR', displayAmount:'79,99 €' };
+  const deal = normalizeAmazonItem(item,'Tecnología');
+  assert.equal(deal.verifiedDeal,true);
+  assert.equal(deal.basisAmount,79.99);
+  price.savingBasis.money.currency = 'USD';
+  assert.equal(normalizeAmazonItem(item,'Tecnología').verifiedDeal,false);
+});
+
 test('keeps only real Amazon discounts with all publishable data', () => {
   const offer = normalizeAmazonItem(qualifyingItem, 'Tecnología');
   assert.equal(offer.asin, 'B0TESTDEAL1');

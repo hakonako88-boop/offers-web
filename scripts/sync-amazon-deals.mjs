@@ -13,7 +13,7 @@ import { createDealImageCard, dealImageCardFilename } from './deal-image-card.mj
 import { mirrorTelegramMessage } from './telegram-mirror.mjs';
 import { filterDuplicateDeals } from './offer-deduplication.mjs';
 import { offerReplyMarkup } from './offer-presentation.mjs';
-import { publicationAllowance, scheduleBypassEnabled } from './publication-policy.mjs';
+import { publicationAllowance, scheduleBypassEnabled, canCheckAmazonExtra, amazonExtraSlot } from './publication-policy.mjs';
 import { offerQuality } from './offer-quality-score.mjs';
 import { resolveAmazonAsin, canonicalAmazonAffiliateUrl } from './amazon-review-drafts.mjs';
 
@@ -239,6 +239,7 @@ const canPublishNow = process.env.FORCE_AUTOMATIC_PUBLICATION === 'true'
   || (Date.now() - lastPublicationAt) >= MINIMUM_PUBLICATION_INTERVAL_MS;
 const publicationPolicy = publicationAllowance({ store: 'Amazon', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
 const canCheckCommunitySignals = canPublishNow && publicationPolicy.allowed;
+const checkExtra = canPublishNow && canCheckAmazonExtra(publicationPolicy);
 const publishedAmazonSignalIds = new Set(published.map((entry) => entry.communitySignalId).filter(Boolean));
 const communityStateForDiscovery = {
   ...communityState,
@@ -254,7 +255,7 @@ for (const signal of communityDiscovery.signals) {
   const signalAllowance = signal.source === 'nolodejesescapar'
     ? publicationAllowance({ store: signal.sourceStore, offers: existingWebOffers, source: signal.source })
     : publicationPolicy;
-  if (!signalAllowance.allowed) continue;
+  if (!signalAllowance.allowed && !(checkExtra && signalAllowance === publicationPolicy)) continue;
   const sourceSelections = selectedSources.get(signal.source) || 0;
   const sourceLimit = signal.source === 'nolodejesescapar' ? 4 : 1;
   if (signal.sourceStore !== 'Amazon' || signal.terms.length < 2 || (!signal.queueItemId && sourceSelections >= sourceLimit)) continue;
@@ -319,7 +320,7 @@ if (accessToken) {
 }
 
 const hasPublishableNoloSignal = candidates.some((offer) => offer.communitySource === 'nolodejesescapar');
-const uniqueCandidates = (canPublishNow && (publicationPolicy.allowed || hasPublishableNoloSignal) ? filterDuplicateDeals(Array.from(new Map(
+const uniqueCandidates = (canPublishNow && (publicationPolicy.allowed || checkExtra || hasPublishableNoloSignal) ? filterDuplicateDeals(Array.from(new Map(
   selectInterestingOffers(candidates).map((offer) => [offer.asin, offer])
 ).values()), existingWebOffers).filter((offer) => offerQuality({ ...offer, date: Math.floor(Date.now() / 1000) }).publishable) : []);
 
@@ -329,7 +330,9 @@ for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
   const offerAllowance = offer.communitySource === 'nolodejesescapar'
     ? publicationAllowance({ store: 'Amazon', offers: existingWebOffers, source: offer.communitySource })
     : publicationPolicy;
-  if (!offerAllowance.allowed || sent >= Math.min(MAX_POSTS_PER_RUN, offerAllowance.remaining)) break;
+  const extra = offerAllowance === publicationPolicy && amazonExtraSlot(offerAllowance, offer);
+  if (!offerAllowance.allowed && !extra) continue;
+  if (sent >= Math.min(MAX_POSTS_PER_RUN, extra ? 1 : offerAllowance.remaining)) break;
   attempted += 1;
   try {
     const message = await publishOffer(config, offer);
