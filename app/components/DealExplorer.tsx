@@ -22,6 +22,7 @@ import TeslaHomeSection from "./TeslaHomeSection";
 import { campaignStage } from "../../scripts/black-friday-selection.mjs";
 
 export type Deal = {
+  amazonRadar?: string;
   id: string;
   title: string;
   store: "Amazon" | "AliExpress" | "Miravia" | "Xiaomi" | "El Corte Inglés" | "PcComponentes" | "MediaMarkt" | "Otra";
@@ -342,6 +343,7 @@ export function DealExplorer({ featuredIds = [], initialDeals, posts, aliexpress
                       {meaningfulSaving && <span className="priceWas"><small>ANTES</small><s>{money.format(deal.oldPrice)}</s></span>}
                       {meaningfulSaving && <span className="saving">AHORRAS <b>{money.format(deal.oldPrice - deal.price)}</b></span>}
                     </div>
+                    {deal.amazonRadar && <p className="amazonRadar">{deal.amazonRadar}</p>}
                     {deal.coupon ? (
                       <CouponCopy code={deal.coupon} compact />
                     ) : <p className="noCoupon"><span aria-hidden="true">✓</span> Precio directo · sin código</p>}

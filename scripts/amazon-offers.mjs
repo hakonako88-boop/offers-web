@@ -19,7 +19,22 @@ export function amazonRepostAllowed(offer, history, now = Date.now()) {
       before - cents >= 300 && cents * 10 <= before * 9;
   });
 }
+export function amazonRadarNote(offer, history, now = Date.now()) {
+  const recent = history.filter(row => Date.parse(row.publishedAt) > now - 120 * 86400000);
+  if (!amazonRepostAllowed(offer, recent, now)) return '';
+  const best = Math.min(...recent.filter(row => row.asin === offer.asin).map(row => euroCents(row.price)));
+  const saving = ((best - euroCents(offer.price)) / 100).toFixed(2).replace('.', ',');
+  return saving + ' € menos que nuestro mejor precio publicado en 120 días';
+}
+
 export const SEARCH_TOPICS = [
+  { keywords: 'smartphone 5G', searchIndex: 'All', category: 'Tecnología' },
+  { keywords: 'televisor 4K', searchIndex: 'All', category: 'Tecnología' },
+  { keywords: 'detergente lavadora', searchIndex: 'All', category: 'Hogar' },
+  { keywords: 'estación de energía portátil', searchIndex: 'All', category: 'Tecnología' },
+  { keywords: 'tablet Android', searchIndex: 'All', category: 'Tecnología' },
+  { keywords: 'organizador consola Tesla Model Y', searchIndex: 'All', category: 'Motor' },
+  { keywords: 'aceite de oliva virgen extra', searchIndex: 'All', category: 'Supermercado' },
   { keywords: 'auriculares inalámbricos', searchIndex: 'Electronics', category: 'Tecnología' },
   { keywords: 'robot aspirador', searchIndex: 'HomeAndKitchen', category: 'Hogar' },
   { keywords: 'teclado mecánico', searchIndex: 'Electronics', category: 'Tecnología' },
@@ -108,8 +123,9 @@ function amazonCheckedAt(value) {
 
 export function formatAmazonTelegramCaption(offer) {
   const highlights = [
-    offer.dealType ? 'Oferta temporal' : '',
-    offer.isPrime ? 'Envío Prime' : '',
+    offer.radarNote,
+    offer.dealType === 'LIGHTNING_DEAL' ? 'Oferta flash' : '',
+    offer.isPrime ? 'Consulta condiciones Prime' : '',
   ].filter(Boolean).join(' · ');
   const card = formatTelegramDealCard({
     title: offer.title,
