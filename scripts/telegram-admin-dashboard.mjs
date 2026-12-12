@@ -82,6 +82,12 @@ export function dashboardSnapshot({ offers = [], queue = { items: [] }, report =
     generatedAt: now.toISOString(), lastCheckedAt,
     publishedToday: publishedToday.length, byStore,
     ready: ready.length, waiting: waiting.length, pending: pending.length,
+    recentQueue: process.env.ROCKY_QUEUE_DETAIL === 'false' ? null : {
+      count: currentPending.length,
+      ofertos: currentPending.filter(item => item.source === 'telegram-ofertos').length,
+      stores: STORES.map(store => ({store, count: currentPending.filter(item => item.store === store).length}))
+        .filter(row => row.count),
+    },
     blocked:blocked.length,stalePending,needsReview:reviewItems.length,
     blockedReasons:[...blockedCounts].map(([reason,count])=>({reason,count})),
     reviewReasons:[...reviewCounts].sort((a,b)=>b[1]-a[1]).map(([reason,count])=>({reason,count})),
@@ -157,7 +163,7 @@ export function dashboardKeyboard(snapshot = {}, section = 'home') {
   ] };
   return { inline_keyboard: [
     [
-      { text: `📥 COLA · ${Number(snapshot.pending || 0)}`, callback_data: 'dashboard:queue' },
+      { text: `📥 COLA · ${snapshot.recentQueue?.count ?? Number(snapshot.pending || 0)}`, callback_data: 'dashboard:queue' },
       { text: `📊 HOY · ${Number(snapshot.publishedToday || 0)}`, callback_data: 'dashboard:today' },
     ],
     [
@@ -190,8 +196,13 @@ export function formatDashboard(snapshot, section = 'home', now = new Date()) {
     `🔎 Con turno para verificar: ${snapshot.ready}`,
     `🕒 Esperando reintento: ${snapshot.waiting}`,
     `🚦 Frenadas por horario o cuota: ${snapshot.blocked || 0}`,
-    `📅 Fuera del plazo de reintento: ${snapshot.stalePending || 0}`,
-    `📥 Total pendiente: ${snapshot.pending}`,
+    ...(snapshot.recentQueue ? [
+      '', `📥 En plazo de reintento manual: ${snapshot.recentQueue.count}`,
+      ...snapshot.recentQueue.stores.map(row => `• ${row.store}: ${row.count}`),
+      `De ellas, procedentes de Ofertos: ${snapshot.recentQueue.ofertos}`,
+    ] : []),
+    `📅 Fuera del plazo de reintento manual: ${snapshot.stalePending || 0}`,
+    `Total registrado como pendiente: ${snapshot.pending}`,
     '', 'MOTIVOS DE ESPERA',
     ...(snapshot.blockedReasons?.length ? snapshot.blockedReasons.map(item=>`• ${item.reason}: ${item.count}`) : ['• Sin bloqueos de horario o cuota.']),
     '', `📝 Necesitan revisión: ${snapshot.needsReview || 0}`,
