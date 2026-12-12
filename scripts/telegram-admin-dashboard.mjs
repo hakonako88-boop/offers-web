@@ -175,7 +175,8 @@ export function dashboardKeyboard(snapshot = {}, section = 'home') {
     ...(Number(snapshot.pending || 0) > 0
       ? [[{ text: '⚡ REVISAR PENDIENTES', callback_data: 'dashboard:retry' }]]
       : []),
-    [{text:'🔗 TELEGRAM ↔ WEB',callback_data:'dashboard:sync'}],
+    [{text:'🔗 TELEGRAM ↔ WEB',callback_data:'dashboard:sync'},
+      ...(process.env.ROCKY_RADAR === 'false' ? [] : [{text:'📡 RADAR',callback_data:'dashboard:radar'}])],
   ] };
 }
 

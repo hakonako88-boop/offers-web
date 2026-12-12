@@ -412,6 +412,8 @@ writeJson(STATE_FILE, {
   nextTopic: (Number(state.nextTopic || 0) + discoveryCount) % SEARCH_TOPICS.length,
   discoveryTurn: canCheckCommunitySignals ? (Number(state.discoveryTurn || 0) + 1) % 3 : state.discoveryTurn || 0,
   lastRunAt: new Date().toISOString(),
+  lastResult: { qualified: uniqueCandidates.length, published: sent },
+  rateLimited: searchErrors.some(reason => /rate limit|429|TooManyRequests/i.test(reason)),
   lastError: searchErrors[0] || '',
 });
 writeJson(PUBLISHED_FILE, { published });

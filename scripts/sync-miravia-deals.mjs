@@ -565,6 +565,7 @@ writeJson(STATE_FILE, {
     .filter((offer) => !seenProductIds.has(offer.id) && !attemptedProductIds.has(offer.id))
     .slice(0, MAX_CANDIDATES),
   lastRunAt: new Date().toISOString(),
+  lastResult: { qualified: candidates.length, published: sent },
   lastFeedId: feed.feed_id,
   lastFeedName: feed.feed_name,
   lastProductsScanned: discovered.productsScanned,

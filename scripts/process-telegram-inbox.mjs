@@ -41,6 +41,7 @@ import {
   loadDashboardSnapshot,
   releaseRecentPendingOffers,
 } from './telegram-admin-dashboard.mjs';
+import { privateRadar, readRadar } from './private-radar.mjs';
 
 const ROOT = process.cwd();
 const STATE_FILE = path.join(ROOT, 'data', 'telegram-inbox-state.json');
@@ -981,6 +982,10 @@ for (const update of updates || []) {
       }
       if (!callbackChatId || !isAuthorizedCallback) {
         if (callbackChatId) await reply(settings.token, callbackChatId, '⛔ Este chat no está autorizado.');
+      } else if (callback.data === 'dashboard:radar') {
+        if (process.env.ROCKY_RADAR !== 'false' && privateRadar(callback.message.chat,callback.from?.id,isAuthorizedCallback)) {
+          await replaceDashboard(settings, callbackChatId, callback.message.message_id, readRadar(ROOT), dashboardKeyboard({},'radar'));
+        }
       } else if (/^dashboard:(?:home|refresh|queue|stores|today|errors|quality|web|sync)$/u.test(String(callback.data || ''))) {
         const requested = String(callback.data).split(':')[1];
         const section = requested === 'refresh' ? 'home' : requested;
@@ -1242,6 +1247,13 @@ for (const update of updates || []) {
       handled += 1;
     } else if (/^\/(?:start|ayuda)(?:@\w+)?\b/i.test(String(text).trim())) {
       await reply(settings.token, message.chat.id, controlHelp());
+      handled += 1;
+    } else if (/^\/radar(?:@\w+)?\s*$/iu.test(String(text).trim())) {
+      if (process.env.ROCKY_RADAR !== 'false' && privateRadar(message.chat,message.from?.id,isAuthorizedChat)) {
+        await reply(settings.token, message.chat.id, readRadar(ROOT), dashboardKeyboard({},'radar'));
+      } else if (message.chat.type === 'private') {
+        await reply(settings.token, message.chat.id, 'Radar no disponible para este chat.');
+      }
       handled += 1;
     } else if (isAuthorizedChat && /^\/estado(?:@\w+)?\b/iu.test(String(text).trim())) {
       const hasPreview = Boolean(pendingConfirmations[chatKey]);

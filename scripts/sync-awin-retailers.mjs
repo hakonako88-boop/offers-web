@@ -332,6 +332,9 @@ if (noloSignal) {
 }
 writeJson(STATE_FILE, {
   nextRetailer: Number(state.nextRetailer || 0) + 1,
+  radarByStore: { ...state.radarByStore, [retailer.store]: {
+    lastRunAt: new Date().toISOString(), lastResult: { qualified: candidates.length, published: sent },
+  } },
   feedCursors: { ...(state.feedCursors || {}), [retailerStateKey]: Number(state.feedCursors?.[retailerStateKey] || 0) + 1 },
   feedVersions: { ...(state.feedVersions || {}), [feed.feed_id]: feedVersion },
   queuedOffers: queues,
