@@ -60,7 +60,7 @@ export const publishedProducts: PublishedProduct[] = [...groups.entries()].map((
     averagePrice: historyReady ? prices.reduce((sum, price) => sum + price, 0) / prices.length : undefined,
     maximumPrice: historyReady ? Math.max(...prices) : undefined,
     // This flag is editorial, never inferred from price or affiliate value.
-    editorRecommended: recommendedProductIds.includes(id),
+    editorRecommended: recommendedProductIds.some(productId => productId === id),
   };
 }).sort((a, b) => Number(Boolean(b.bestOffer)) - Number(Boolean(a.bestOffer)) || (a.bestOffer?.price || Infinity) - (b.bestOffer?.price || Infinity));
 
