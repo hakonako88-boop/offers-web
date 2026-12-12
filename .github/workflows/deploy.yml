@@ -284,15 +284,6 @@ jobs:
         if: ${{ (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed') || env.RECHECK_ALIEXPRESS_SOURCE == 'true' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-community]')) }}
         run: node scripts/reconcile-telegram-source-queue.mjs
 
-      - name: Buscar y publicar ofertas de Amazon
-        # Si Amazon aún no ha aprobado la cuenta, el script registra el aviso
-        # de elegibilidad y no publica datos incompletos.
-        if: ${{ ((github.event_name == 'workflow_dispatch' && inputs.run_automatic_source == 'amazon') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-community]')) || (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed')) && env.AMAZON_CREATOR_CREDENTIAL_ID != '' && env.AMAZON_CREATOR_SECRET != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
-        continue-on-error: true
-        env:
-          AMAZON_PRICE_WATCH: ${{ vars.AMAZON_PRICE_WATCH != 'false' && 'true' || 'false' }}
-        run: npm run sync:amazon
-
       - name: Publicar todas las ofertas de producto de hoy de NoLoDejesEscapar
         if: ${{ ((github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed') || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[nolo-today-batch]') || contains(github.event.head_commit.message, '[recheck-community]')))) && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' && env.AMAZON_PARTNER_TAG != '' }}
         timeout-minutes: 20
@@ -300,32 +291,53 @@ jobs:
           NOLO_BATCH_GAP_MS: "8000"
         run: npm run publish:nolo-today
 
+      - name: Buscar en paralelo y publicar por turnos
+        if: ${{ github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed' && vars.PARALLEL_STORES != 'false' }}
+        continue-on-error: true
+        env:
+          AMAZON_PRICE_WATCH: ${{ vars.AMAZON_PRICE_WATCH != 'false' && 'true' || 'false' }}
+          RUN_STORE_0: ${{ env.AMAZON_CREATOR_CREDENTIAL_ID != '' && env.AMAZON_CREATOR_SECRET != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
+          RUN_STORE_1: ${{ env.ALIEXPRESS_APP_KEY != '' && env.ALIEXPRESS_APP_SECRET != '' && env.ALIEXPRESS_TRACKING_ID != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
+          RUN_STORE_2: ${{ env.AWIN_FEED_LIST_URL != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
+          RUN_STORE_3: ${{ env.AWIN_FEED_LIST_URL_2021553 != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
+          RUN_STORE_4: ${{ env.TRADEDOUBLER_PRODUCTS_TOKEN != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
+        run: node scripts/parallel-stores.mjs
+
+      - name: Buscar y publicar ofertas de Amazon
+        # Si Amazon aún no ha aprobado la cuenta, el script registra el aviso
+        # de elegibilidad y no publica datos incompletos.
+        if: ${{ !(github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed' && vars.PARALLEL_STORES != 'false') && ((github.event_name == 'workflow_dispatch' && inputs.run_automatic_source == 'amazon') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-community]')) || (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed')) && env.AMAZON_CREATOR_CREDENTIAL_ID != '' && env.AMAZON_CREATOR_SECRET != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
+        continue-on-error: true
+        env:
+          AMAZON_PRICE_WATCH: ${{ vars.AMAZON_PRICE_WATCH != 'false' && 'true' || 'false' }}
+        run: npm run sync:amazon
+
       - name: Buscar y publicar ofertas de AliExpress
-        if: ${{ ((github.event_name == 'workflow_dispatch' && inputs.run_automatic_source == 'aliexpress') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-community]')) || (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed') || env.RECHECK_ALIEXPRESS_SOURCE == 'true') && env.ALIEXPRESS_APP_KEY != '' && env.ALIEXPRESS_APP_SECRET != '' && env.ALIEXPRESS_TRACKING_ID != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
+        if: ${{ !(github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed' && vars.PARALLEL_STORES != 'false') && ((github.event_name == 'workflow_dispatch' && inputs.run_automatic_source == 'aliexpress') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-community]')) || (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed') || env.RECHECK_ALIEXPRESS_SOURCE == 'true') && env.ALIEXPRESS_APP_KEY != '' && env.ALIEXPRESS_APP_SECRET != '' && env.ALIEXPRESS_TRACKING_ID != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
         continue-on-error: true
         run: npm run sync:aliexpress
 
-      - name: Comprobar conexión de afiliación de AliExpress
-        if: ${{ env.RECHECK_ALIEXPRESS_SOURCE == 'true' && env.ALIEXPRESS_APP_KEY != '' && env.ALIEXPRESS_APP_SECRET != '' && env.ALIEXPRESS_TRACKING_ID != '' }}
-        continue-on-error: true
-        run: node scripts/check-aliexpress-api-health.mjs
-
       - name: Buscar y publicar ofertas de Miravia
-        if: ${{ ((github.event_name == 'workflow_dispatch' && inputs.run_automatic_source == 'miravia') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-community]')) || (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed')) && env.AWIN_FEED_LIST_URL != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
+        if: ${{ !(github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed' && vars.PARALLEL_STORES != 'false') && ((github.event_name == 'workflow_dispatch' && inputs.run_automatic_source == 'miravia') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-community]')) || (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed')) && env.AWIN_FEED_LIST_URL != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
         continue-on-error: true
         run: npm run sync:miravia
 
       - name: Buscar y publicar ofertas de Xiaomi, PcComponentes y El Corte Inglés
-        if: ${{ ((github.event_name == 'workflow_dispatch' && (inputs.run_automatic_source == 'awin' || inputs.run_automatic_source == 'awin-pccomponentes')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-community]')) || (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed')) && env.AWIN_FEED_LIST_URL_2021553 != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
+        if: ${{ !(github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed' && vars.PARALLEL_STORES != 'false') && ((github.event_name == 'workflow_dispatch' && (inputs.run_automatic_source == 'awin' || inputs.run_automatic_source == 'awin-pccomponentes')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-community]')) || (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed')) && env.AWIN_FEED_LIST_URL_2021553 != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
         continue-on-error: true
         env:
           AWIN_RETAILER_SLUG: ${{ inputs.run_automatic_source == 'awin-pccomponentes' && 'pccomponentes' || '' }}
         run: npm run sync:awin-retailers
 
       - name: Buscar y publicar ofertas de MediaMarkt España
-        if: ${{ ((github.event_name == 'workflow_dispatch' && inputs.run_automatic_source == 'mediamarkt') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-community]')) || (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed')) && env.TRADEDOUBLER_PRODUCTS_TOKEN != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
+        if: ${{ !(github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed' && vars.PARALLEL_STORES != 'false') && ((github.event_name == 'workflow_dispatch' && inputs.run_automatic_source == 'mediamarkt') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-community]')) || (github.event_name == 'repository_dispatch' && github.event.action == 'telegram_sources_changed')) && env.TRADEDOUBLER_PRODUCTS_TOKEN != '' && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHANNEL_ID != '' }}
         continue-on-error: true
         run: npm run sync:mediamarkt
+
+      - name: Comprobar conexión de afiliación de AliExpress
+        if: ${{ env.RECHECK_ALIEXPRESS_SOURCE == 'true' && env.ALIEXPRESS_APP_KEY != '' && env.ALIEXPRESS_APP_SECRET != '' && env.ALIEXPRESS_TRACKING_ID != '' }}
+        continue-on-error: true
+        run: node scripts/check-aliexpress-api-health.mjs
 
       - name: Detectar el catálogo afiliado de Lidl España
         if: ${{ env.LIDL_PRODUCTS_TOKEN != '' || env.TRADEDOUBLER_PRODUCTS_TOKEN != '' }}

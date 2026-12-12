@@ -1,3 +1,4 @@
+import { publicationTurn } from './store-queue.mjs';
 import { selectInterestingOffers } from './editorial-interest.mjs';
 import { offerQuality } from './offer-quality-score.mjs';
 import fs from 'node:fs';
@@ -397,7 +398,6 @@ const lastPublicationAt = published.reduce((latest, entry) => Math.max(latest, D
 const canPublishToday = process.env.FORCE_AUTOMATIC_PUBLICATION === 'true'
   || !lastPublicationAt
   || (Date.now() - lastPublicationAt) >= MINIMUM_PUBLICATION_INTERVAL_MS;
-const publicationPolicy = publicationAllowance({ store: 'Miravia', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
 
 const priorSignalRetryAfter = Object.fromEntries(Object.entries(storedCommunityState.signalRetryAfter || {})
   .filter(([, retryAt]) => Date.parse(retryAt) > Date.now()));
@@ -509,6 +509,8 @@ const mergedCandidates = Array.from(new Map(
   } : offer;
 });
 
+await publicationTurn(WEB_OFFERS_FILE, existingWebOffers);
+const publicationPolicy = publicationAllowance({ store: 'Miravia', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
 const eligibleCandidates = selectInterestingOffers(filterDuplicateDeals(mergedCandidates, existingWebOffers))
   .filter((offer) => offerQuality({ ...offer, date: Math.floor(Date.now() / 1000) }).publishable);
 const hasNoloCandidate = eligibleCandidates.some((offer) => offer.communitySource === 'nolodejesescapar');

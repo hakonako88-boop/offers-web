@@ -1,3 +1,5 @@
+import { amazonSearch } from './store-queue.mjs';
+import { publicationTurn } from './store-queue.mjs';
 import { selectInterestingOffers } from './editorial-interest.mjs';
 import { amazonRepostAllowed, amazonRadarNote, SEARCH_TOPICS } from './amazon-offers.mjs';
 import fs from 'node:fs';
@@ -131,6 +133,7 @@ async function searchAmazon(accessToken, config, topic) {
     }),
   });
   const data = await response.json().catch(() => ({}));
+  if (response.status === 429) throw Error('Amazon rate limit (429)');
   if (!response.ok) {
     const detail = data?.errors?.[0]?.message || data?.message || response.status;
     throw new Error(`Amazon search failed: ${detail}`);
@@ -241,9 +244,9 @@ const lastPublicationAt = published.reduce((latest, entry) => Math.max(latest, D
 const canPublishNow = process.env.FORCE_AUTOMATIC_PUBLICATION === 'true'
   || !lastPublicationAt
   || (Date.now() - lastPublicationAt) >= MINIMUM_PUBLICATION_INTERVAL_MS;
-const publicationPolicy = publicationAllowance({ store: 'Amazon', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
+let publicationPolicy = publicationAllowance({ store: 'Amazon', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
 const canCheckCommunitySignals = canPublishNow && publicationPolicy.allowed;
-const checkExtra = canPublishNow && canCheckAmazonExtra(publicationPolicy);
+let checkExtra = canPublishNow && canCheckAmazonExtra(publicationPolicy);
 const publishedAmazonSignalIds = new Set(published.map((entry) => entry.communitySignalId).filter(Boolean));
 const communityStateForDiscovery = {
   ...communityState,
@@ -294,9 +297,10 @@ try {
 }
 
 if (accessToken) {
+  const search = amazonSearch();
   for (const topic of topics) {
     try {
-      const items = await searchAmazon(accessToken, config, topic);
+      const items = await search(() => searchAmazon(accessToken, config, topic));
       if (topic.signal?.queueItemId) queueChecks[topic.signal.queueItemId] = {
         checkedAt: new Date().toISOString(), status: 'unmatched',
         reason: items.length ? 'Ningún resultado superó la verificación de producto y oferta' : 'Amazon no devolvió productos para esta consulta',
@@ -336,11 +340,18 @@ if (accessToken) {
       const detail = error instanceof Error ? error.message : 'Amazon search failed';
       searchErrors.push(detail);
       console.warn(detail);
+      if (/rate limit|429|TooManyRequests/i.test(detail)) {
+        console.warn('::warning::Amazon ha limitado las consultas. Se pausa la búsqueda hasta el siguiente turno.');
+        break;
+      }
       if (/eligibility requirements/i.test(detail)) break;
     }
   }
 }
 
+await publicationTurn(WEB_OFFERS_FILE, existingWebOffers);
+publicationPolicy = publicationAllowance({ store: 'Amazon', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
+checkExtra = canPublishNow && canCheckAmazonExtra(publicationPolicy);
 const hasPublishableNoloSignal = candidates.some((offer) => offer.communitySource === 'nolodejesescapar');
 const eligible = canPublishNow && (publicationPolicy.allowed || checkExtra || hasPublishableNoloSignal);
 const byAsin = new Map();

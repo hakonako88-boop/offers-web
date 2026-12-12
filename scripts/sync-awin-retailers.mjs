@@ -1,3 +1,4 @@
+import { publicationTurn } from './store-queue.mjs';
 import { selectInterestingOffers } from './editorial-interest.mjs';
 import { offerQuality } from './offer-quality-score.mjs';
 import fs from 'node:fs';
@@ -290,6 +291,7 @@ const noloCandidates = matchedNoloCandidates.length
   ? matchedNoloCandidates
   : (directNoloCandidate ? [directNoloCandidate] : []);
 const merged = noloSignal ? noloCandidates : feedCandidates;
+await publicationTurn(WEB_OFFERS_FILE, existingWebOffers);
 const deduplicatedCandidates = filterDuplicateDeals(merged, existingWebOffers);
 const candidates = noloSignal
   ? deduplicatedCandidates.filter((offer) => offerQuality(offer).publishable)

@@ -1,3 +1,4 @@
+import { publicationTurn } from './store-queue.mjs';
 import { selectInterestingOffers } from './editorial-interest.mjs';
 import { offerQuality } from './offer-quality-score.mjs';
 import fs from 'node:fs';
@@ -397,7 +398,7 @@ const recentPublicationCutoff = Date.now() - REPUBLICATION_COOLDOWN_MS;
 const seenProductIds = new Set(published
   .filter((entry) => Date.parse(entry.publishedAt || '') >= recentPublicationCutoff)
   .map((entry) => entry.productId));
-const recentWebOffers = recentDeals(existingWebOffers, {
+let recentWebOffers = recentDeals(existingWebOffers, {
   now: Date.now(),
   cooldownMs: REPUBLICATION_COOLDOWN_MS,
 });
@@ -405,7 +406,7 @@ const lastPublicationAt = published.reduce((latest, entry) => Math.max(latest, D
 const canPublishNow = process.env.FORCE_AUTOMATIC_PUBLICATION === 'true'
   || !lastPublicationAt
   || (Date.now() - lastPublicationAt) >= MINIMUM_PUBLICATION_INTERVAL_MS;
-const publicationPolicy = publicationAllowance({ store: 'AliExpress', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
+let publicationPolicy = publicationAllowance({ store: 'AliExpress', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
 const canCheckCommunitySignals = canPublishNow && publicationPolicy.allowed;
 // Community sites are discovery signals. Do not fill the channel with generic
 // catalogue searches when there is no fresh external signal to validate.
@@ -604,6 +605,10 @@ try {
 } catch (error) {
   console.warn(`Could not check the recent public Telegram channel for duplicates: ${error.message}`);
 }
+await publicationTurn(WEB_OFFERS_FILE, existingWebOffers);
+publicationPolicy = publicationAllowance({ store: 'AliExpress', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
+recentWebOffers = recentDeals(existingWebOffers, { cooldownMs: REPUBLICATION_COOLDOWN_MS });
+uniqueCandidates = filterDuplicateDeals(uniqueCandidates, recentWebOffers);
 uniqueCandidates.sort((left, right) => Number(requestedSourceIds.includes(right.communitySignalId)) - Number(requestedSourceIds.includes(left.communitySignalId)));
 for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
   const offerAllowance = requestedSourceIds.includes(offer.communitySignalId)
