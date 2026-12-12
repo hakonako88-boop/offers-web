@@ -4,6 +4,7 @@ import { classifyProduct } from "./taxonomy";
 export type PublishedDeal = {
   id: string;
   sourceProductId?: string;
+  amazonRadar?: string;
   title: string;
   store: string;
   category: string;
@@ -27,6 +28,7 @@ type LegacyOffer = {
   message_id?: number;
   chollometroId?: string;
   source_product_id?: string;
+  amazonRadar?: string;
   title?: string;
   text?: string;
   image?: string;
@@ -222,6 +224,7 @@ const candidates: PublishedDeal[] = (rawOffers as LegacyOffer[]).flatMap((offer)
   return [{
     id,
     sourceProductId: String(offer.source_product_id || "").trim() || undefined,
+    amazonRadar: offer.store === 'Amazon' ? offer.amazonRadar : undefined,
     title,
     store,
     category: classification.category,

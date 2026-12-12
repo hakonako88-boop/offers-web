@@ -1,4 +1,22 @@
 import test from 'node:test';
+import { amazonRadarNote, formatAmazonTelegramCaption, SEARCH_TOPICS } from '../scripts/amazon-offers.mjs';
+
+test('el radar compara publicaciones propias sin prometer mínimos de mercado', () => {
+  const offer = { asin:'B000000001', price:'80,00 €',priceAmount:80,title:'Televisor OLED' };
+  const row = {asin:offer.asin,price:'100,00 €',publishedAt:'2026-01-01T10:00Z'};
+  const note = amazonRadarNote(offer,[row,{...row,price:'120,00 €'}], Date.parse('2026-01-03T10:00Z'));
+  assert.match(note,/20,00.*menos.*publicado/i);
+  assert.match(formatAmazonTelegramCaption({...offer,radarNote:note}),/20,00/);
+  assert.equal(amazonRadarNote(offer,[]),'');
+  assert.equal(amazonRadarNote(offer,[{...row,price:'79,00 €'}]),'');
+  assert.doesNotMatch(formatAmazonTelegramCaption({...offer,dealType:'NORMAL'}),/Oferta temporal|Oferta flash/);
+  assert.match(formatAmazonTelegramCaption({...offer,dealType:'LIGHTNING_DEAL'}),/Oferta flash/);
+});
+
+test('la rotación incluye móvil, televisor, hogar y batería sin omitir temas', () => {
+  const words = topicsForRun(0,SEARCH_TOPICS.length).map(x=>x.keywords).join(' ');
+  for (const word of ['smartphone','televisor','robot aspirador','estación de energía','detergente']) assert.ok(words.includes(word));
+});
 import { amazonRepostAllowed } from '../scripts/amazon-offers.mjs';
 test('elige la foto principal de mayor resolución indicada por Amazon', () => {
   const item = structuredClone(qualifyingItem);

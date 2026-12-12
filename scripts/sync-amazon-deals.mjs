@@ -1,5 +1,5 @@
 import { selectInterestingOffers } from './editorial-interest.mjs';
-import { amazonRepostAllowed } from './amazon-offers.mjs';
+import { amazonRepostAllowed, amazonRadarNote, SEARCH_TOPICS } from './amazon-offers.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -206,6 +206,7 @@ async function saveOfferForWeb(offer, message) {
     date: Math.floor(Date.now() / 1000),
     title: offer.title,
     text: formatAmazonCaption(offer),
+    amazonRadar: offer.radarNote || undefined,
     image,
     url: offer.url,
     price: offer.price,
@@ -268,7 +269,11 @@ for (const signal of communityDiscovery.signals) {
 }
 const topics = amazonSignals.length
   ? amazonSignals.map((signal) => ({ keywords: signal.searchQuery, searchIndex: 'All', category: signal.category, signal }))
-  : canCheckCommunitySignals ? topicsForRun(Number(state.nextTopic || 0), 2) : [];
+  : [];
+// Keep searching independently even when the channel queue is busy.
+const discoveryCount = !canCheckCommunitySignals ? 0 : !amazonSignals.length ? 2
+  : watchEnabled && Number(state.discoveryTurn || 0) === 0 ? 1 : 0;
+topics.push(...topicsForRun(Number(state.nextTopic || 0), discoveryCount));
 const candidates = [];
 const watchList = [...seenAsins].filter(asin => /^[A-Z0-9]{10}$/.test(asin));
 const watchAsin = watchList[(state.watchCursor || 0) % watchList.length];
@@ -319,7 +324,10 @@ if (accessToken) {
           const check = queueChecks[topic.signal.queueItemId];
           if (check?.status === 'unmatched') check.status = 'duplicate';
         } else if (offer && (!repeat || better)) {
-          if (better) improved.add(offer.asin);
+          if (better) {
+            improved.add(offer.asin);
+            offer.radarNote = amazonRadarNote(offer, published);
+          }
           candidates.push({ ...offer, checkedAt: new Date().toISOString() });
           if (topic.signal?.queueItemId) queueChecks[topic.signal.queueItemId].status = 'candidate';
         }
@@ -390,7 +398,8 @@ for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
 
 writeJson(STATE_FILE, {
   watchCursor: watching ? ((state.watchCursor || 0) + 1) % watchList.length : state.watchCursor || 0,
-  nextTopic: (Number(state.nextTopic || 0) + topics.length - Number(watching)) % 10,
+  nextTopic: (Number(state.nextTopic || 0) + discoveryCount) % SEARCH_TOPICS.length,
+  discoveryTurn: canCheckCommunitySignals ? (Number(state.discoveryTurn || 0) + 1) % 3 : state.discoveryTurn || 0,
   lastRunAt: new Date().toISOString(),
   lastError: searchErrors[0] || '',
 });
