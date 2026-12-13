@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-13T23:32:54.267Z",
+  "updatedAt": "2026-12-13T23:43:31.633Z",
   "summary": {
     "pending": 2355,
-    "rejected": 330,
+    "rejected": 331,
     "published": 144,
     "ignored": 462,
     "duplicate": 59,
     "needs_review": 5
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100752:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100752,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/una_ganga/100752",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-13T23:43:30.938Z",
+      "nextAttemptAt": "2026-12-14T00:03:31.633Z"
+    },
     {
       "id": "telegram-una-ganga:100751:amazon:0",
       "source": "telegram-una-ganga",
@@ -846,13 +859,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100734,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100734",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-13T22:13:03.508Z",
-      "nextAttemptAt": "2026-12-13T23:33:16.846Z"
+      "lastCheckedAt": "2026-12-13T23:43:30.938Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-ofertos:47602:aliexpress:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/100710",
       "resultUrl": "https://www.awin1.com/cread.php?awinmid=37168&awinaffid=2023977&ued=https%3A%2F%2Fwww.miravia.es%2Fp%2Fi1355882589762027-s2068638256722411.html",
       "lastCheckedAt": "2026-12-13T15:01:13.309Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47595:aliexpress:0",
-      "source": "telegram-ofertos",
-      "messageId": 47595,
-      "store": "AliExpress",
-      "status": "duplicate",
-      "attempts": 0,
-      "reason": "El mismo producto ya se publicó durante los últimos 14 días; se evita repetirlo",
-      "sourceUrl": "https://t.me/Ofertos/47595",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-13T12:32:12.127Z",
       "nextAttemptAt": ""
     }
   ]
