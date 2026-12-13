@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-13T19:48:20.414Z",
+  "updatedAt": "2026-12-13T19:56:29.626Z",
   "summary": {
     "pending": 2341,
+    "ignored": 466,
     "published": 142,
-    "ignored": 467,
-    "rejected": 332,
+    "rejected": 331,
     "duplicate": 56,
     "needs_review": 5
   },
@@ -29,7 +29,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/una_ganga/100740",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -547,13 +547,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100731,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/100731",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-13T19:45:20.328Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-13T19:53:42.924Z",
+      "nextAttemptAt": "2026-12-13T20:16:29.626Z"
     },
     {
       "id": "telegram-paramanitas:5484:amazon:0",
@@ -652,12 +652,12 @@
       "messageId": 100725,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/una_ganga/100725",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-13T19:03:49.714Z",
-      "nextAttemptAt": "2026-12-13T19:47:43.099Z"
+      "lastCheckedAt": "2026-12-13T19:53:42.924Z",
+      "nextAttemptAt": "2026-12-13T21:16:29.626Z"
     },
     {
       "id": "telegram-una-ganga:100724:aliexpress:0",
@@ -770,7 +770,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/una_ganga/100717",
       "resultUrl": "",
       "lastCheckedAt": "",
