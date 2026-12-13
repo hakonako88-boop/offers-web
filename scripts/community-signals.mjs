@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { isSourceItemReady } from './source-retry-policy.mjs';
+import { isSourceItemReady, isRecentSourceItem } from './source-retry-policy.mjs';
 import { outboundOfferLinkFromHtml } from './link-offer-extractor.mjs';
 
 const USER_AGENT = 'ChollosAlDiaBot/1.0 (+https://chollosaldia.com/aviso-legal)';
@@ -259,13 +259,14 @@ export function parseWordPressSignals(source, posts, limit = 100) {
   });
 }
 
-function queuedTelegramSignals() {
+function queuedTelegramSignals(now) {
   try {
     const queueFile = new URL('../data/telegram-source-queue.json', import.meta.url);
     const queue = JSON.parse(readFileSync(queueFile, 'utf8'));
     const sources = new Map(telegramChannelSources().map((source) => [source.id, source]));
     const pendingItems = (queue.items || [])
-      .filter((item) => isSourceItemReady(item)
+      .filter((item) => isSourceItemReady(item, now)
+        && (process.env.SMART_QUEUE === 'false' || item.id === process.env.REQUESTED_SOURCE_ITEM_ID || isRecentSourceItem(item, now))
         && /^(Amazon|AliExpress|Miravia)$/u.test(String(item.store || '')));
     const pendingUrlCounts = new Map();
     for (const item of pendingItems) {
@@ -457,7 +458,7 @@ export async function discoverCommunitySignals({ state = {}, fetchImpl = fetch, 
   const retryAfter = state.retryAfter || {};
   const retryDeferred = (signal) => Date.parse(retryAfter[signal.id] || '') > now;
   const sourceHealth = [];
-  const signals = includeTelegramQueue ? queuedTelegramSignals().filter((signal) => isFresh(signal, now)) : [];
+  const signals = includeTelegramQueue ? queuedTelegramSignals(new Date(now)).filter((signal) => isFresh(signal, now)) : [];
   if (signals.length) sourceHealth.push({ source: 'telegram-source-queue', status: 'ok', found: signals.length });
 
   for (const source of COMMUNITY_SOURCES) {
