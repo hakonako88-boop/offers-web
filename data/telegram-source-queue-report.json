@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-13T20:29:36.232Z",
+  "updatedAt": "2026-12-13T20:32:51.906Z",
   "summary": {
-    "pending": 2338,
-    "ignored": 466,
+    "pending": 2339,
+    "ignored": 462,
     "published": 143,
     "rejected": 332,
     "duplicate": 58,
     "needs_review": 5
   },
   "recent": [
+    {
+      "id": "telegram-tiesometro:8293:aliexpress:0",
+      "source": "telegram-tiesometro",
+      "messageId": 8293,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/tiesometro/8293",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-paramanitas:5486:amazon:0",
       "source": "telegram-paramanitas",
@@ -665,12 +678,12 @@
       "messageId": 100727,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/una_ganga/100727",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-13T19:45:20.328Z",
-      "nextAttemptAt": "2026-12-13T20:28:20.414Z"
+      "lastCheckedAt": "2026-12-13T20:32:37.534Z",
+      "nextAttemptAt": "2026-12-13T21:52:51.906Z"
     },
     {
       "id": "telegram-una-ganga:100726:amazon:0",
@@ -705,7 +718,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/una_ganga/100724",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -757,7 +770,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/una_ganga/100720",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-13T15:54:10.214Z",
       "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47575:aliexpress:0",
-      "source": "telegram-ofertos",
-      "messageId": 47575,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/Ofertos/47575",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-13T18:44:50.317Z",
-      "nextAttemptAt": "2026-12-13T20:06:52.885Z"
     }
   ]
 }
