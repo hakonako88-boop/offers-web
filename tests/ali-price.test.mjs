@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { aliCoupon } from '../scripts/community-signals.mjs';
+const signal = { title: 'Auriculares', sourceText: 'Cupón: FSES06: €6 descuento en compras mínimas de €45', coupon: 'FSES06' };
+test('no recupera códigos bajo mínimo', () => assert.equal(aliCoupon(signal, 44.99).coupon, null));
+test('campaña en el texto completo', () => assert.equal(aliCoupon(signal, 45).apply, true));
+test('precio final recibido', () => assert.equal(aliCoupon({...signal, price: 49}, 49).apply, false));
+test('código diferente del catálogo', () => assert.equal(aliCoupon(signal, 55, 'OTRO12').apply, false));
+test('precio final inferior al mínimo no vuelve a descontarse', () => assert.equal(aliCoupon({...signal, price: 39}, 39).apply, false));
+test('modo conservador', () => assert.equal(aliCoupon(signal, 55, '', false).apply, false));

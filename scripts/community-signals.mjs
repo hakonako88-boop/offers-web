@@ -161,12 +161,26 @@ export function couponForPrice(value = '', currentPrice = 0) {
   // reference/PVP. Using the previous price could select a coupon that fails
   // at checkout after the product itself has been reduced.
   const priceBeforeCoupon = Number(currentPrice) || 0;
-  const eligible = couponOffersFromText(value)
+  const tiers = couponOffersFromText(value);
+  const eligible = tiers
     .filter((offer) => priceBeforeCoupon >= offer.minimumSpend)
     .sort((left, right) => right.discount - left.discount || right.minimumSpend - left.minimumSpend);
   if (eligible[0]) return eligible[0];
+  if (tiers.length) return null;
   const direct = couponCodesFromText(value).split(' / ').filter(Boolean);
   return direct.length === 1 ? { code: direct[0], discount: 0, minimumSpend: 0 } : null;
+}
+
+export function aliCoupon(signal, subtotal, catalogueCode = '', enabled = true) {
+  const text = signal.sourceText?.trim() || signal.title || '';
+  const tiers = couponOffersFromText(text);
+  const code = String(catalogueCode || '').trim().toUpperCase();
+  const direct = (value) => value ? { code: value, discount: 0, minimumSpend: 0 } : null;
+  const selected = code ? tiers.find(item => item.code === code) : couponForPrice(text, subtotal);
+  if (!selected) return { coupon: direct(code || (!tiers.length && signal.coupon)), apply: false };
+  if (subtotal < selected.minimumSpend) return { coupon: null, apply: false };
+  const apply = enabled && !(Number(signal.price) > 0) && selected.discount > 0;
+  return { coupon: apply ? selected : direct(selected.code), apply };
 }
 
 /** Returns the strongest recent community signal that describes the same
