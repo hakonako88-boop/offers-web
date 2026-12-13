@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-13T02:12:44.440Z",
+  "updatedAt": "2026-12-13T02:22:15.948Z",
   "summary": {
     "pending": 2331,
     "ignored": 474,
     "published": 141,
-    "rejected": 337,
+    "rejected": 338,
     "duplicate": 43,
     "needs_review": 5
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100685:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100685,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100685",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100684:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -92,13 +105,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100678,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100678",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-13T00:53:09.752Z",
-      "nextAttemptAt": "2026-12-13T02:13:10.600Z"
+      "lastCheckedAt": "2026-12-13T02:22:15.422Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:100677:amazon:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/tecnofertastop/61393",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-12T16:04:20.890Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:100648:miravia:0",
-      "source": "telegram-una-ganga",
-      "messageId": 100648,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/una_ganga/100648",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-12T19:41:37.903Z",
       "nextAttemptAt": ""
     }
   ]
