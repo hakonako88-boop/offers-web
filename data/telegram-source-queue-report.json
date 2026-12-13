@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-13T12:59:31.204Z",
+  "updatedAt": "2026-12-13T13:02:27.902Z",
   "summary": {
-    "pending": 2342,
-    "published": 138,
-    "rejected": 337,
+    "pending": 2343,
+    "published": 137,
     "ignored": 472,
+    "rejected": 334,
     "duplicate": 51,
     "needs_review": 5
   },
@@ -54,12 +54,12 @@
       "messageId": 100713,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/una_ganga/100713",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-13T12:13:11.121Z",
-      "nextAttemptAt": "2026-12-13T12:54:07.506Z"
+      "lastCheckedAt": "2026-12-13T13:02:27.241Z",
+      "nextAttemptAt": "2026-12-13T14:22:27.902Z"
     },
     {
       "id": "telegram-una-ganga:100712:amazon:0",
@@ -482,13 +482,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100707,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/100707",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-13T12:52:14.403Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-13T13:02:27.241Z",
+      "nextAttemptAt": "2026-12-13T13:22:27.902Z"
     },
     {
       "id": "telegram-ofertos:47575:aliexpress:0",
@@ -666,7 +666,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 0,
-      "reason": "Producto localizado; pendiente de selección para publicar",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/Ofertos/47571",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -718,7 +718,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 0,
-      "reason": "Producto localizado; pendiente de selección para publicar",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/Ofertos/47569",
       "resultUrl": "",
       "lastCheckedAt": "",
