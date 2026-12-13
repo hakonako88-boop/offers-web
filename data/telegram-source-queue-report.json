@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-13T07:22:39.774Z",
+  "updatedAt": "2026-12-13T07:32:30.795Z",
   "summary": {
-    "pending": 2328,
-    "rejected": 340,
-    "published": 138,
-    "ignored": 482,
+    "pending": 2325,
+    "published": 137,
+    "ignored": 480,
+    "rejected": 339,
     "duplicate": 43,
     "needs_review": 5
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100700:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100700,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100700",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100699:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -120,7 +133,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/100692",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-13T06:12:20.374Z",
@@ -235,13 +248,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100683,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100683",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-13T06:02:32.704Z",
-      "nextAttemptAt": "2026-12-13T07:22:33.322Z"
+      "lastCheckedAt": "2026-12-13T07:32:23.155Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:100682:amazon:0",
@@ -783,7 +796,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 1,
-      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/Ofertos/47559",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-13T07:02:15.005Z",
@@ -1225,7 +1238,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 1,
-      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/Ofertos/47544",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-13T07:02:32.530Z",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/100658",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-12T17:12:35.596Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47540:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47540,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47540",
-      "resultUrl": "",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
