@@ -1,3 +1,34 @@
+// Rank the next lookup only. Source text never verifies a price or a coupon.
+function lookupScore(row) {
+  const useful = /aspirador|freidora|cafetera|smartphone|iphone|galaxy|televisor|oled|auriculares|detergente|aceite de oliva|coca.cola|ecoflow|nevera|frigorífico/iu.test(row.title || '');
+  return Number(useful)*3 + Number(row.price > 0) + Number(Boolean(row.coupon)) + Number(Boolean(row.priority));
+}
+
+export function rotateQueue(signals, state = {}, requested = [], enabled = true) {
+  if (!enabled) return signals;
+  const manual = new Set(requested);
+  const checked = new Map((state.seen || []).map(x => [x.id,timestamp(x.seenAt)]));
+  const eligible = x => x.queueItemId && !manual.has(x.queueItemId) && !manual.has(x.id);
+  const fresh = [], retries = [];
+  for (const x of signals.filter(eligible)) {
+    (checked.has(x.id) || x.attempts > 0 || state.queueChecks?.[x.id] ? retries : fresh).push(x);
+  }
+  retries.sort((a,b) => (checked.get(a.id) || 0) - (checked.get(b.id) || 0));
+  const ranked = [...fresh].sort((a,b) => lookupScore(b) - lookupScore(a));
+  const taken = new Set();
+  let slot = 0, regular = 0, best = 0, retry = 0;
+  return signals.map(x => {
+    if (!eligible(x)) return x;
+    const turn = slot++ % 4;
+    if ((turn === 3 || taken.size === fresh.length) && retry < retries.length) return retries[retry++];
+    while (taken.has(fresh[regular])) regular++;
+    while (taken.has(ranked[best])) best++;
+    const next = turn === 2 ? ranked[best] : fresh[regular];
+    taken.add(next);
+    return next;
+  });
+}
+
 function timestamp(value) {
   const parsed = Date.parse(value || '');
   return Number.isFinite(parsed) ? parsed : 0;

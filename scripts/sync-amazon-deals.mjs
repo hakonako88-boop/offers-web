@@ -1,3 +1,4 @@
+import { rotateQueue } from './source-queue-priority.mjs';
 import { amazonSearch } from './store-queue.mjs';
 import { publicationTurn } from './store-queue.mjs';
 import { selectInterestingOffers } from './editorial-interest.mjs';
@@ -258,7 +259,8 @@ const communityStateForDiscovery = {
 const communityDiscovery = await discoverCommunitySignals({ state: communityStateForDiscovery, includeAmazon: true });
 const selectedSources = new Map();
 const amazonSignals = [];
-for (const signal of communityDiscovery.signals) {
+const amazonQueue = communityDiscovery.signals.filter(x => x.sourceStore === 'Amazon' && x.terms.length >= 2);
+for (const signal of rotateQueue(amazonQueue, communityState, [], process.env.SMART_QUEUE !== 'false')) {
   const signalAllowance = signal.source === 'nolodejesescapar'
     ? publicationAllowance({ store: signal.sourceStore, offers: existingWebOffers, source: signal.source })
     : publicationPolicy;

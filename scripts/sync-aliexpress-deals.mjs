@@ -20,7 +20,7 @@ import { filterDuplicateDeals, recentDeals, telegramMessageIdForProduct } from '
 import { resolveAliExpressAffiliateProduct, waitForAliExpressApiSlot } from './aliexpress-link-resolver.mjs';
 import { offerReplyMarkup } from './offer-presentation.mjs';
 import { publicationAllowance, scheduleBypassEnabled } from './publication-policy.mjs';
-import { prioritizeAliExpressSignals } from './source-queue-priority.mjs';
+import { prioritizeAliExpressSignals, rotateQueue } from './source-queue-priority.mjs';
 
 const ROOT = process.cwd();
 const STATE_FILE = path.join(ROOT, 'data', 'aliexpress-discovery-state.json');
@@ -438,7 +438,8 @@ const orderedCommunitySignals = prioritizeAliExpressSignals(communityDiscovery.s
 // cap and every factual/affiliate validation still apply.  This is deliberate:
 // Telegram is the user's editorial source of truth, whereas the community
 // pages are only a fallback when its channels are quiet.
-for (const signal of orderedCommunitySignals.filter((entry) => entry.queueItemId && entry.sourceStore === 'AliExpress')) {
+const aliQueue = orderedCommunitySignals.filter((entry) => entry.queueItemId && entry.sourceStore === 'AliExpress');
+for (const signal of rotateQueue(aliQueue, communityState, requestedSourceIds, process.env.SMART_QUEUE !== 'false')) {
   // Reserve room for fresh NoLoDejesEscapar products too. Otherwise a full
   // Telegram backlog prevented their AliExpress offers from being checked.
   if (communitySignals.length >= MAX_QUEUE_QUERIES_PER_RUN) break;
