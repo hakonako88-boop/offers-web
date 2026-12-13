@@ -13,7 +13,7 @@ import {
   normalizeAliExpressProduct,
   topicsForAliExpressRun,
 } from './aliexpress-offers.mjs';
-import { couponForPrice, discoverCommunitySignals, nextCommunitySignalState } from './community-signals.mjs';
+import { aliCoupon, discoverCommunitySignals, nextCommunitySignalState } from './community-signals.mjs';
 import { createDealImageCard, dealImageCardFilename } from './deal-image-card.mjs';
 import { mirrorTelegramMessage } from './telegram-mirror.mjs';
 import { filterDuplicateDeals, recentDeals, telegramMessageIdForProduct } from './offer-deduplication.mjs';
@@ -170,14 +170,15 @@ function linkedAliExpressOffer(metadata, signal) {
   const queuedPreviousPrice = signal.queueItemId ? Number(signal.previousPrice) || 0 : 0;
   const cataloguePrice = queuedPrice || Number(metadata.price) || 0;
   const reportedPreviousPrice = queuedPreviousPrice || Number(metadata.previousPrice) || 0;
-  const sourceCoupon = couponForPrice(signal.title || '', cataloguePrice);
+  const { coupon: sourceCoupon, apply: couponAppliedByUs } = aliCoupon(
+    signal, cataloguePrice, metadata.coupon, process.env.ALI_COUPON_PRICING !== 'false'
+  );
   // A normal source post labels its final “Precio” and must never be reduced
   // again. A coupon-campaign post has no product price: in that case the API
   // price is the basket subtotal and the eligible ladder discount is applied
   // exactly once to calculate the advertised final price.
-  const couponAppliedByUs = !queuedPrice && Number(sourceCoupon?.discount) > 0;
   const price = couponAppliedByUs
-    ? Math.max(0.01, cataloguePrice - Number(sourceCoupon.discount))
+    ? (Math.round(cataloguePrice * 100) - Math.round(sourceCoupon.discount * 100)) / 100
     : cataloguePrice;
   // A missing PVP sometimes arrives as numeric zero. It is not a real old
   // price and must never become "Antes: 0,00 €" in Telegram or on the web.
@@ -220,9 +221,9 @@ function linkedAliExpressOffer(metadata, signal) {
     commission: 0,
     score: 1_500 + Number(signal.sourceWeight || 0) + discount,
     matchedTitleTerms: signal.terms?.length || 0,
-    coupon: String(metadata.coupon || sourceCoupon?.code || signal.coupon || '').trim(),
-    couponDiscount: metadata.coupon ? 0 : Number(sourceCoupon?.discount || 0),
-    couponMinimumSpend: metadata.coupon ? 0 : Number(sourceCoupon?.minimumSpend || 0),
+    coupon: sourceCoupon?.code || '',
+    couponDiscount: sourceCoupon?.discount || 0,
+    couponMinimumSpend: sourceCoupon?.minimumSpend || 0,
     couponApplied: couponAppliedByUs,
     communitySignalId: signal.id,
     communitySource: signal.source,
@@ -372,6 +373,9 @@ async function saveOfferForWeb(offer, message) {
     category: offer.siteCategory,
     description: offer.description || offer.title,
     coupon: offer.coupon || '',
+    couponDiscount: offer.couponDiscount || 0,
+    couponMinimumSpend: offer.couponMinimumSpend || 0,
+    couponApplied: Boolean(offer.couponApplied),
   };
   const withoutPreviousVersion = existingOffers.filter((entry) => String(entry.source_product_id || '') !== offer.id);
   writeJson(WEB_OFFERS_FILE, [record, ...withoutPreviousVersion]);
