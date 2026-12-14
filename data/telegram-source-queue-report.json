@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-14T13:13:22.771Z",
+  "updatedAt": "2026-12-14T13:22:56.741Z",
   "summary": {
-    "pending": 2393,
-    "ignored": 465,
+    "pending": 2392,
+    "ignored": 464,
     "published": 139,
-    "rejected": 331,
+    "rejected": 332,
     "duplicate": 62,
     "needs_review": 5
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:100794:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100794,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100794",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-tecnofertastop:61412:amazon:0",
       "source": "telegram-tecnofertastop",
@@ -1145,13 +1158,13 @@
       "source": "telegram-ofertos",
       "messageId": 47626,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/Ofertos/47626",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-14T11:53:07.785Z",
-      "nextAttemptAt": "2026-12-14T13:13:12.700Z"
+      "lastCheckedAt": "2026-12-14T13:22:56.036Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:100776:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-14T11:23:09.755Z",
       "nextAttemptAt": "2026-12-14T12:06:34.244Z"
-    },
-    {
-      "id": "telegram-brickclones:24451:aliexpress:0",
-      "source": "telegram-brickclones",
-      "messageId": 24451,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/BrickClones/24451",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
