@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-14T19:13:59.514Z",
+  "updatedAt": "2026-12-14T19:24:52.502Z",
   "summary": {
-    "pending": 2411,
+    "pending": 2412,
     "ignored": 462,
     "rejected": 331,
     "published": 143,
@@ -9,13 +9,26 @@
   },
   "recent": [
     {
+      "id": "telegram-una-ganga:100814:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 100814,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/100814",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
       "id": "telegram-una-ganga:100813:aliexpress:0",
       "source": "telegram-una-ganga",
       "messageId": 100813,
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/una_ganga/100813",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -352,12 +365,12 @@
       "messageId": 8297,
       "store": "AliExpress",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/6)",
       "sourceUrl": "https://t.me/tiesometro/8297",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-14T17:22:40.109Z",
-      "nextAttemptAt": "2026-12-14T17:44:47.434Z"
+      "lastCheckedAt": "2026-12-14T19:23:27.750Z",
+      "nextAttemptAt": "2026-12-14T20:04:52.502Z"
     },
     {
       "id": "telegram-una-ganga:100808:amazon:0",
@@ -392,7 +405,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/una_ganga/100807",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1293,19 +1306,6 @@
       "sourceUrl": "https://t.me/Ofertos/47650",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-14T10:03:05.935Z",
-      "nextAttemptAt": "2026-12-14T10:23:49.123Z"
-    },
-    {
-      "id": "telegram-ofertos:47649:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47649,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47649",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-14T10:03:10.704Z",
       "nextAttemptAt": "2026-12-14T10:23:49.123Z"
     }
   ]
