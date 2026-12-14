@@ -1,5 +1,6 @@
 import { publicationTurn } from './store-queue.mjs';
 import { selectInterestingOffers } from './editorial-interest.mjs';
+import { rankAli } from './ali-radar.mjs';
 import { offerQuality } from './offer-quality-score.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -615,7 +616,9 @@ await publicationTurn(WEB_OFFERS_FILE, existingWebOffers);
 publicationPolicy = publicationAllowance({ store: 'AliExpress', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
 recentWebOffers = recentDeals(existingWebOffers, { cooldownMs: REPUBLICATION_COOLDOWN_MS });
 uniqueCandidates = filterDuplicateDeals(uniqueCandidates, recentWebOffers);
-uniqueCandidates.sort((left, right) => Number(requestedSourceIds.includes(right.communitySignalId)) - Number(requestedSourceIds.includes(left.communitySignalId)));
+const radarHistory = process.env.ALI_RADAR === 'false'
+  ? {} : readJson(path.join(ROOT, 'data', 'price-history.json'), {});
+uniqueCandidates = rankAli(uniqueCandidates, radarHistory, requestedSourceIds);
 for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
   const offerAllowance = requestedSourceIds.includes(offer.communitySignalId)
     ? publicationAllowance({ store: 'AliExpress', offers: existingWebOffers, bypass: true })
