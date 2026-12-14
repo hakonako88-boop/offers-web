@@ -212,6 +212,7 @@ function linkedAliExpressOffer(metadata, signal) {
     url,
     category: 'AliExpress',
     siteCategory: signal.category || 'Tecnología',
+    cataloguePrice: queuedPrice ? null : cataloguePrice,
     price,
     priceLabel: editorialRequest?.condition ? `Desde ${euro(price)}` : euro(price),
     description: editorialRequest?.condition || '',
@@ -618,7 +619,8 @@ recentWebOffers = recentDeals(existingWebOffers, { cooldownMs: REPUBLICATION_COO
 uniqueCandidates = filterDuplicateDeals(uniqueCandidates, recentWebOffers);
 const radarHistory = process.env.ALI_RADAR === 'false'
   ? {} : readJson(path.join(ROOT, 'data', 'price-history.json'), {});
-uniqueCandidates = rankAli(uniqueCandidates, radarHistory, requestedSourceIds);
+const samples = process.env.ALI_RADAR === 'false' ? {} : readJson(path.join(ROOT, 'data', 'ali-catalogue.json'), {});
+uniqueCandidates = rankAli(uniqueCandidates, radarHistory, requestedSourceIds, Date.now(), samples);
 for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
   const offerAllowance = requestedSourceIds.includes(offer.communitySignalId)
     ? publicationAllowance({ store: 'AliExpress', offers: existingWebOffers, bypass: true })

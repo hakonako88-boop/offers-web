@@ -1,9 +1,19 @@
 // Only rank existing candidates. Publication history is not a market-wide low.
-export function rankAli(items, history, requested, now = Date.now()) {
+export function rankAli(items, history, requested, now = Date.now(), catalogue = {}) {
   const today = new Date(now).toISOString().slice(0, 10);
   const start = new Date(now - 30 * 86400000).toISOString().slice(0, 10);
   function priority(item) {
     if (requested.includes(item.communitySignalId)) return 200;
+    const samples = catalogue?.[item.id];
+    if (Array.isArray(samples) && item.cataloguePrice > 0) {
+      const prices = new Map(samples.filter(p => p?.date >= start && p.date < today &&
+        Number.isFinite(p.price) && p.price > 0).map(p => [p.date,p.price]));
+      if (prices.size >= 2) {
+        const low = Math.min(...prices.values());
+        const drop = (low - item.cataloguePrice) * 100 / low;
+        return drop >= 5 ? Math.floor(drop) + (item.couponApplied && item.coupon ? 0.5 : 0) : 0;
+      }
+    }
     const points = history?.['aliexpress:' + item.id];
     if (!Array.isArray(points) || !(item.price > 0)) return 0;
     const days = new Map();
