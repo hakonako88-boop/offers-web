@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-15T12:25:01.389Z",
+  "updatedAt": "2026-12-15T12:36:05.364Z",
   "summary": {
-    "pending": 2484,
+    "pending": 2481,
     "duplicate": 68,
     "ignored": 433,
-    "rejected": 350,
-    "published": 149
+    "rejected": 352,
+    "published": 150
   },
   "recent": [
     {
@@ -15,7 +15,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/paramanitas/5501",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -41,7 +41,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/una_ganga/100864",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -54,7 +54,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceUrl": "https://t.me/tecnofertastop/61428",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -184,7 +184,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/Ofertos/47728",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -197,7 +197,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/Ofertos/47727",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -638,12 +638,12 @@
       "messageId": 100854,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/100854",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-15T12:03:04.687Z",
-      "nextAttemptAt": "2026-12-15T12:23:19.715Z"
+      "lastCheckedAt": "2026-12-15T12:33:12.906Z",
+      "nextAttemptAt": "2026-12-15T13:16:05.364Z"
     },
     {
       "id": "telegram-ofertos:47711:amazon:0",
@@ -808,7 +808,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceUrl": "https://t.me/tecnofertastop/61423",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1144,13 +1144,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100848,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100848",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-15T11:03:01.482Z",
-      "nextAttemptAt": "2026-12-15T12:23:06.079Z"
+      "lastCheckedAt": "2026-12-15T12:33:12.906Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-brickclones:24481:aliexpress:0",
