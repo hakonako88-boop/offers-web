@@ -1,13 +1,39 @@
 {
-  "updatedAt": "2026-12-16T17:56:53.838Z",
+  "updatedAt": "2026-12-16T18:06:13.251Z",
   "summary": {
-    "pending": 2594,
-    "ignored": 367,
-    "rejected": 416,
-    "duplicate": 71,
+    "pending": 2591,
+    "rejected": 417,
+    "ignored": 368,
+    "duplicate": 72,
     "published": 148
   },
   "recent": [
+    {
+      "id": "telegram-ofertos:47813:amazon:0",
+      "source": "telegram-ofertos",
+      "messageId": 47813,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/Ofertos/47813",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-ofertos:47812:amazon:0",
+      "source": "telegram-ofertos",
+      "messageId": 47812,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/Ofertos/47812",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-ofertos:47811:amazon:0",
       "source": "telegram-ofertos",
@@ -54,7 +80,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/Ofertos/47809",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -119,7 +145,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/6)",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/BrickClones/24513",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-16T17:36:58.233Z",
@@ -182,12 +208,12 @@
       "source": "telegram-una-ganga",
       "messageId": 100994,
       "store": "AliExpress",
-      "status": "pending",
+      "status": "duplicate",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "El mismo producto ya se publicó durante los últimos 14 días; se evita repetirlo",
       "sourceUrl": "https://t.me/una_ganga/100994",
       "resultUrl": "",
-      "lastCheckedAt": "",
+      "lastCheckedAt": "2026-12-16T18:06:06.047Z",
       "nextAttemptAt": ""
     },
     {
@@ -1107,7 +1133,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/una_ganga/100970",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1120,7 +1146,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/Ofertos/47778",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1281,32 +1307,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-16T12:22:59.399Z",
       "nextAttemptAt": "2026-12-16T13:04:20.871Z"
-    },
-    {
-      "id": "telegram-lacestadelacompra:39195:amazon:0",
-      "source": "telegram-lacestadelacompra",
-      "messageId": 39195,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/laCestadelaCompra/39195",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-16T12:22:54.227Z",
-      "nextAttemptAt": "2026-12-16T12:44:20.871Z"
-    },
-    {
-      "id": "telegram-paramanitas:5509:amazon:0",
-      "source": "telegram-paramanitas",
-      "messageId": 5509,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/paramanitas/5509",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-16T10:23:34.432Z",
-      "nextAttemptAt": "2026-12-16T10:44:28.285Z"
     }
   ]
 }
