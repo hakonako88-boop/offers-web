@@ -1,13 +1,26 @@
 {
-  "updatedAt": "2026-12-16T17:46:13.602Z",
+  "updatedAt": "2026-12-16T17:56:53.838Z",
   "summary": {
-    "pending": 2595,
-    "rejected": 415,
+    "pending": 2594,
     "ignored": 367,
+    "rejected": 416,
     "duplicate": 71,
     "published": 148
   },
   "recent": [
+    {
+      "id": "telegram-ofertos:47811:amazon:0",
+      "source": "telegram-ofertos",
+      "messageId": 47811,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/Ofertos/47811",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:100996:miravia:0",
       "source": "telegram-una-ganga",
@@ -41,7 +54,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/Ofertos/47809",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -742,12 +755,12 @@
       "messageId": 8305,
       "store": "AliExpress",
       "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "attempts": 4,
+      "reason": "Pendiente de reintento (4/6)",
       "sourceUrl": "https://t.me/tiesometro/8305",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-16T16:24:52.005Z",
-      "nextAttemptAt": "2026-12-16T17:46:09.117Z"
+      "lastCheckedAt": "2026-12-16T17:53:36.541Z",
+      "nextAttemptAt": "2026-12-16T20:36:53.838Z"
     },
     {
       "id": "telegram-una-ganga:100974:amazon:0",
@@ -1094,7 +1107,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/una_ganga/100970",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1107,7 +1120,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/Ofertos/47778",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1184,12 +1197,12 @@
       "messageId": 24508,
       "store": "AliExpress",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/6)",
       "sourceUrl": "https://t.me/BrickClones/24508",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-16T15:36:43.202Z",
-      "nextAttemptAt": "2026-12-16T16:24:01.053Z"
+      "lastCheckedAt": "2026-12-16T17:54:18.909Z",
+      "nextAttemptAt": "2026-12-16T19:16:53.838Z"
     },
     {
       "id": "telegram-ofertos:47773:miravia:0",
@@ -1294,19 +1307,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-16T10:23:34.432Z",
       "nextAttemptAt": "2026-12-16T10:44:28.285Z"
-    },
-    {
-      "id": "telegram-una-ganga:100967:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 100967,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/una_ganga/100967",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
