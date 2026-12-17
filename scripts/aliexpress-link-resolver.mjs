@@ -387,6 +387,15 @@ async function callAliExpressApi(method, fields, config, fetchImpl) {
   throw lastRateLimitError || new Error(`AliExpress ${method} failed after retrying.`);
 }
 
+export async function cataloguePrices(ids, config, fetchImpl = fetch) {
+  const data = await callAliExpressApi('aliexpress.affiliate.productdetail.get', {
+    country: 'ES', product_ids: ids.join(','), target_currency: 'EUR',
+    target_language: 'ES', tracking_id: config.trackingId,
+    fields: 'product_id,target_sale_price,target_sale_price_currency',
+  }, config, fetchImpl);
+  return apiProducts(data, 'aliexpress_affiliate_productdetail_get_response');
+}
+
 async function queryAliExpressProductById(productId, config, fetchImpl) {
   const data = await callAliExpressApi('aliexpress.affiliate.product.query', {
     country: 'ES',

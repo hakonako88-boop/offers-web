@@ -1,5 +1,6 @@
 import { publicationTurn } from './store-queue.mjs';
 import { selectInterestingOffers } from './editorial-interest.mjs';
+import { rankAli } from './ali-radar.mjs';
 import { offerQuality } from './offer-quality-score.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -211,6 +212,7 @@ function linkedAliExpressOffer(metadata, signal) {
     url,
     category: 'AliExpress',
     siteCategory: signal.category || 'Tecnología',
+    cataloguePrice: queuedPrice ? null : cataloguePrice,
     price,
     priceLabel: editorialRequest?.condition ? `Desde ${euro(price)}` : euro(price),
     description: editorialRequest?.condition || '',
@@ -615,7 +617,10 @@ await publicationTurn(WEB_OFFERS_FILE, existingWebOffers);
 publicationPolicy = publicationAllowance({ store: 'AliExpress', offers: existingWebOffers, bypass: scheduleBypassEnabled() });
 recentWebOffers = recentDeals(existingWebOffers, { cooldownMs: REPUBLICATION_COOLDOWN_MS });
 uniqueCandidates = filterDuplicateDeals(uniqueCandidates, recentWebOffers);
-uniqueCandidates.sort((left, right) => Number(requestedSourceIds.includes(right.communitySignalId)) - Number(requestedSourceIds.includes(left.communitySignalId)));
+const radarHistory = process.env.ALI_RADAR === 'false'
+  ? {} : readJson(path.join(ROOT, 'data', 'price-history.json'), {});
+const samples = process.env.ALI_RADAR === 'false' ? {} : readJson(path.join(ROOT, 'data', 'ali-catalogue.json'), {});
+uniqueCandidates = rankAli(uniqueCandidates, radarHistory, requestedSourceIds, Date.now(), samples);
 for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
   const offerAllowance = requestedSourceIds.includes(offer.communitySignalId)
     ? publicationAllowance({ store: 'AliExpress', offers: existingWebOffers, bypass: true })
