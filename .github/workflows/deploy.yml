@@ -184,6 +184,7 @@ jobs:
       # avoids leaving recently rejected source offers idle until the next
       # clock tick, while ordinary code pushes never trigger publications.
       RECHECK_ALIEXPRESS_SOURCE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[recheck-aliexpress]') }}
+      TELEGRAM_CLEAR_LAYOUT: ${{ vars.TELEGRAM_CLEAR_LAYOUT || 'true' }}
       ALI_RADAR: ${{ vars.ALI_RADAR || 'true' }}
       ALI_COUPON_PRICING: ${{ vars.ALI_COUPON_PRICING || 'true' }}
       SMART_QUEUE: ${{ vars.SMART_QUEUE || 'true' }}

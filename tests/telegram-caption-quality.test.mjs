@@ -2,6 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { formatTelegramDealCard, telegramOfferOpening, improveOfferTitle } from '../scripts/offer-presentation.mjs';
 
+test('el modo anterior permite recuperar la posición antigua del cupón',()=>{
+ const text=formatTelegramDealCard({title:'Cafetera',price:'35 €',previousPrice:'45 €',coupon:'CAFE10',store:'AliExpress',clearLayout:false});
+ assert.ok(text.includes('<code>CAFE10</code>') && text.indexOf('45 €') > text.indexOf('<code>CAFE10</code>'));
+});
+
+test('mantiene juntos los precios antes del cupón copiable',()=>{
+ const text=formatTelegramDealCard({title:'Cafetera',price:'35 €',previousPrice:'45 €',coupon:'CAFE10',store:'AliExpress'});
+ assert.ok(text.includes('45 €') && text.indexOf('45 €') < text.indexOf('<code>CAFE10</code>'));
+});
+
+test('identifica el coche de bloques sin confundirlo con un coche real',()=>{
+ const text=formatTelegramDealCard({title:'Moc 1822pcs Classic TV Heroes Series Super Bat Batmobile Supercar Model Building Block Toy…',store:'AliExpress',price:'41,99 €'});
+ assert.match(text.split('\n')[0],/Batmobile.*bloques.*1822 piezas/i);
+});
+
+test('compacta el título de construcción sin perder el número de piezas',()=>{
+ const text=formatTelegramDealCard({title:'1794 piezas modelo de bloques de construcción de casa de piedra con piña y apartamento azul de…',store:'AliExpress',price:'31,99 €'});
+ assert.match(text.split('\n')[0],/Casa de piedra con piña y apartamento azul.*1794 piezas/);
+});
+
 test('varied emoji labels only claim a price drop when both prices support it', () => {
  const inputs=Array.from({length:60},(_,i)=>({title:`Producto útil modelo ${i}`,store:'Amazon'}));
  const ordinary=inputs.map(input=>telegramOfferOpening({...input,price:'19,99 €',discount:50}));
