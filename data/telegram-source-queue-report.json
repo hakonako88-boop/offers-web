@@ -1,13 +1,26 @@
 {
-  "updatedAt": "2026-12-17T01:33:20.888Z",
+  "updatedAt": "2026-12-17T01:43:42.802Z",
   "summary": {
-    "pending": 2608,
+    "pending": 2609,
     "ignored": 354,
     "published": 143,
     "rejected": 430,
     "duplicate": 72
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101020:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101020,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "sourceUrl": "https://t.me/una_ganga/101020",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101019:amazon:0",
       "source": "telegram-una-ganga",
@@ -561,7 +574,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/101002",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-17T01:13:47.641Z",
@@ -1028,12 +1041,12 @@
       "messageId": 100993,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/100993",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-17T01:04:22.247Z",
-      "nextAttemptAt": "2026-12-17T01:24:22.921Z"
+      "lastCheckedAt": "2026-12-17T01:43:42.165Z",
+      "nextAttemptAt": "2026-12-17T02:23:42.802Z"
     },
     {
       "id": "telegram-una-ganga:100992:amazon:0",
@@ -1294,19 +1307,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-17T01:33:20.150Z",
       "nextAttemptAt": "2026-12-17T02:53:20.888Z"
-    },
-    {
-      "id": "telegram-ofertos:47806:aliexpress:0",
-      "source": "telegram-ofertos",
-      "messageId": 47806,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/Ofertos/47806",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
