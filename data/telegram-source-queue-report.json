@@ -1,13 +1,26 @@
 {
-  "updatedAt": "2026-12-17T11:53:38.400Z",
+  "updatedAt": "2026-12-17T12:03:21.054Z",
   "summary": {
-    "pending": 2591,
-    "rejected": 447,
+    "pending": 2589,
+    "rejected": 450,
     "ignored": 338,
     "published": 142,
     "duplicate": 72
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101050:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101050,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/una_ganga/101050",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-tiesometro:8315:aliexpress:0",
       "source": "telegram-tiesometro",
@@ -27,12 +40,12 @@
       "messageId": 47851,
       "store": "Amazon",
       "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "attempts": 1,
+      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
       "sourceUrl": "https://t.me/Ofertos/47851",
       "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-17T12:02:42.424Z",
+      "nextAttemptAt": "2026-12-17T12:23:21.054Z"
     },
     {
       "id": "telegram-ofertos:47850:aliexpress:0",
@@ -351,13 +364,13 @@
       "source": "telegram-ofertos",
       "messageId": 47841,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/Ofertos/47841",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-17T10:33:15.893Z",
-      "nextAttemptAt": "2026-12-17T11:53:16.634Z"
+      "lastCheckedAt": "2026-12-17T12:03:04.536Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-lacestadelacompra:39203:amazon:0",
@@ -716,12 +729,12 @@
       "messageId": 47836,
       "store": "Amazon",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "attempts": 2,
+      "reason": "Ningún resultado superó la verificación de producto y oferta (2/3)",
       "sourceUrl": "https://t.me/Ofertos/47836",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-17T07:43:21.026Z",
-      "nextAttemptAt": "2026-12-17T08:03:59.596Z"
+      "lastCheckedAt": "2026-12-17T12:02:49.441Z",
+      "nextAttemptAt": "2026-12-17T12:43:21.054Z"
     },
     {
       "id": "telegram-ofertos:47835:amazon:0",
@@ -730,7 +743,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceUrl": "https://t.me/Ofertos/47835",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -743,7 +756,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceUrl": "https://t.me/Ofertos/47834",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -756,7 +769,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceUrl": "https://t.me/Ofertos/47833",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1055,7 +1068,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/6)",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/tiesometro/8312",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-17T11:13:46.374Z",
@@ -1293,19 +1306,6 @@
       "sourceUrl": "https://t.me/paramanitas/5516",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-17T09:02:55.024Z",
-      "nextAttemptAt": "2026-12-17T09:27:46.864Z"
-    },
-    {
-      "id": "telegram-paramanitas:5516:amazon:11",
-      "source": "telegram-paramanitas",
-      "messageId": 5516,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/paramanitas/5516",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-17T09:02:53.178Z",
       "nextAttemptAt": "2026-12-17T09:27:46.864Z"
     }
   ]
