@@ -1,13 +1,39 @@
 {
-  "updatedAt": "2026-12-17T00:33:19.129Z",
+  "updatedAt": "2026-12-17T00:43:30.478Z",
   "summary": {
-    "pending": 2608,
+    "pending": 2610,
     "ignored": 354,
     "published": 143,
     "rejected": 427,
     "duplicate": 72
   },
   "recent": [
+    {
+      "id": "telegram-tiesometro:8312:aliexpress:0",
+      "source": "telegram-tiesometro",
+      "messageId": 8312,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/tiesometro/8312",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-una-ganga:101017:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101017,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "sourceUrl": "https://t.me/una_ganga/101017",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101016:amazon:0",
       "source": "telegram-una-ganga",
@@ -1080,12 +1106,12 @@
       "messageId": 100987,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/100987",
       "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-17T00:43:29.744Z",
+      "nextAttemptAt": "2026-12-17T01:03:30.478Z"
     },
     {
       "id": "telegram-lacestadelacompra:39201:amazon:0",
@@ -1145,12 +1171,12 @@
       "messageId": 100984,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/100984",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-16T23:14:02.103Z",
-      "nextAttemptAt": "2026-12-16T23:34:02.678Z"
+      "lastCheckedAt": "2026-12-17T00:43:29.744Z",
+      "nextAttemptAt": "2026-12-17T01:23:30.478Z"
     },
     {
       "id": "telegram-tiesometro:8306:aliexpress:0",
@@ -1236,12 +1262,12 @@
       "messageId": 100981,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/100981",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-16T23:02:59.647Z",
-      "nextAttemptAt": "2026-12-16T23:23:00.343Z"
+      "lastCheckedAt": "2026-12-17T00:43:29.744Z",
+      "nextAttemptAt": "2026-12-17T01:23:30.478Z"
     },
     {
       "id": "telegram-ofertos:47806:aliexpress:0",
@@ -1281,32 +1307,6 @@
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-tecnofertastop:61452:amazon:0",
-      "source": "telegram-tecnofertastop",
-      "messageId": 61452,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/tecnofertastop/61452",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-16T12:13:09.890Z",
-      "nextAttemptAt": "2026-12-16T12:34:31.537Z"
-    },
-    {
-      "id": "telegram-lacestadelacompra:39199:amazon:0",
-      "source": "telegram-lacestadelacompra",
-      "messageId": 39199,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/laCestadelaCompra/39199",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-16T12:13:42.175Z",
-      "nextAttemptAt": "2026-12-16T12:34:31.537Z"
     }
   ]
 }
