@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-17T03:23:41.091Z",
+  "updatedAt": "2026-12-17T03:34:21.850Z",
   "summary": {
-    "pending": 2601,
-    "rejected": 438,
+    "pending": 2600,
+    "rejected": 439,
     "ignored": 349,
     "published": 142,
     "duplicate": 71
@@ -131,12 +131,12 @@
       "messageId": 101017,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/101017",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-17T02:13:11.397Z",
-      "nextAttemptAt": "2026-12-17T02:33:12.161Z"
+      "lastCheckedAt": "2026-12-17T03:34:20.920Z",
+      "nextAttemptAt": "2026-12-17T04:14:21.850Z"
     },
     {
       "id": "telegram-una-ganga:101016:amazon:0",
@@ -1209,13 +1209,13 @@
       "source": "telegram-una-ganga",
       "messageId": 100987,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/100987",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-17T02:03:15.611Z",
-      "nextAttemptAt": "2026-12-17T03:23:16.471Z"
+      "lastCheckedAt": "2026-12-17T03:34:20.920Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-lacestadelacompra:39201:amazon:0",
@@ -1276,7 +1276,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/100984",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-17T03:13:28.133Z",
