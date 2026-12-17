@@ -338,7 +338,22 @@ function offerDescription({ title, discount, description = '' } = {}) {
   return '';
 }
 
+function telegramTitle(value) {
+  const raw = compact(value);
+  const kit = raw.match(/^(\d{2,5}) piezas modelo de bloques de construcción de (.+)$/iu);
+  if (kit) {
+    const subject = kit[2].replace(/(?:\s+(?:de|con|para|y))?(?:…|\.\.\.)$/iu, '');
+    if (subject.length <= 60) return subject.charAt(0).toUpperCase() + subject.slice(1) + ' · bloques · ' + kit[1] + ' piezas';
+  }
+  const pieces = raw.match(/\b(\d{2,5})\s*pcs\b/i);
+  if (pieces && /\bBatmobile\b/i.test(raw) && /building blocks?/i.test(raw)) {
+    return 'Batmobile de bloques · ' + pieces[1] + ' piezas';
+  }
+  return improveOfferTitle(value);
+}
+
 export function formatTelegramDealCard({
+  clearLayout = globalThis.process?.env?.TELEGRAM_CLEAR_LAYOUT !== 'false',
   title,
   store,
   price,
@@ -368,10 +383,11 @@ export function formatTelegramDealCard({
       ? `🔻 ${escapeCaptionField(highlight, 140)}`
       : cashbackLine;
   const kicker = telegramOfferOpening({title,store,coupon:codes.join(' / '),discount,price,previousPrice});
-  const headline = `<b>${escapeCaptionField(trimAtWord(improveOfferTitle(title), 130), 220)}</b>\n${escapeCaptionField(kicker.split(' · ')[0], 80)} · #${escapeCaptionField(storeTag, 40)}${discountLabel}`;
+  const displayTitle = clearLayout ? telegramTitle(title) : improveOfferTitle(title);
+  const headline = `<b>${escapeCaptionField(trimAtWord(displayTitle, 130), 220)}</b>\n${escapeCaptionField(kicker.split(' · ')[0], 80)} · #${escapeCaptionField(storeTag, 40)}${discountLabel}`;
   const priceBlock = [
     `💶 PRECIO OFERTA: <b>${escapeCaptionField(price, 60)}</b>`,
-    codes.length ? `\n${actionLine}\n` : '',
+    !clearLayout && codes.length ? `\n${actionLine}\n` : '',
     previousPrice ? `↘️ Antes: <s>${escapeCaptionField(previousPrice, 60)}</s>` : '',
     savings ? `💰 <b>Te ahorras ${escapeCaptionField(savings, 60)}</b>` : '',
   ].filter(Boolean).join('\n');
@@ -380,6 +396,7 @@ export function formatTelegramDealCard({
   const render = (withDescription = true, withOptionalNote = true) => [
     headline,
     priceBlock,
+    clearLayout && codes.length ? actionLine : '',
     !codes.length && withOptionalNote ? actionLine : '',
     withDescription && details ? `✨ ${escapeHtml(trimAtWord(details, 150))}` : '',
     withOptionalNote && codes.length && highlight ? `📌 ${escapeCaptionField(highlight,120)}` : '',
