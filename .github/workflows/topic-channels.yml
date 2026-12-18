@@ -17,6 +17,7 @@ jobs:
           ref: main
       - run: node scripts/topic-channels.mjs
         env:
+          BRICK_NAMES: ${{ vars.BRICK_NAMES }}
           CHOLLOSBRICK_ENABLED: ${{ vars.CHOLLOSBRICK_ENABLED }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       - if: always()

@@ -1,9 +1,11 @@
-import {brick} from './chollosbrick.mjs';
+import {brick,brickCaption} from './chollosbrick.mjs';
 import fs from 'node:fs';
 import {offerReplyMarkup} from './offer-presentation.mjs';
 const targets={hogar:-1005786846040,tech:-1005998079160};
 if(process.env.CHOLLOSBRICK_ENABLED==='true')targets.brick=-1005984399695;
 const file='data/topic-channel-state.json',state=JSON.parse(fs.readFileSync(file));
+const queue=targets.brick && process.env.BRICK_NAMES!=='false'
+ ? JSON.parse(fs.readFileSync('data/telegram-source-queue.json')).items : [];
 const offers=JSON.parse(fs.readFileSync('data/offers.json')).filter(o=>o.message_id>state.start&&o.date>Date.now()/1000-86400&&!o.expired&&o.source!=='removed'&&o.url&&o.price);
 async function call(method,args){const r=await fetch('https://api.telegram.org/bot'+process.env.TELEGRAM_BOT_TOKEN+'/'+method,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)});const x=await r.json();if(!x.ok)throw Error(method+': '+x.description);return x.result}
 for(const [topic,chat_id] of Object.entries(targets)){
@@ -22,8 +24,23 @@ for(const [topic,chat_id] of Object.entries(targets)){
    const amazon=o.store==='Amazon'&&['amazon.es','www.amazon.es'].includes(url.hostname)&&url.searchParams.get('tag')==='chollos00a-21';
    if(!(ali && o.brickAffiliate===true)&&!amazon)continue;
  }else if(category!==topic)continue;
- const key=topic+':'+(o.source_product_id||o.chollometroId||o.url);if(state.sent[key])continue;
- const res=await call('copyMessage',{chat_id,from_chat_id:'@aldiachollos',message_id:o.message_id,disable_notification:true,reply_markup:offerReplyMarkup({...o,id:o.chollometroId||o.source_product_id||o.message_id},'',false)});
+ const key=topic+':'+(o.source_product_id||o.chollometroId||o.url);
+ const caption=topic==='brick'?brickCaption(o,queue):null;
+ const reply_markup=offerReplyMarkup({...o,id:o.chollometroId||o.source_product_id||o.message_id},'',false);
+ if(state.sent[key]){
+   const repairs={'1005013806241303':13,'1005013742962839':14,'1005013722019284':15};
+   if(caption && repairs[o.source_product_id]===state.sent[key] && !state.named?.[key]){
+     try{
+       await call('editMessageCaption',{chat_id,message_id:state.sent[key],caption,reply_markup});
+     }catch(error){
+       if(!error.message.includes('message is not modified')){console.warn('No se pudo editar '+key);continue}
+     }
+     (state.named??={})[key]=true;
+     fs.writeFileSync(file,JSON.stringify(state,null,2)+'\n');
+   }
+   continue;
+ }
+ const res=await call('copyMessage',{chat_id,from_chat_id:'@aldiachollos',message_id:o.message_id,disable_notification:true,reply_markup,...(caption?{caption}:{})});
  state.sent[key]=res.message_id;fs.writeFileSync(file,JSON.stringify(state,null,2)+'\n');
  }
 }
