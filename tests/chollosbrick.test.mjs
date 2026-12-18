@@ -16,6 +16,13 @@ test('la ficha genérica no oculta el modelo del mensaje exacto ni introduce enl
  assert.equal(catalog.brickCaption(o,[item,item]),null);
  assert.equal(catalog.brickCaption(o,[{...item,text:'🎁 https://spam.com - 76269 🎈 #AliExpress'}]),null);
 });
+test('admite Building Block Model y referencia pegada al guion en el mensaje 24544',()=>{
+ const item={source:'telegram-brickclones',sourceUrl:'https://t.me/BrickClones/24544',text:'‍ 📍 🎁 Harry Potter: Piedra Filosofal: Edición para coleccionistas- 76466 🎈 #AliExpress ⛔️ Antes:'};
+ const o={source:item.source,source_url:item.sourceUrl,title:'New The Cheapest 1571Pcs Educational Toy Ornament Birthday Gift White Owl Collectible Building Block Model for Adults',price:'32,19 €',store:'AliExpress',brickAffiliate:true};
+ assert.equal(brick(o.title,o.price)?.pieces,1571);
+ assert.ok(catalog.brickCaption(o,[item])?.includes('coleccionistas · 76466'));
+ assert.equal(brick('Building Block storage case',10),null);
+});
 import {brick} from '../scripts/chollosbrick.mjs';
 test('precio por 100 piezas solo con cantidad inequívoca',()=>{
  assert.equal(brick('Bloques de construcción 1.200 piezas','30,00 €').unit,'2,50 €');
