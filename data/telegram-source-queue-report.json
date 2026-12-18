@@ -1,13 +1,39 @@
 {
-  "updatedAt": "2026-12-18T19:28:56.973Z",
+  "updatedAt": "2026-12-18T19:34:46.573Z",
   "summary": {
-    "pending": 2655,
-    "published": 139,
+    "pending": 2656,
     "ignored": 284,
-    "rejected": 495,
+    "published": 138,
+    "rejected": 496,
     "duplicate": 83
   },
   "recent": [
+    {
+      "id": "telegram-ofertos:47934:aliexpress:0",
+      "source": "telegram-ofertos",
+      "messageId": 47934,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/Ofertos/47934",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-ofertos:47933:aliexpress:0",
+      "source": "telegram-ofertos",
+      "messageId": 47933,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/Ofertos/47933",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101148:amazon:0",
       "source": "telegram-una-ganga",
@@ -28,7 +54,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/Ofertos/47932",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -611,13 +637,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101140,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101140",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-18T18:03:14.367Z",
-      "nextAttemptAt": "2026-12-18T19:28:47.247Z"
+      "lastCheckedAt": "2026-12-18T19:33:26.179Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101139:amazon:0",
@@ -691,7 +717,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/una_ganga/101135",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1198,7 +1224,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/una_ganga/101120",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1281,32 +1307,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-18T15:23:39.435Z",
       "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47886:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47886,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47886",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:47885:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 47885,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/Ofertos/47885",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-18T13:43:12.185Z",
-      "nextAttemptAt": "2026-12-18T14:28:48.017Z"
     }
   ]
 }
