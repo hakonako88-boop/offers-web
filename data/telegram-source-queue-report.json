@@ -1,13 +1,26 @@
 {
-  "updatedAt": "2026-12-18T04:13:01.051Z",
+  "updatedAt": "2026-12-18T04:23:02.366Z",
   "summary": {
     "pending": 2632,
-    "rejected": 456,
+    "rejected": 457,
     "ignored": 327,
     "duplicate": 79,
     "published": 138
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101103:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101103,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101103",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101102:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -104,13 +117,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101095,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101095",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-18T02:53:13.309Z",
-      "nextAttemptAt": "2026-12-18T04:13:13.839Z"
+      "lastCheckedAt": "2026-12-18T04:23:01.595Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101094:amazon:0",
@@ -1291,19 +1304,6 @@
       "attempts": 0,
       "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceUrl": "https://t.me/una_ganga/101066",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:101065:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101065,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/una_ganga/101065",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
