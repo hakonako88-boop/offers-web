@@ -1,13 +1,26 @@
 {
-  "updatedAt": "2026-12-18T06:22:57.966Z",
+  "updatedAt": "2026-12-18T06:33:42.261Z",
   "summary": {
-    "pending": 2634,
-    "ignored": 328,
-    "rejected": 456,
+    "pending": 2633,
+    "ignored": 329,
+    "rejected": 457,
     "published": 138,
     "duplicate": 78
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101109:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101109,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101109",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101108:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -104,13 +117,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101101,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101101",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-18T05:03:46.745Z",
-      "nextAttemptAt": "2026-12-18T06:23:47.567Z"
+      "lastCheckedAt": "2026-12-18T06:33:41.693Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101100:amazon:0",
@@ -1294,19 +1307,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-17T21:43:17.295Z",
       "nextAttemptAt": "2026-12-18T00:25:58.055Z"
-    },
-    {
-      "id": "telegram-una-ganga:101069:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101069,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/una_ganga/101069",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
