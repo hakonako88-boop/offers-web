@@ -1,3 +1,6 @@
+import {notice,isolated,sendSafely} from './rocky-distribution.mjs';
+import {readRadar} from './private-radar.mjs';
+import {publicationWindow} from './publication-policy.mjs';
 import {deliverBrick} from './brick-delivery.mjs';
 import {brick,brickCaption} from './chollosbrick.mjs';
 import fs from 'node:fs';
@@ -7,19 +10,25 @@ if(process.env.CHOLLOSBRICK_ENABLED==='true')targets.brick=-1005984399695;
 const file='data/topic-channel-state.json',state=JSON.parse(fs.readFileSync(file));
 const queue=targets.brick && process.env.BRICK_NAMES!=='false'
  ? JSON.parse(fs.readFileSync('data/telegram-source-queue.json')).items : [];
-const offers=JSON.parse(fs.readFileSync('data/offers.json')).filter(o=>o.message_id>state.start&&o.date>Date.now()/1000-86400&&!o.expired&&o.source!=='removed'&&o.url&&o.price);
+const all=JSON.parse(fs.readFileSync('data/offers.json'));
+const offers=all.filter(o=>o.message_id>state.start&&o.date>Date.now()/1000-86400&&o.date<=Date.now()/1000&&!o.expired&&o.source!=='removed'&&o.url&&o.price);
+const save=()=>fs.writeFileSync(file,JSON.stringify(state,null,2)+'\n');
 async function call(method,args){
+ return sendSafely(()=>request(method,args));
+}
+async function request(method,args){
  const payload=args instanceof FormData?{body:args}:{headers:{'Content-Type':'application/json'},body:JSON.stringify(args)};
- const r=await fetch('https://api.telegram.org/bot'+process.env.TELEGRAM_BOT_TOKEN+'/'+method,{method:'POST',...payload});
+ const r=await fetch('https://api.telegram.org/bot'+process.env.TELEGRAM_BOT_TOKEN+'/'+method,{method:'POST',signal:AbortSignal.timeout(25000),...payload});
  const x=await r.json();
- if(!x.ok)throw Error(method+': '+x.description);
+ if(!x.ok)throw Object.assign(Error(method+': '+x.description),{retryAfter:x.error_code===429?x.parameters?.retry_after:null,rejected:x.ok===false&&x.error_code>=400&&x.error_code<500});
  return x.result;
 }
-for(const [topic,chat_id] of Object.entries(targets)){
+const problems=new Set();
+const failed=await isolated(publicationWindow().allowed?targets:{},async(topic,chat_id)=>{
  const me=await call('getMe',{});let member;
- try{member=await call('getChatMember',{chat_id,user_id:me.id})}catch{console.warn(topic+': pendiente de acceso');continue}
- if(!member.can_post_messages){console.warn(topic+': falta permiso para publicar');continue}
- if(topic==='brick' && (await call('getChat',{chat_id})).username?.toLowerCase()!=='chollosbrick')continue;
+ member=await call('getChatMember',{chat_id,user_id:me.id});
+ if(!member.can_post_messages)throw Error('Sin permiso');
+ if(topic==='brick' && (await call('getChat',{chat_id})).username?.toLowerCase()!=='chollosbrick')throw Error('Destino distinto');
  for(const o of [...offers].sort((a,b)=>a.message_id-b.message_id)){
  const t=o.title?.toLowerCase()||'';
  const category=/\b(cafetera|freidora|lavavajillas|frigorífico|aspirador[a]?|detergente|lavadora|sartén|horno|batidora)\b/u.test(t)?'hogar':/\b(smartphone|smartwatch|portátil|tablet|televisor|auriculares|pixel|redmi|iphone|galaxy|router)\b/u.test(t)?'tech':'';
@@ -35,14 +44,14 @@ for(const [topic,chat_id] of Object.entries(targets)){
  const caption=topic==='brick'?brickCaption(o,queue):null;
  const reply_markup=offerReplyMarkup({...o,id:o.chollometroId||o.source_product_id||o.message_id},'',false);
  if(state.sent[key]){
-   const repairs={'1005013806241303':13,'1005013742962839':14,'1005013722019284':15};
-   if(caption && repairs[o.source_product_id]===state.sent[key] && !state.named?.[key]){
+   const repairs={'1005013806241303':13,'1005013742962839':14,'1005013722019284':15,'1005013822839082':16};
+   if(caption && repairs[o.source_product_id]===state.sent[key] && !state.cleanCaption?.[key]){
      try{
        await call('editMessageCaption',{chat_id,message_id:state.sent[key],caption,reply_markup});
      }catch(error){
        if(!error.message.includes('message is not modified')){console.warn('No se pudo editar '+key);continue}
      }
-     (state.named??={})[key]=true;
+     (state.cleanCaption??={})[key]=true;
      fs.writeFileSync(file,JSON.stringify(state,null,2)+'\n');
    }
    continue;
@@ -50,17 +59,39 @@ for(const [topic,chat_id] of Object.entries(targets)){
  const params={chat_id,from_chat_id:'@aldiachollos',message_id:o.message_id,disable_notification:true,reply_markup,...(caption?{caption}:{})};
  if(state.uncertain?.[key])continue;
  let res;
- if(topic==='brick'){
    try{
-     res=await deliverBrick(o,queue,call,params,process.env.BRICK_CARD_B==='true',state.sent[key]);
+     res=topic==='brick'?await deliverBrick(o,queue,call,params,process.env.BRICK_CARD_B==='true',state.sent[key]):await call('copyMessage',params);
      if(!res?.message_id)throw Error('Sin confirmación');
-   }catch{
-     (state.uncertain??={})[key]=o.message_id;
-     fs.writeFileSync(file,JSON.stringify(state,null,2)+'\n');
-     console.warn('ChollosBrick: revisar envío antes de repetir '+o.message_id);
+   }catch(error){
+     if(!error.rejected)(state.uncertain??={})[key]=o.message_id;
+     save();
+     console.warn(topic+': revisar envío '+o.message_id);
+     problems.add(topic);
      continue;
    }
- }else res=await call('copyMessage',params);
- state.sent[key]=res.message_id;fs.writeFileSync(file,JSON.stringify(state,null,2)+'\n');
+ state.sent[key]=res.message_id;save();
+ }
+});
+for(const name of failed)problems.add(name);
+if(problems.size)console.warn('Incidencias en: '+[...problems].join(', '));
+const chat_id=process.env.TELEGRAM_ALLOWED_CHAT_ID?.trim();
+if(process.env.ROCKY_SUPERVISOR!=='false' && /^[1-9]\d+$/.test(chat_id||'')){
+ const monitor=state.monitor??={};
+ const report=notice(all,monitor);
+ const issues=[...problems].sort().join(', ');
+ if(!issues && monitor.issues){delete monitor.issues;save()}
+ if(report || (issues && monitor.issues!==issues)){
+   const chat=await call('getChat',{chat_id});
+   if(chat.type!=='private'||String(chat.id)!==chat_id)throw Error('Se requiere destino privado');
+   const text=[
+     report?.type==='daily' && readRadar(process.cwd()),
+     report?.type==='alert' && '📡 Rocky: hace más de una hora que no se registra una oferta nueva en el canal principal. Puede deberse a los cupos o a falta de ofertas verificadas.',
+     issues && '⚠️ Revisar reparto: '+issues,
+     'Envíos sin confirmar: '+Object.keys(state.uncertain||{}).length
+   ].filter(Boolean).join('\n\n');
+   if(report)monitor[report.type]=report.key;
+   monitor.issues=issues;
+   save();
+   await call('sendMessage',{chat_id,text,disable_notification:true});
  }
 }

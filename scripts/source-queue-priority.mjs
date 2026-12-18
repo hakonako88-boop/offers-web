@@ -1,3 +1,14 @@
+export function brickSlots(rows,limit,requested,enabled){
+  if(!enabled)return rows;
+  const manual=rows.filter(x=>requested.includes(x.queueItemId)||requested.includes(x.id));
+  const first=new Set(manual);
+  for(const row of rows){
+    if(first.size>=Math.min(limit,manual.length+Math.ceil(limit/3)))break;
+    if(row.source==='telegram-brickclones')first.add(row);
+  }
+  return [...first,...rows.filter(row=>!first.has(row))];
+}
+
 // Rank the next lookup only. Source text never verifies a price or a coupon.
 function lookupScore(row) {
   const useful = /aspirador|freidora|cafetera|smartphone|iphone|galaxy|televisor|oled|auriculares|detergente|aceite de oliva|coca.cola|ecoflow|nevera|frigorífico/iu.test(row.title || '');

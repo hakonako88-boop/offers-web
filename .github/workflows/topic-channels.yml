@@ -1,5 +1,7 @@
 name: Repartir nuevas ofertas entre canales temáticos
 on:
+  repository_dispatch:
+    types: [source_poll]
   workflow_dispatch:
   schedule:
     - cron: '8,28,48 * * * *'
@@ -10,13 +12,24 @@ concurrency:
   cancel-in-progress: false
 jobs:
   distribute:
+    if: github.event_name != 'repository_dispatch' || vars.ROCKY_FAST_DISTRIBUTION != 'false'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Comprobar si hace falta generar imágenes
+        id: cards
+        run: |
+          node --input-type=module -e "
+            import {brick} from './scripts/chollosbrick.mjs';
+            import fs from 'node:fs';
+            const state=JSON.parse(fs.readFileSync('data/topic-channel-state.json'));
+            const pending=JSON.parse(fs.readFileSync('data/offers.json')).some(o=>
+              o.date>Date.now()/1000-86400 && o.brickAffiliate && !state.sent['brick:'+o.source_product_id] && brick(o.title,o.price));
+            console.log('needed='+pending)" >> "$GITHUB_OUTPUT"
       - name: Preparar imágenes de ChollosBrick
-        if: vars.CHOLLOSBRICK_ENABLED == 'true' && vars.BRICK_CARD_B != 'false'
+        if: steps.cards.outputs.needed == 'true' && vars.CHOLLOSBRICK_ENABLED == 'true' && vars.BRICK_CARD_B != 'false'
         id: brick
         continue-on-error: true
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -26,6 +39,9 @@ jobs:
           BRICK_NAMES: ${{ vars.BRICK_NAMES }}
           CHOLLOSBRICK_ENABLED: ${{ vars.CHOLLOSBRICK_ENABLED }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALLOWED_CHAT_ID: ${{ secrets.TELEGRAM_ALLOWED_CHAT_ID }}
+          ROCKY_SUPERVISOR: ${{ vars.ROCKY_SUPERVISOR }}
+          EXPANDED_DEAL_SCHEDULE: ${{ vars.EXPANDED_DEAL_SCHEDULE || 'true' }}
       - if: always()
         run: |
           git add data/topic-channel-state.json

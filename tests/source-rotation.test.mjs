@@ -1,5 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {brickSlots} from '../scripts/source-queue-priority.mjs';
+test('BrickClones: reserva huecos sin quitar solicitudes ni repetir productos',()=>{
+ const rows=['manual','a','b','c','d','e','f'].map((id,i)=>({id,queueItemId:id,source:i>=4?'telegram-brickclones':'other'}));
+ const result=brickSlots(rows,6,['manual'],true);
+ assert.deepEqual(result.map(x=>x.id),['manual','d','e','a','b','c','f']);
+ assert.deepEqual(brickSlots(rows,6,[],false),rows);
+});
 import { rotateQueue } from '../scripts/source-queue-priority.mjs';
 
 const row = id => ({id,queueItemId:id,sourceStore:'AliExpress',title:'Artículo',publishedAt:'2026-12-13T08:00:00Z'});
