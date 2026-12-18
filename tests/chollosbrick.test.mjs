@@ -1,4 +1,9 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
+test('GitHub Pages incluye la ruta enlazada desde portada',()=>{
+ const script=readFileSync(new URL('../scripts/export-github.mjs',import.meta.url),'utf8');
+ assert.ok(script.includes('await render("/chollosbrick", "chollosbrick/index.html");'));
+});
 import assert from 'node:assert/strict';
 import {brick} from '../scripts/chollosbrick.mjs';
 test('precio por 100 piezas solo con cantidad inequívoca',()=>{
