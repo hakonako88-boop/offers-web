@@ -3,7 +3,7 @@ export function brickModel(o, items) {
      !/^https:\/\/t\.me\/BrickClones\/\d+$/i.test(o.source_url)) return null;
   const rows=items.filter(i=>i.source===o.source && i.sourceUrl===o.source_url);
   if(rows.length!==1)return null;
-  const match=String(rows[0].text).match(/^[\s\u200d📍🎁️]*([\p{L}\d][\p{L}\p{M}\d ,:()'’&–-]{2,100}?)\s+[-–]\s*(\d{4,7})\s*🎈?\s*#AliExpress\b/iu);
+  const match=String(rows[0].text).match(/^[\s\u200d📍🎁️]*([\p{L}\d][\p{L}\p{M}\d ,:()'’&–-]{2,100}?)\s*[-–]\s*(\d{4,7})\s*🎈?\s*#AliExpress\b/iu);
   const info=brick(o.title,o.price);
   if(!match||!info||/\b(lego|oficial|original|réplica|replica|clon|https?)\b/i.test(match[1]))return null;
   return {name:match[1].trim(),ref:match[2],...info};
@@ -25,7 +25,7 @@ export function brickCaption(o, items) {
 
 export function brick(title, price) {
   const t = String(title).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-  if (!/\b(bloques de construccion|building blocks|mould king|cobi|cada bricks|lego\s+(?:technic|city|creator|icons|friends|\d{5}))\b/.test(t)) return null;
+  if (!/\b(bloques de construccion|building blocks|building block model|mould king|cobi|cada bricks|lego\s+(?:technic|city|creator|icons|friends|\d{5}))\b/.test(t)) return null;
   if (/\b(clones?|clon|replicas?|fake|imitacion|copia|compatible con lego|para lego|luces|iluminacion|vitrina|instrucciones|recambio|pegatinas|soporte para)\b/.test(t)) return null;
   const amount = String(price).trim();
   if (!/^\d+(?:[.,]\d{1,2})?\s*€?$/.test(amount)) return null;
