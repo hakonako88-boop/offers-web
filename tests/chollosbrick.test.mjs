@@ -5,6 +5,17 @@ test('GitHub Pages incluye la ruta enlazada desde portada',()=>{
  assert.ok(script.includes('await render("/chollosbrick", "chollosbrick/index.html");'));
 });
 import assert from 'node:assert/strict';
+import * as catalog from '../scripts/chollosbrick.mjs';
+test('la ficha genérica no oculta el modelo del mensaje exacto ni introduce enlaces ajenos',()=>{
+ const item={source:'telegram-brickclones',sourceUrl:'https://t.me/BrickClones/24537',text:'‍ 📍 🎁 Marvel: Torre de los Vengadores - 76269 🎈 #AliExpress Antes: 227 € https://example.com'};
+ const o={source:item.source,source_url:item.sourceUrl,title:'MOC Juego de bloques de construcción de rascacielos futurista, 5201 piezas',price:'109,39 €',store:'AliExpress',brickAffiliate:true};
+ const caption=catalog.brickCaption?.(o,[item]) || '';
+ assert.ok(caption.startsWith('🧱 Marvel: Torre de los Vengadores · 76269'));
+ assert.ok(caption.includes('5201 piezas') && caption.includes(o.price) && !caption.includes('example.com'));
+ assert.equal(catalog.brickCaption(o,[{...item,sourceUrl:item.sourceUrl+'1'}]),null);
+ assert.equal(catalog.brickCaption(o,[item,item]),null);
+ assert.equal(catalog.brickCaption(o,[{...item,text:'🎁 https://spam.com - 76269 🎈 #AliExpress'}]),null);
+});
 import {brick} from '../scripts/chollosbrick.mjs';
 test('precio por 100 piezas solo con cantidad inequívoca',()=>{
  assert.equal(brick('Bloques de construcción 1.200 piezas','30,00 €').unit,'2,50 €');
