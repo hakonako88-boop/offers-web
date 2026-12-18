@@ -23,6 +23,7 @@ jobs:
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+      DAILY_TOP_FIVE: ${{ vars.DAILY_TOP_FIVE || 'true' }}
       DAILY_SUMMARY_FORCE: ${{ github.event_name == 'workflow_dispatch' }}
     steps:
       - name: Descargar el contenido más reciente
