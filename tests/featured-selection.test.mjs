@@ -16,7 +16,11 @@ test('reason states published saving, never an unobserved historic low',()=>{
 });
 test('three summary items have reasons, a single coupon, and a caption under Telegram limit',()=>{
   const offers=Array.from({length:5},(_,i)=>({title:'Robot aspirador de prueba con una descripción muy larga '.repeat(8),price:'199,00 €',previousPrice:'299,00 €',coupon:'ESD1123 / AEES23 / CASHBACK',store:'AliExpress',source_product_id:String(i),url:'https://example.com/'+i,image:'/robot.jpg'}));
-  const summary=buildDailySummary(offers,'2026-11-04');
+  const summary=buildDailySummary(offers.slice(0,3),'2026-11-04');
+  const five=buildDailySummary(offers,'2026-11-04');
+  assert.equal(five.album.length,5);
+  assert.ok(five.telegram.replace(/<[^>]*>/gu,'').length<=1024);
+  assert.ok(!five.telegram.includes(' / '));
   assert.equal(summary.album.length,3);
   assert.match(summary.telegram,/Ahorras/);
   assert.ok(!summary.telegram.includes(' / '));

@@ -11,7 +11,7 @@ const OFFERS_FILE = path.join(ROOT, 'data', 'offers.json');
 const POSTS_FILE = path.join(ROOT, 'data', 'posts.json');
 const STATE_FILE = path.join(ROOT, 'data', 'daily-summary-state.json');
 const TIME_ZONE = 'Europe/Madrid';
-const MAX_OFFERS = 3;
+const MAX_OFFERS = process.env.DAILY_TOP_FIVE === 'false' ? 3 : 5;
 const MAX_PER_STORE = 2;
 const SITE_URL = 'https://chollosaldia.com';
 
@@ -66,7 +66,10 @@ function euroAmount(value) {
 
 function cleanTitle(value = '', maximum = 92) {
   const clean = String(value).replace(/[*_`<>#[\]]/gu, '').replace(/\s+/gu, ' ').trim();
-  return clean.length > maximum ? `${clean.slice(0, maximum - 1).trimEnd()}…` : clean;
+  if (clean.length <= maximum) return clean;
+  const cut = [...clean].slice(0, maximum - 1).join('');
+  const words = cut.replace(/\s+\S*$/u,'').replace(/[ ,|·:–-]+$/u,'');
+  return (words || cut) + '…';
 }
 
 function escapeHtml(value = '') {
@@ -105,7 +108,9 @@ export async function createDailySummaryCard(offers, targetDate, { fetchImpl = f
     day: 'numeric', month: 'long', timeZone: TIME_ZONE,
   }).toUpperCase();
   const composites = [];
-  for (const [index, offer] of offers.slice(0, 3).entries()) {
+  const count = Math.min(offers.length, MAX_OFFERS);
+  const height = 270 + count * 310;
+  for (const [index, offer] of offers.slice(0, count).entries()) {
     try {
       const image = await sharp(await summaryImageInput(offer.image, fetchImpl), { failOn: 'none' })
         .rotate().resize({ width: 275, height: 245, fit: 'contain', background: '#ffffff' }).jpeg({ quality: 90 }).toBuffer();
@@ -114,7 +119,7 @@ export async function createDailySummaryCard(offers, targetDate, { fetchImpl = f
       // The row remains readable even when one merchant CDN is unavailable.
     }
   }
-  const rows = offers.slice(0, 3).map((offer, index) => {
+  const rows = offers.slice(0, count).map((offer, index) => {
     const y = 190 + index * 310;
     const { saving, discount } = offerMetrics(offer);
     const lines = titleLines(offer.title, 32).map((line, lineIndex) =>
@@ -123,19 +128,19 @@ export async function createDailySummaryCard(offers, targetDate, { fetchImpl = f
       ? `<text x="365" y="${y + 221}" font-family="Arial,sans-serif" font-size="25" fill="#7b8495">Antes ${escapeXml(offer.previousPrice)}</text>` : '';
     const primaryCoupon = couponOptions(offer.coupon).codes[0];
     const coupon = primaryCoupon ? `<rect x="760" y="${y + 195}" width="370" height="54" rx="16" fill="#fff2df"/><text x="945" y="${y + 232}" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#9a4d00">${primaryCoupon.length <= 18 ? `CUPÓN ${escapeXml(primaryCoupon)}` : 'VER CUPÓN EN FICHA'}</text>` : '';
-    const badge = discount ? `<rect x="1000" y="${y + 130}" width="130" height="50" rx="25" fill="#eafff3"/><text x="1065" y="${y + 164}" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#087a46">−${discount}%</text>` : '';
+    const badge = discount >= 18 ? `<rect x="1000" y="${y + 130}" width="130" height="50" rx="25" fill="#eafff3"/><text x="1065" y="${y + 164}" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#087a46">−${discount}%</text>` : '';
     return `<rect x="35" y="${y}" width="1130" height="280" rx="30" fill="#ffffff" stroke="#e6e8ee" stroke-width="3"/>
       <circle cx="350" cy="${y + 42}" r="20" fill="#a74325"/><text x="350" y="${y + 50}" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="900" fill="#fff">${index + 1}</text>
-      ${badge}${lines}<text x="365" y="${y + 184}" font-family="Arial,sans-serif" font-size="51" font-weight="900" fill="#c52c44">${escapeXml(offer.price)}</text>${previous}${coupon}
+      ${badge}${lines}<text x="365" y="${y + 184}" font-family="Arial,sans-serif" font-size="51" font-weight="900" fill="#b63000">${escapeXml(offer.price)}</text>${previous}${coupon}
       <text x="365" y="${y + 265}" font-family="Arial,sans-serif" font-size="20" fill="#68635f">${escapeXml(cleanTitle(`${offer.store || 'Oferta'} · ${editorialReason(offer)}`, 72))}</text>`;
   }).join('');
-  const overlay = Buffer.from(`<svg width="1200" height="1200" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="1200" fill="#f7f6f3"/><rect width="1200" height="165" fill="#302e2b"/>
-    <text x="55" y="72" font-family="Arial,sans-serif" font-size="53" font-weight="900" fill="#fff">🏆 MEJORES CHOLLOS DEL DÍA</text>
+  const overlay = Buffer.from(`<svg width="1200" height="${height}" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="${height}" fill="#f7f6f3"/><rect width="1200" height="165" fill="#123e30"/>
+    <text x="55" y="72" font-family="Arial,sans-serif" font-size="53" font-weight="900" fill="#fff">TOP ${count}  /  CHOLLOS DEL DÍA</text>
     <text x="57" y="126" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#ffb59f">${escapeXml(displayDate)} · Selección ChollosAlDía</text>
-    ${rows}<rect x="35" y="1130" width="1130" height="50" rx="20" fill="#302e2b"/><text x="600" y="1165" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="800" fill="#fff">CHOLLOSALDIA.COM · @ALDIACHOLLOS</text>
+    ${rows}<rect x="35" y="${height-70}" width="1130" height="50" rx="20" fill="#123e30"/><text x="600" y="${height-35}" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="800" fill="#fff">CHOLLOSALDIA.COM · @ALDIACHOLLOS</text>
   </svg>`);
-  return sharp({ create: { width: 1200, height: 1200, channels: 3, background: '#f6f7fb' } })
+  return sharp({ create: { width: 1200, height, channels: 3, background: '#f6f7fb' } })
     .composite([{ input: overlay, left: 0, top: 0 }, ...composites]).jpeg({ quality: 91, mozjpeg: true }).toBuffer();
 }
 
@@ -159,7 +164,7 @@ function offerScore(offer) {
   return Math.round(discount * 2 + Math.min(saving, 250) + couponBonus + automaticInterest(offer) * 35);
 }
 
-export function selectDailyOffers(offers, targetDate, maximum = MAX_OFFERS) {
+export function selectDailyOffers(offers, targetDate, maximum = 3) {
   const eligible = selectInterestingOffers(offers
     .filter((offer) => madridParts(new Date(Number(offer.date) * 1000)).date === targetDate)
     .filter((offer) => cleanTitle(offer.title, 500).length >= 5 && numericPrice(offer.price) > 0
@@ -172,13 +177,13 @@ export function selectDailyOffers(offers, targetDate, maximum = MAX_OFFERS) {
       const store = String(offer.store || '').toLowerCase();
       // Marketplace feeds sometimes report an inflated reference price. A
       // dubious PVP must not win the nightly "best deals" ranking.
-      const credibleMarketplacePrice = !store.includes('aliexpress') || Boolean(coupon)
+      const credibleMarketplacePrice = !store.includes('aliexpress')
         || (discount <= 50 && previous <= price * 2);
       // High-priced catalogue products are especially prone to comparing the
       // offer with a launch price, another capacity or a business bundle. Do
       // not award the nightly top position when that reference exceeds twice
-      // the current price unless a concrete coupon supports the saving.
-      const credibleHighValueReference = price <= 250 || !previous || previous <= price * 2 || Boolean(coupon);
+      // the current price. A coupon cannot verify a reference price.
+      const credibleHighValueReference = price <= 250 || !previous || previous <= price * 2;
       const meaningfulDeal = discount >= 20 || (coupon && automaticInterest(offer) >= 2 && discount >= 10);
       return automaticInterest(offer) >= 0 && credibleMarketplacePrice && credibleHighValueReference && meaningfulDeal;
     })
@@ -227,6 +232,12 @@ export function buildDailySummary(offers, targetDate) {
     const { previous, discount, saving } = offerMetrics(offer);
     const price = numericPrice(offer.price);
     const primaryCoupon = couponOptions(offer.coupon).codes[0];
+    if (offers.length > 3) {
+      const code = primaryCoupon && primaryCoupon.length <= 32 ? ' · 🎟 <code>'+escapeHtml(primaryCoupon)+'</code>' : '';
+      const saved = saving > 0 ? ' · Ahorras '+escapeHtml(euroAmount(saving)) : '';
+      const label = index ? (index+1)+'.' : '⭐';
+      return label+' <a href="'+escapeHtml(offer.url)+'">'+escapeHtml(cleanTitle(offer.title,44))+'</a>\n<b>'+escapeHtml(offer.price)+'</b>'+saved+code;
+    }
     const coupon = primaryCoupon ? `\n🎟 Cupón: ${escapeHtml(primaryCoupon)}` : '';
     const before = previous > price ? ` · <s>${escapeHtml(offer.previousPrice)}</s>` : '';
     const savingLine = `\n💡 ${escapeHtml(editorialReason(offer))}`;
@@ -292,33 +303,9 @@ async function telegramRequest(token, method, payload) {
 }
 
 async function sendTelegramAlbum(token, channelId, media) {
-  try {
-    return await telegramRequest(token, 'sendMediaGroup', {
-      chat_id: channelId,
-      media,
-      disable_notification: true,
-    });
-  } catch (albumError) {
-    // Telegram rejects the complete album when a single remote image cannot
-    // be downloaded. Retry each card so one broken shop thumbnail does not
-    // suppress every other photo in the nightly summary.
-    const sent = [];
-    for (const item of media) {
-      try {
-        sent.push(await telegramRequest(token, 'sendPhoto', {
-          chat_id: channelId,
-          photo: item.media,
-          caption: item.caption,
-          parse_mode: item.parse_mode,
-          disable_notification: true,
-        }));
-      } catch (photoError) {
-        console.warn(photoError instanceof Error ? photoError.message : String(photoError));
-      }
-    }
-    if (!sent.length) throw albumError;
-    return sent;
-  }
+  return telegramRequest(token, 'sendMediaGroup', {
+    chat_id: channelId, media, disable_notification: true,
+  });
 }
 
 async function sendProfessionalSummary(token, channelId, summary, card) {
@@ -355,7 +342,7 @@ async function main() {
     return;
   }
 
-  const selected = selectDailyOffers(readJson(OFFERS_FILE, []), targetDate);
+  const selected = selectDailyOffers(readJson(OFFERS_FILE, []), targetDate, MAX_OFFERS);
   if (selected.length < 2) {
     console.log(`Resumen omitido: solo hay ${selected.length} oferta completa del ${targetDate}.`);
     return;
@@ -365,13 +352,14 @@ async function main() {
   const channelId = String(process.env.TELEGRAM_CHANNEL_ID || '').trim();
   if (!token || !channelId) throw new Error('Faltan TELEGRAM_BOT_TOKEN o TELEGRAM_CHANNEL_ID.');
   const summary = buildDailySummary(selected, targetDate);
-  let messages;
+  let card;
   try {
-    messages = await sendProfessionalSummary(token, channelId, summary, await createDailySummaryCard(selected, targetDate));
+    card = await createDailySummaryCard(selected, targetDate);
   } catch (error) {
     console.warn(`No se pudo crear la portada única; se usa el álbum de respaldo: ${error.message}`);
-    messages = await sendTelegramAlbum(token, channelId, summary.album);
   }
+  const messages = card ? await sendProfessionalSummary(token, channelId, summary, card)
+    : await sendTelegramAlbum(token, channelId, summary.album);
   summary.post.message_id = messages[0].message_id;
   writeJson(POSTS_FILE, [summary.post, ...posts]);
   writeJson(STATE_FILE, {

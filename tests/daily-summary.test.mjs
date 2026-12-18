@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
@@ -22,6 +23,27 @@ test('selects complete high-saving offers from the requested Madrid day and dive
   const selected = selectDailyOffers(offers, target);
   assert.deepEqual(selected.map((item) => item.source_product_id), ['a1', 'm1', 'p1']);
   assert.equal(selected.filter((item) => item.store === 'Amazon').length, 1);
+});
+
+test('el quinto producto conserva su foto, enlace y cupón copiable sin exceder el pie de foto',async()=>{
+ const items=Array.from({length:5},(_,i)=>offer({id:String(i),store:'AliExpress',price:'35 €',previousPrice:'45 €',date:1,coupon:'EXTRA'+i}));
+ const result=buildDailySummary(items,'2026-12-17');
+ assert.equal(result.keyboard.inline_keyboard.length,5);
+ assert.match(result.telegram,/<code>EXTRA4<\/code>/);
+ assert.ok(result.telegram.includes('https://example.com/4'));
+ assert.ok(result.telegram.replace(/<[^>]+>/g,'').length<=1024);
+ assert.equal(result.post.images.length,5);
+ const blue=await sharp({create:{width:60,height:60,channels:3,background:'blue'}}).png().toBuffer();
+ const card=await createDailySummaryCard(items.map(x=>({...x,image:'https://example.com'+x.image})),'2026-12-17',
+   {fetchImpl:async url=>({ok:url.endsWith('4.jpg'),arrayBuffer:async()=>blue})});
+ const pixels=await sharp(card).removeAlpha().raw().toBuffer();
+ assert.ok(pixels.some((v,i)=>i%3===2 && v>210 && pixels[i-1]<50 && pixels[i-2]<50));
+});
+
+test('un cupón no valida un precio de referencia inflado',()=>{
+ const item=offer({id:'drill',store:'AliExpress',price:'22,19 €',previousPrice:'87,11 €',date:Date.parse('2026-12-17T12:00Z')/1000,coupon:'SNNES02'});
+ item.title='Taladro eléctrico DEKO';
+ assert.equal(selectDailyOffers([item],'2026-12-17',5).length,0);
 });
 
 test('creates a compact Telegram summary with affiliate destinations and a web post', () => {
