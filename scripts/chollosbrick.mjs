@@ -1,4 +1,4 @@
-export function brickCaption(o, items) {
+export function brickModel(o, items) {
   if(o.source!=='telegram-brickclones'||o.store!=='AliExpress'||o.brickAffiliate!==true||
      !/^https:\/\/t\.me\/BrickClones\/\d+$/i.test(o.source_url)) return null;
   const rows=items.filter(i=>i.source===o.source && i.sourceUrl===o.source_url);
@@ -6,10 +6,16 @@ export function brickCaption(o, items) {
   const match=String(rows[0].text).match(/^[\s\u200d📍🎁️]*([\p{L}\d][\p{L}\p{M}\d ,:()'’&–-]{2,100}?)\s+[-–]\s*(\d{4,7})\s*🎈?\s*#AliExpress\b/iu);
   const info=brick(o.title,o.price);
   if(!match||!info||/\b(lego|oficial|original|réplica|replica|clon|https?)\b/i.test(match[1]))return null;
+  return {name:match[1].trim(),ref:match[2],...info};
+}
+
+export function brickCaption(o, items) {
+  const info=brickModel(o,items);
+  if(!info)return null;
   return [
-    '🧱 '+match[1].trim()+' · '+match[2],
+    '🧱 '+info.name+' · '+info.ref,
     'Modelo de referencia según BrickClones. No se acredita que sea LEGO original.',
-    info.pieces && '🧩 '+info.pieces+' piezas según la ficha',
+    info.pieces && '🧩 '+info.pieces+' piezas según la ficha · '+info.unit+' / 100 piezas',
     '💶 '+o.price+(o.previousPrice?'   ·   Antes: '+o.previousPrice:''),
     o.coupon && '🎟 Cupón: '+o.coupon,
     o.priceCondition,
