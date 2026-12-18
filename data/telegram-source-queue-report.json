@@ -1,13 +1,26 @@
 {
-  "updatedAt": "2026-12-18T16:20:25.896Z",
+  "updatedAt": "2026-12-18T16:23:44.529Z",
   "summary": {
-    "pending": 2622,
-    "rejected": 501,
-    "ignored": 286,
+    "pending": 2624,
+    "ignored": 285,
+    "rejected": 497,
     "duplicate": 81,
     "published": 136
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101139:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101139,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101139",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101138:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -27,12 +40,12 @@
       "messageId": 101137,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/101137",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-18T15:43:38.037Z",
-      "nextAttemptAt": "2026-12-18T16:05:40.172Z"
+      "lastCheckedAt": "2026-12-18T16:23:31.352Z",
+      "nextAttemptAt": "2026-12-18T17:03:44.529Z"
     },
     {
       "id": "telegram-paramanitas:5529:amazon:0",
@@ -143,13 +156,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101131,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/101131",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-18T16:20:25.275Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-18T16:23:31.352Z",
+      "nextAttemptAt": "2026-12-18T16:43:44.529Z"
     },
     {
       "id": "telegram-una-ganga:101130:amazon:0",
@@ -1291,19 +1304,6 @@
       "attempts": 0,
       "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/una_ganga/101103",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:101102:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101102,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/una_ganga/101102",
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
