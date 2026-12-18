@@ -1,6 +1,6 @@
 import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
-import { improveOfferTitle } from './offer-presentation.mjs';
+import { improveOfferTitle, telegramTitle } from './offer-presentation.mjs';
 import { couponOptions } from './coupon-options.mjs';
 
 const CARD_SIZE = 1200;
@@ -64,7 +64,7 @@ function couponBadge(coupon = '', accent = '#ff5a4f') {
 
 export function dealImageTitleLines(title = '') {
   // The image is a shop window, not a copy of the supplier's full catalogue.
-  const improved=compact(improveOfferTitle(title));
+  const improved=compact(process.env.TELEGRAM_CLEAR_LAYOUT === 'false' ? improveOfferTitle(title) : telegramTitle(title));
   const candidate=improved.includes('…') ? compact(title).split(/[,|;]/u)[0] : improved;
   const selected=[];
   for(const word of candidate.split(' ').filter(Boolean)) {
@@ -147,12 +147,16 @@ export async function createDealImageCard({
 } = {}) {
   const suppliedImage = imageBytes || imageBuffer;
   const input = suppliedImage ? Buffer.from(suppliedImage) : await imageBytesFromUrl(imageUrl, fetchImpl);
+  const imageTitle=dealImageTitleLines(title).join('\n');
+  const titleImage = title ? await sharp({text:{text:`<span foreground="#172c24" weight="heavy">${escapeXml(imageTitle)}</span>`,font:'Barlow Condensed ExtraBold 76',fontfile:TITLE_FONT,width:1072,height:process.env.TELEGRAM_CLEAR_LAYOUT !== 'false' && !imageTitle.includes('\n') ? 86 : 170,align:'left',rgba:true,wrap:'word-char'}}).png().toBuffer() : null;
+  const top = process.env.TELEGRAM_CLEAR_LAYOUT === 'false' ? 340 :
+    titleImage ? 170 + (await sharp(titleImage).metadata()).height : 140;
   const product = await sharp(input, { failOn: 'none' })
     .rotate()
     .trim({ threshold: 8 })
     .resize({
       width: 1080,
-      height: 560,
+      height: 900 - top,
       fit: 'contain',
       background: '#ffffff',
       withoutEnlargement: false,
@@ -160,8 +164,6 @@ export async function createDealImageCard({
     .jpeg({ quality: 92, chromaSubsampling: '4:4:4' })
     .toBuffer();
 
-  const imageTitle=dealImageTitleLines(title).join('\n');
-  const titleImage = title ? await sharp({text:{text:`<span foreground="#172c24" weight="heavy">${escapeXml(imageTitle)}</span>`,font:'Barlow Condensed ExtraBold 76',fontfile:TITLE_FONT,width:1072,height:170,align:'left',rgba:true,wrap:'word-char'}}).png().toBuffer() : null;
   const extraHeight = 0;
   const titleLayers = titleImage ? [{input:titleImage,left:64,top:151}] : [];
 
@@ -174,7 +176,7 @@ export async function createDealImageCard({
     },
   })
     .composite([
-      { input: product, left: 60, top: 340+extraHeight },
+      { input: product, left: 60, top },
       { input: cardOverlay({ title, store, price, extraHeight }), left: 0, top: 0 },
       ...titleLayers,
     ])

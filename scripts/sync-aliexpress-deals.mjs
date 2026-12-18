@@ -620,7 +620,9 @@ uniqueCandidates = filterDuplicateDeals(uniqueCandidates, recentWebOffers);
 const radarHistory = process.env.ALI_RADAR === 'false'
   ? {} : readJson(path.join(ROOT, 'data', 'price-history.json'), {});
 const samples = process.env.ALI_RADAR === 'false' ? {} : readJson(path.join(ROOT, 'data', 'ali-catalogue.json'), {});
-uniqueCandidates = rankAli(uniqueCandidates, radarHistory, requestedSourceIds, Date.now(), samples);
+const lastTitle = process.env.TELEGRAM_VARIETY === 'false' ? null :
+  [...existingWebOffers].sort((a,b)=>Number(b.date)-Number(a.date))[0]?.title || '';
+uniqueCandidates = rankAli(uniqueCandidates, radarHistory, requestedSourceIds, Date.now(), samples, lastTitle);
 for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
   const offerAllowance = requestedSourceIds.includes(offer.communitySignalId)
     ? publicationAllowance({ store: 'AliExpress', offers: existingWebOffers, bypass: true })
