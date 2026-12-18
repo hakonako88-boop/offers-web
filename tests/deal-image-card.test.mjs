@@ -74,6 +74,15 @@ test('long coupon alternatives and special characters produce a valid image with
  assert.equal((await sharp(result).metadata()).width,1200);
 });
 
+test('la foto cuadrada ocupa al menos media tarjeta con título corto',async()=>{
+ const imageBytes=Buffer.from('<svg width="700" height="700" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="700" fill="blue"/></svg>');
+ const result=await createDealImageCard({imageBytes,title:'Altavoz',store:'Amazon',price:'35 €'});
+ const data=await sharp(result).extract({left:600,top:120,width:1,height:800}).raw().toBuffer();
+ let count=0;
+ for(let i=0;i<data.length;i+=3) if(data[i+2]>200 && data[i]<50) count++;
+ assert.ok(count>=600);
+});
+
 test('creates safe and recognisable Telegram filenames', () => {
   assert.equal(dealImageCardFilename('AliExpress', '123/ABC'), 'aliexpress-123-ABC-telegram.jpg');
 });

@@ -338,7 +338,7 @@ function offerDescription({ title, discount, description = '' } = {}) {
   return '';
 }
 
-function telegramTitle(value) {
+export function telegramTitle(value) {
   const raw = compact(value);
   const kit = raw.match(/^(\d{2,5}) piezas modelo de bloques de construcción de (.+)$/iu);
   if (kit) {
