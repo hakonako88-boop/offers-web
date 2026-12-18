@@ -15,8 +15,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Preparar imágenes de ChollosBrick
+        if: vars.CHOLLOSBRICK_ENABLED == 'true' && vars.BRICK_CARD_B != 'false'
+        id: brick
+        continue-on-error: true
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/topic-channels.mjs
         env:
+          BRICK_CARD_B: ${{ steps.brick.outcome == 'success' }}
           BRICK_NAMES: ${{ vars.BRICK_NAMES }}
           CHOLLOSBRICK_ENABLED: ${{ vars.CHOLLOSBRICK_ENABLED }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
