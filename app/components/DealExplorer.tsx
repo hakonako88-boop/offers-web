@@ -244,6 +244,7 @@ export function DealExplorer({ featuredIds = [], initialDeals, posts, aliexpress
             <div className="mobileNavMenu">
               <a href="#ofertas">Ofertas de hoy</a>
               <a href="/buscar/">Buscar ofertas</a>
+              <a href="/chollosbrick/">ChollosBrick · Bloques de construcción</a>
               <a href="/tesla/">Accesorios Tesla Model 3 y Model Y</a>
               <a href="/blog/">Mejores productos</a>
               <a href="/black-friday-2026/">Black Friday 2026</a>
@@ -394,6 +395,7 @@ export function DealExplorer({ featuredIds = [], initialDeals, posts, aliexpress
         </article>)}</div>
       </section>}
 
+      <a href="/chollosbrick/" style={{display:'block',margin:'20px auto',padding:'18px',borderRadius:16,background:'#ffcf36',color:'#142522',maxWidth:1120,textAlign:'center'}}><strong>🧱 ChollosBrick</strong> · Compara sets de construcción por precio y piezas →</a>
       <TeslaHomeSection />
       <section className="savingGuides shell" aria-labelledby="guides-title">
         <div className="guidesIntro">

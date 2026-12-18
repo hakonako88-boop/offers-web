@@ -365,6 +365,7 @@ async function saveOfferForWeb(offer, message) {
     date: Math.floor(Date.now() / 1000),
     title: offer.title,
     text: formatAliExpressCaption(offer),
+    brickAffiliate: config.trackingId === 'chollosaldia88id',
     image,
     url: offer.url,
     price: offer.priceLabel,
