@@ -92,6 +92,7 @@ await render("/como-verificamos-ofertas", "como-verificamos-ofertas/index.html")
 await render("/blog", "blog/index.html");
 await render("/buscar", "buscar/index.html");
 await render("/telegram", "telegram/index.html");
+await render("/chollosbrick", "chollosbrick/index.html");
 await render("/tesla", "tesla/index.html");
 await render("/tesla/guias/model-3", "tesla/guias/model-3/index.html");
 await render("/tesla/guias/model-y", "tesla/guias/model-y/index.html");
