@@ -42,6 +42,10 @@ jobs:
         env:
           BRICK_CARD_B: ${{ steps.brick.outcome == 'success' }}
           PIN_DIRECTORY: ${{ inputs.pin_directory || 'false' }}
+          BRICK_DIRECT: ${{ vars.BRICK_DIRECT != 'false' && (github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && !inputs.pin_directory)) }}
+          ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}
+          ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
+          ALIEXPRESS_TRACKING_ID: ${{ secrets.ALIEXPRESS_TRACKING_ID }}
           BRICK_NAMES: ${{ vars.BRICK_NAMES }}
           CHOLLOSBRICK_ENABLED: ${{ vars.CHOLLOSBRICK_ENABLED }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

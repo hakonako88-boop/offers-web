@@ -1,3 +1,4 @@
+import {directBrick} from './brick-direct.mjs';
 import {guide} from './channel-guide.mjs';
 import {notice,isolated,sendSafely} from './rocky-distribution.mjs';
 import {readRadar} from './private-radar.mjs';
@@ -75,6 +76,24 @@ const failed=await isolated(canSend?targets:editOnly,async(topic,chat_id)=>{
      continue;
    }
  state.sent[key]=res.message_id;save();
+ }
+ if(topic==='brick'&&canSend&&process.env.BRICK_DIRECT==='true'){
+   const config={appKey:process.env.ALIEXPRESS_APP_KEY,appSecret:process.env.ALIEXPRESS_APP_SECRET,trackingId:process.env.ALIEXPRESS_TRACKING_ID};
+   if(!config.appKey||!config.appSecret||config.trackingId!=='chollosaldia88id')throw Error('Revisar afiliación');
+   const post=await directBrick(queue,state,config);
+   if(post){
+     try{
+       const result=await call('sendPhoto',{chat_id,...post.params});
+       if(!result?.message_id)throw Error('Sin confirmación');
+       state.sent[post.key]=result.message_id;
+       post.check.status='sent';
+     }catch(error){
+       if(!error.rejected)(state.uncertain??={})[post.key]=true;
+       post.check.status=error.rejected?'rejected':'uncertain';
+       problems.add(topic);
+     }
+   }
+   save();
  }
 });
 if(process.env.PIN_DIRECTORY==='true')await guide(call,state,save);
