@@ -14,7 +14,7 @@ export function brickCaption(o, items) {
   if(!info)return null;
   return [
     '🧱 '+info.name+' · '+info.ref,
-    'No se acredita que sea LEGO original.',
+    'Bloques de construcción · Modelo de referencia',
     info.pieces && '🧩 '+info.pieces+' piezas según la ficha · '+info.unit+' / 100 piezas',
     '💶 '+o.price+(o.previousPrice?'   ·   Antes: '+o.previousPrice:''),
     o.coupon && '🎟 Cupón: '+o.coupon,

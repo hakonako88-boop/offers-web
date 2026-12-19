@@ -11,7 +11,8 @@ test('la ficha genérica no oculta el modelo del mensaje exacto ni introduce enl
  const o={source:item.source,source_url:item.sourceUrl,title:'MOC Juego de bloques de construcción de rascacielos futurista, 5201 piezas',price:'109,39 €',store:'AliExpress',brickAffiliate:true};
  const caption=catalog.brickCaption?.(o,[item]) || '';
  assert.doesNotMatch(caption,/brickclones/i);
- assert.match(caption,/No se acredita que sea LEGO original/);
+ assert.doesNotMatch(caption,/No se acredita/);
+ assert.match(caption,/Bloques de construcción/);
  assert.ok(caption.startsWith('🧱 Marvel: Torre de los Vengadores · 76269'));
  assert.ok(caption.includes('5201 piezas') && caption.includes(o.price) && !caption.includes('example.com'));
  assert.equal(catalog.brickCaption(o,[{...item,sourceUrl:item.sourceUrl+'1'}]),null);

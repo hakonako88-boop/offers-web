@@ -3,6 +3,11 @@ on:
   repository_dispatch:
     types: [source_poll]
   workflow_dispatch:
+    inputs:
+      pin_directory:
+        type: boolean
+        default: false
+        description: Fijar directorio en el canal principal
   schedule:
     - cron: '8,28,48 * * * *'
 permissions:
@@ -36,6 +41,7 @@ jobs:
       - run: node scripts/topic-channels.mjs
         env:
           BRICK_CARD_B: ${{ steps.brick.outcome == 'success' }}
+          PIN_DIRECTORY: ${{ inputs.pin_directory || 'false' }}
           BRICK_NAMES: ${{ vars.BRICK_NAMES }}
           CHOLLOSBRICK_ENABLED: ${{ vars.CHOLLOSBRICK_ENABLED }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

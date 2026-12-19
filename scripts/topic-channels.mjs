@@ -1,3 +1,4 @@
+import {guide} from './channel-guide.mjs';
 import {notice,isolated,sendSafely} from './rocky-distribution.mjs';
 import {readRadar} from './private-radar.mjs';
 import {publicationWindow} from './publication-policy.mjs';
@@ -45,13 +46,13 @@ const failed=await isolated(publicationWindow().allowed?targets:{},async(topic,c
  const reply_markup=offerReplyMarkup({...o,id:o.chollometroId||o.source_product_id||o.message_id},'',false);
  if(state.sent[key]){
    const repairs={'1005013806241303':13,'1005013742962839':14,'1005013722019284':15,'1005013822839082':16};
-   if(caption && repairs[o.source_product_id]===state.sent[key] && !state.cleanCaption?.[key]){
+   if(caption && repairs[o.source_product_id]===state.sent[key] && state.cleanCaption?.[key]!==2){
      try{
        await call('editMessageCaption',{chat_id,message_id:state.sent[key],caption,reply_markup});
      }catch(error){
        if(!error.message.includes('message is not modified')){console.warn('No se pudo editar '+key);continue}
      }
-     (state.cleanCaption??={})[key]=true;
+     (state.cleanCaption??={})[key]=2;
      fs.writeFileSync(file,JSON.stringify(state,null,2)+'\n');
    }
    continue;
@@ -72,6 +73,7 @@ const failed=await isolated(publicationWindow().allowed?targets:{},async(topic,c
  state.sent[key]=res.message_id;save();
  }
 });
+if(process.env.PIN_DIRECTORY==='true')await guide(call,state,save);
 for(const name of failed)problems.add(name);
 if(problems.size)console.warn('Incidencias en: '+[...problems].join(', '));
 const chat_id=process.env.TELEGRAM_ALLOWED_CHAT_ID?.trim();
