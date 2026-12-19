@@ -25,7 +25,9 @@ async function request(method,args){
  return x.result;
 }
 const problems=new Set();
-const failed=await isolated(publicationWindow().allowed?targets:{},async(topic,chat_id)=>{
+const canSend=publicationWindow().allowed;
+const editOnly=targets.brick && process.env.PIN_DIRECTORY==='true'?{brick:targets.brick}:{};
+const failed=await isolated(canSend?targets:editOnly,async(topic,chat_id)=>{
  const me=await call('getMe',{});let member;
  member=await call('getChatMember',{chat_id,user_id:me.id});
  if(!member.can_post_messages)throw Error('Sin permiso');
@@ -45,7 +47,7 @@ const failed=await isolated(publicationWindow().allowed?targets:{},async(topic,c
  const caption=topic==='brick'?brickCaption(o,queue):null;
  const reply_markup=offerReplyMarkup({...o,id:o.chollometroId||o.source_product_id||o.message_id},'',false);
  if(state.sent[key]){
-   const repairs={'1005013806241303':13,'1005013742962839':14,'1005013722019284':15,'1005013822839082':16};
+   const repairs={'1005013806241303':13,'1005013742962839':14,'1005013722019284':15,'1005013822839082':16,'3256813582179570':17,'1005013769218713':18};
    if(caption && repairs[o.source_product_id]===state.sent[key] && state.cleanCaption?.[key]!==2){
      try{
        await call('editMessageCaption',{chat_id,message_id:state.sent[key],caption,reply_markup});
@@ -57,6 +59,7 @@ const failed=await isolated(publicationWindow().allowed?targets:{},async(topic,c
    }
    continue;
  }
+ if(!canSend)continue;
  const params={chat_id,from_chat_id:'@aldiachollos',message_id:o.message_id,disable_notification:true,reply_markup,...(caption?{caption}:{})};
  if(state.uncertain?.[key])continue;
  let res;
