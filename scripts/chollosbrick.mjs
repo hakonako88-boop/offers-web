@@ -6,6 +6,10 @@ export function brickModel(o, items) {
   const match=String(rows[0].text).match(/^[\s\u200d📍🎁️]*([\p{L}\d][\p{L}\p{M}\d ,:()'’&–-]{2,100}?)\s*[-–]\s*(\d{4,7})\s*🎈?\s*#AliExpress\b/iu);
   const info=brick(o.title,o.price);
   if(!match||!info||/\b(lego|oficial|original|réplica|replica|clon|https?)\b/i.test(match[1]))return null;
+  if(mocCar(o.title)){
+    if(!info.pieces || !/regreso al futuro/i.test(o.title) || !/regreso al futuro/i.test(match[1]))return null;
+    return {name:'Regreso al Futuro: Coche del tiempo',ref:'MOC',...info};
+  }
   return {name:match[1].trim(),ref:match[2],...info};
 }
 
@@ -23,9 +27,13 @@ export function brickCaption(o, items) {
   ].filter(Boolean).join('\n\n');
 }
 
+function mocCar(title){
+  return /^modelo t[eé]cnico moc de coche\b/i.test(title)&&/\b\d{3,5} piezas\b/i.test(title);
+}
+
 export function brick(title, price) {
   const t = String(title).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-  if (!/\b(bloques de construccion|building blocks|building block model|mould king|cobi|cada bricks|lego\s+(?:technic|city|creator|icons|friends|\d{5}))\b/.test(t)) return null;
+  if (!mocCar(title)&&!/\b(bloques de construccion|building blocks|building block model|mould king|cobi|cada bricks|lego\s+(?:technic|city|creator|icons|friends|\d{5}))\b/.test(t)) return null;
   if (/\b(clones?|clon|replicas?|fake|imitacion|copia|compatible con lego|para lego|luces|iluminacion|vitrina|instrucciones|recambio|pegatinas|soporte para)\b/.test(t)) return null;
   const amount = String(price).trim();
   if (!/^\d+(?:[.,]\d{1,2})?\s*€?$/.test(amount)) return null;

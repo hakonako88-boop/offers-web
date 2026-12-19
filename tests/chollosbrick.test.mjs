@@ -26,6 +26,17 @@ test('admite Building Block Model y referencia pegada al guion en el mensaje 245
  assert.ok(catalog.brickCaption(o,[item])?.includes('coleccionistas · 76466'));
  assert.equal(brick('Building Block storage case',10),null);
 });
+test('coche MOC con piezas, sin confundir la referencia de otra marca',()=>{
+ const title='Modelo técnico MOC de coche de carreras clásico de película, escala 1:8, 1872 piezas, coche hipercar de Regreso al Futuro';
+ const o={title,price:'35,79 €',source:'telegram-brickclones',source_url:'https://t.me/BrickClones/24557',store:'AliExpress',brickAffiliate:true};
+ const item={source:o.source,sourceUrl:o.source_url,text:'🎁 Delorean Máquina del Tiempo de Regreso al Futuro - 10300 🎈 #AliExpress'};
+ assert.equal(brick(title,o.price)?.pieces,1872);
+ assert.equal(brick('Modelo técnico MOC de coche de carreras',20),null);
+ assert.equal(brick(title+' instrucciones',20),null);
+ const caption=catalog.brickCaption(o,[item]);
+ assert.match(caption,/Regreso al Futuro/);
+ assert.doesNotMatch(caption,/10300/);
+});
 import {brick} from '../scripts/chollosbrick.mjs';
 test('precio por 100 piezas solo con cantidad inequívoca',()=>{
  assert.equal(brick('Bloques de construcción 1.200 piezas','30,00 €').unit,'2,50 €');
