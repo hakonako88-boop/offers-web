@@ -184,6 +184,7 @@ for (const item of queue.items || []) {
   }
 
   if (item.store === 'AliExpress' && !attemptedAliExpressIds.has(item.id)) {
+    if(item.lastLookupAt || item.lastCountedDiagnosticAt) continue;
     // A source run deliberately verifies only a bounded batch. Do not consume
     // a retry for queued items that were merely waiting behind that batch.
     item.reason = 'Pendiente de turno para verificar el producto exacto en AliExpress';
@@ -209,6 +210,15 @@ for (const item of queue.items || []) {
   }
 
   if (item.store === 'AliExpress') {
+    if(item.lastLookupAt===latestAliExpressCheck)continue;
+    item.lastLookupAt=latestAliExpressCheck;
+    item.checkCount=Number(item.checkCount||0)+1;
+    const lookup=aliExpressCommunityState.seen.find(row=>row.id===item.id);
+    if(lookup?.disposition==='candidate'){
+      item.reason='Producto localizado; pendiente de selección y nueva comprobación del precio';
+      item.updatedAt=now;
+      continue;
+    }
     const diagnostic = aliExpressDiagnostics.items?.[item.id] || {};
     if (!hasNewSourceDiagnostic(item, diagnostic)) {
       item.reason = 'Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento';

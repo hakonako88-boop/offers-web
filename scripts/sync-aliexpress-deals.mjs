@@ -447,7 +447,7 @@ const orderedCommunitySignals = prioritizeAliExpressSignals(communityDiscovery.s
 // pages are only a fallback when its channels are quiet.
 const aliQueue = orderedCommunitySignals.filter((entry) => entry.queueItemId && entry.sourceStore === 'AliExpress');
 const rotated=rotateQueue(aliQueue, communityState, requestedSourceIds, process.env.SMART_QUEUE !== 'false');
-for (const signal of brickSlots(rotated,MAX_QUEUE_QUERIES_PER_RUN,requestedSourceIds,process.env.BRICK_PRIORITY !== 'false')) {
+for (const signal of brickSlots(rotated,MAX_QUEUE_QUERIES_PER_RUN,requestedSourceIds,process.env.BRICK_PRIORITY !== 'false',communityState)) {
   // Reserve room for fresh NoLoDejesEscapar products too. Otherwise a full
   // Telegram backlog prevented their AliExpress offers from being checked.
   if (communitySignals.length >= MAX_QUEUE_QUERIES_PER_RUN) break;
@@ -730,7 +730,7 @@ writeJson(COMMUNITY_STATE_FILE, nextCommunitySignalState(communityState, {
       ? 'duplicate'
     : published.some((entry) => entry.communitySignalId === id)
         ? 'published'
-        : 'attempted',
+        : uniqueCandidates.some(offer=>offer.communitySignalId===id) ? 'candidate' : 'attempted',
   ])),
   retrySignals: [...retrySignals.values()],
 }));

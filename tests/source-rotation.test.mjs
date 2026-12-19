@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+test('Brick reserva una consulta a un candidato y mantiene una primera revisión',()=>{
+ const rows=['nuevo','otro','candidato'].map(id=>({id,queueItemId:id,source:'telegram-brickclones'}));
+ const state={seen:[{id:'candidato',disposition:'candidate'}]};
+ assert.deepEqual(brickSlots(rows,6,[],true,state).slice(0,2).map(i=>i.id),['nuevo','candidato']);
+});
 import {brickSlots} from '../scripts/source-queue-priority.mjs';
 test('BrickClones: reserva huecos sin quitar solicitudes ni repetir productos',()=>{
  const rows=['manual','a','b','c','d','e','f'].map((id,i)=>({id,queueItemId:id,source:i>=4?'telegram-brickclones':'other'}));

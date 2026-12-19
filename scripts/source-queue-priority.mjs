@@ -1,7 +1,14 @@
-export function brickSlots(rows,limit,requested,enabled){
+export function brickSlots(rows,limit,requested,enabled,state={}){
   if(!enabled)return rows;
   const manual=rows.filter(x=>requested.includes(x.queueItemId)||requested.includes(x.id));
   const first=new Set(manual);
+  const candidates=new Set((state.seen||[]).filter(s=>s.disposition==='candidate').map(s=>s.id));
+  const bricks=rows.filter(row=>row.source==='telegram-brickclones'&&!first.has(row));
+  if(bricks.length && limit-manual.length>=2 && Math.ceil(limit/3)>=2){
+    first.add(bricks[0]);
+    const waiting=bricks.find(row=>candidates.has(row.id));
+    if(waiting)first.add(waiting);
+  }
   for(const row of rows){
     if(first.size>=Math.min(limit,manual.length+Math.ceil(limit/3)))break;
     if(row.source==='telegram-brickclones')first.add(row);
