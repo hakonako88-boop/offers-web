@@ -1,3 +1,4 @@
+import {brickOnly,routeBrick} from './brick-route.mjs';
 import fs from 'node:fs';
 import { handlePublishedEdit } from './published-edit.mjs';
 import path from 'node:path';
@@ -450,8 +451,8 @@ async function publishManualOffer(settings, offer, inputMessage) {
   // “Ver ficha” destination.
   const websiteOfferId = offer.sourceProductId || offer.id || `manual-${inputMessage.message_id}`;
   const publishedOffer = { ...offer, id: websiteOfferId };
-  const channelMessage = await sendProductPhoto(settings, publishedOffer);
-  await mirrorTelegramMessage({
+  const channelMessage = await sendProductPhoto({...settings,channelId:routeBrick(offer,settings.channelId)}, publishedOffer);
+  if(!brickOnly(offer))await mirrorTelegramMessage({
     token: settings.token,
     sourceChatId: settings.channelId,
     message: channelMessage,
@@ -465,7 +466,8 @@ async function publishManualOffer(settings, offer, inputMessage) {
     const existingPosts = readJson(POSTS_FILE, []);
     const record = {
       id: `post-${channelMessage.message_id}`,
-      message_id: channelMessage.message_id,
+      ...(brickOnly(offer)?{telegramChannel:'ChollosBrick'}:{}),
+    message_id: channelMessage.message_id,
       source_product_id: websiteOfferId,
       date: Math.floor(Date.now() / 1000),
       title: offer.title,
@@ -480,6 +482,7 @@ async function publishManualOffer(settings, offer, inputMessage) {
   }
   const existingOffers = readJson(OFFERS_FILE, []);
   const record = {
+    ...(brickOnly(offer)?{telegramChannel:'ChollosBrick'}:{}),
     message_id: channelMessage.message_id,
     // Preserve a verified store product id. Future submissions of that exact
     // catalogue item can be recognised reliably, without turning every

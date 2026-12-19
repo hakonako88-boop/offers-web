@@ -1,3 +1,4 @@
+import {brickOnly} from './brick-route.mjs';
 import {directBrick} from './brick-direct.mjs';
 import {guide} from './channel-guide.mjs';
 import {notice,isolated,sendSafely} from './rocky-distribution.mjs';
@@ -34,6 +35,7 @@ const failed=await isolated(canSend?targets:editOnly,async(topic,chat_id)=>{
  if(!member.can_post_messages)throw Error('Sin permiso');
  if(topic==='brick' && (await call('getChat',{chat_id})).username?.toLowerCase()!=='chollosbrick')throw Error('Destino distinto');
  for(const o of [...offers].sort((a,b)=>a.message_id-b.message_id)){
+ if(o.telegramChannel==='ChollosBrick'||(topic!=='brick'&&brickOnly(o)))continue;
  const t=o.title?.toLowerCase()||'';
  const category=/\b(cafetera|freidora|lavavajillas|frigorífico|aspirador[a]?|detergente|lavadora|sartén|horno|batidora)\b/u.test(t)?'hogar':/\b(smartphone|smartwatch|portátil|tablet|televisor|auriculares|pixel|redmi|iphone|galaxy|router)\b/u.test(t)?'tech':'';
  if(topic==='brick'){

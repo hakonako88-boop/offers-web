@@ -1,3 +1,4 @@
+import {brickOnly,routeBrick} from './brick-route.mjs';
 import { publicationTurn } from './store-queue.mjs';
 import { selectInterestingOffers } from './editorial-interest.mjs';
 import { offerQuality } from './offer-quality-score.mjs';
@@ -96,7 +97,7 @@ async function preferredOriginalImage(offer, retailer) {
 }
 
 async function publish(config, offer, originalImage) {
-  const payload = { chat_id: config.channel, caption: formatRetailTelegramCaption(offer), parse_mode: 'HTML', reply_markup: offerReplyMarkup(offer) };
+  const payload = { chat_id: routeBrick(offer,config.channel), caption: formatRetailTelegramCaption(offer), parse_mode: 'HTML', reply_markup: offerReplyMarkup(offer) };
   try {
     const card = await createDealImageCard({ title: offer.title, imageBuffer: originalImage, imageUrl: offer.image, store: offer.store, price: offer.priceLabel, previousPrice: offer.previousPriceLabel, discount: offer.discount, coupon: offer.coupon });
     return telegramPhoto(config.token, payload, card, dealImageCardFilename(offer.storeSlug, offer.sourceProductId));
@@ -112,6 +113,7 @@ async function saveForWeb(offer, message, originalImage) {
   await sharp(originalImage, { failOn: 'none' }).rotate().resize(1200, 1200, { fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 88 }).toFile(path.join(WEB_IMAGES_DIR, filename));
   const existing = readJson(WEB_OFFERS_FILE, []);
   const record = {
+    ...(brickOnly(offer)?{telegramChannel:'ChollosBrick'}:{}),
     message_id: message.message_id,
     source_product_id: offer.id,
     date: Math.floor(Date.now() / 1000),
@@ -311,7 +313,7 @@ for (const offer of ((noloSignal ? noloPublicationPolicy : publicationPolicy).al
     offer.image = preferredImage.url;
     const originalImage = preferredImage.buffer;
     const message = await publish(config, offer, originalImage);
-    await mirrorTelegramMessage({
+    if(!brickOnly(offer))await mirrorTelegramMessage({
       token: config.token,
       sourceChatId: config.channel,
       message,

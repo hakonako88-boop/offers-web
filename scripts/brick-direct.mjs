@@ -1,5 +1,5 @@
 import {cataloguePrices,aliexpressProductId,generateAliExpressAffiliateLink} from './aliexpress-link-resolver.mjs';
-import {brickCaption} from './chollosbrick.mjs';
+import {brick,brickCaption} from './chollosbrick.mjs';
 import {isSourceItemReady} from './source-retry-policy.mjs';
 
 const short=/^https:\/\/s\.click\.aliexpress\.com\/e\/_[\w-]+$/;
@@ -26,14 +26,15 @@ async function lookup(row,config){
 export async function directBrick(queue,state,config,resolve=lookup){
  if(config.trackingId!=='chollosaldia88id')return null;
  const now=Date.now(), checks=state.brickChecks??={};
- const needsRetry=c=>c?.status==='review'&&!c.mediaV2&&(!c.reasons||c.reasons.every(x=>['photo','affiliate'].includes(x)));
+ const needsRetry=c=>c&&((!c.modelV2&&(c.status==='name-review'||c.reasons?.includes('model')))||
+   (c.status==='review'&&!c.mediaV2&&(!c.reasons||c.reasons.every(x=>['photo','affiliate'].includes(x)))));
  const rows=queue.filter(r=>r.source==='telegram-brickclones'&&r.store==='AliExpress'&&isSourceItemReady(r)
    &&short.test(r.merchantUrl)&&Date.parse(r.publishedAt)<=now&&Date.parse(r.publishedAt)>now-86400000
    &&(needsRetry(checks[r.id])||now-(checks[r.id]?.time||0)>=3600000));
  rows.sort((a,b)=>(checks[a.id]?.time||0)-(checks[b.id]?.time||0)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  for(const id of Object.keys(checks))if(now-checks[id].time>86400000)delete checks[id];
  for(const row of rows.slice(0,2)){
-   const check=checks[row.id]={time:now,status:'review',reasons:[],mediaV2:true};
+   const check=checks[row.id]={time:now,status:'review',reasons:[],mediaV2:true,modelV2:true};
    const price=Number(row.text?.match(/Ahora:\s*(\d+(?:[.,]\d{1,2})?)\s*€/i)?.[1]?.replace(',','.'));
    if(!(price>=5))check.reasons.push('source-price');
    if(/cup[oó]n|paypal|monedas|nuevos usuarios/i.test(row.text))check.reasons.push('conditional');
@@ -58,10 +59,20 @@ export async function directBrick(queue,state,config,resolve=lookup){
    if(!p.product_title||/\blego\b/i.test(p.product_title))check.reasons.push('title');
    if(check.reasons.length)continue;
    const offer={source:row.source,source_url:row.sourceUrl,store:row.store,brickAffiliate:true,title:p.product_title,price:price.toFixed(2).replace('.',',')+' €'};
-   const caption=brickCaption(offer,queue);
+   let caption=brickCaption(offer,queue);
+   const info=brick(offer.title,offer.price);
+   const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+     .replace(/project hail mary|proyecto salvacion/g,'hailmary')
+     .replace(/mecha team leader|lider del equipo meca/g,'mechateam');
+   const title=normalize(offer.title);
+   const source=normalize(row.text.split(/#|🎈/u)[0]);
+   const terms=source.match(/\p{L}{4,}/gu)||[];
+   const matched=terms.some(w=>!['bloques','construccion','modelo','piezas','juego','para','building','blocks'].includes(w)&&title.split(/[^\p{L}\d]+/u).includes(w));
+   if(!caption&&info?.pieces&&matched&&offer.title.length<=160&&!/https?:|@|[<>]/i.test(offer.title)){
+     caption=['🧱 '+offer.title,'💶 '+offer.price+' · '+info.unit+' / 100 piezas','AliExpress · @ChollosBrick #Publi'].join('\n\n');
+   }
    if(!caption){check.reasons.push('model');continue}
-   const words=caption.split('\n')[0].toLowerCase().match(/[\p{L}\d]{4,}/gu)||[];
-   if(!words.some(word=>p.product_title.toLowerCase().includes(word))){check.status='name-review';continue}
+   if(!matched){check.status='name-review';continue}
    check.status='ready';
    return {key,check,params:{photo,caption,disable_notification:true,
      reply_markup:{inline_keyboard:[[{text:'🛒 Ver en AliExpress',url}]]}}};

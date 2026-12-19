@@ -1,3 +1,4 @@
+import {brickOnly,routeBrick} from './brick-route.mjs';
 import { rotateQueue } from './source-queue-priority.mjs';
 import { amazonSearch } from './store-queue.mjs';
 import { publicationTurn } from './store-queue.mjs';
@@ -174,7 +175,7 @@ async function telegramPhoto(token, payload, photo, filename) {
 async function publishOffer(config, offer) {
   const presentationOffer = { ...offer, id: `amazon-${offer.asin}`, store: 'Amazon', storeSlug: 'amazon' };
   const payload = {
-    chat_id: config.telegramChannelId,
+    chat_id: routeBrick(offer,config.telegramChannelId),
     caption: formatAmazonTelegramCaption(offer),
     parse_mode: 'HTML',
     reply_markup: offerReplyMarkup(presentationOffer),
@@ -205,6 +206,7 @@ async function saveOfferForWeb(offer, message) {
   const existingOffers = readJson(WEB_OFFERS_FILE, []);
   const image = await mirrorImageForWeb(offer);
   const record = {
+    ...(brickOnly(offer)?{telegramChannel:'ChollosBrick'}:{}),
     message_id: message.message_id,
     source_product_id: `amazon-${offer.asin}`,
     date: Math.floor(Date.now() / 1000),
@@ -381,7 +383,7 @@ for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
   attempted += 1;
   try {
     const message = await publishOffer(config, offer);
-    await mirrorTelegramMessage({
+    if(!brickOnly(offer))await mirrorTelegramMessage({
       token: config.telegramToken,
       sourceChatId: config.telegramChannelId,
       message,

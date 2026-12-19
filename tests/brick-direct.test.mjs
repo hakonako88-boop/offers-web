@@ -52,6 +52,14 @@ test('recupera solo una vez los rechazos anteriores por foto y afiliado',async()
  await retry();await retry();
  assert.equal(calls,1);
 });
+test('solo usa datos de la ficha si el título de la fuente no se confirma',async()=>{
+ const title='Bloques de construcción Robot espacial 1872 piezas';
+ const post=await run({},{...product,product_title:title},{...item,text:item.text.replace('Torre de los Vengadores','Robot')});
+ assert.match(post.params.caption,/Robot/);
+ const generic=await run({},{...product,product_title:title},{...item,text:item.text.replace('Torre de los Vengadores','Robot X').replace(' - 76269','')});
+ assert.match(generic.params.caption,/Robot espacial/);
+ assert.doesNotMatch(generic.params.caption,/76269|Robot X/);
+});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {directBrick} from '../scripts/brick-direct.mjs';
