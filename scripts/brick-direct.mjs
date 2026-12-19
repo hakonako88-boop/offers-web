@@ -26,7 +26,7 @@ async function lookup(row,config){
 export async function directBrick(queue,state,config,resolve=lookup){
  if(config.trackingId!=='chollosaldia88id')return null;
  const now=Date.now(), checks=state.brickChecks??={};
- const needsRetry=c=>c&&((!c.catalogTitle&&(c.status==='name-review'||c.reasons?.includes('model')))||
+ const needsRetry=c=>c&&((!c.catalogV3&&(c.status==='name-review'||c.reasons?.includes('model')))||
    (c.status==='review'&&!c.mediaV2&&(!c.reasons||c.reasons.every(x=>['photo','affiliate'].includes(x)))));
  const rows=queue.filter(r=>r.source==='telegram-brickclones'&&r.store==='AliExpress'&&isSourceItemReady(r)
    &&short.test(r.merchantUrl)&&Date.parse(r.publishedAt)<=now&&Date.parse(r.publishedAt)>now-86400000
@@ -34,7 +34,7 @@ export async function directBrick(queue,state,config,resolve=lookup){
  rows.sort((a,b)=>(checks[a.id]?.time||0)-(checks[b.id]?.time||0)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  for(const id of Object.keys(checks))if(now-checks[id].time>86400000)delete checks[id];
  for(const row of rows.slice(0,2)){
-   const check=checks[row.id]={time:now,status:'review',reasons:[],mediaV2:true,modelV2:true};
+   const check=checks[row.id]={time:now,status:'review',reasons:[],mediaV2:true,catalogV3:true};
    const price=Number(row.text?.match(/Ahora:\s*(\d+(?:[.,]\d{1,2})?)\s*€/i)?.[1]?.replace(',','.'));
    if(!(price>=5))check.reasons.push('source-price');
    if(/cup[oó]n|paypal|monedas|nuevos usuarios/i.test(row.text))check.reasons.push('conditional');
@@ -67,13 +67,24 @@ export async function directBrick(queue,state,config,resolve=lookup){
      .replace(/mecha team leader|lider del equipo meca/g,'mechateam');
    const title=normalize(offer.title);
    const source=normalize(row.text.split(/#|🎈/u)[0]);
+   // Describe only the actual catalogue set, never the source's licence or reference.
+   const ship=source.includes('hailmary')&&title.includes('vehiculo espacial')&&title.includes('ladrillos de nave espacial');
+   const robot=source.includes('mechateam')&&title.includes('robot mech squad leader')&&title.includes('bloques de construccion');
+   const details=ship?brick('Bloques de construcción '+offer.title,offer.price):info;
+   const catalogOnly=(ship||robot)&&details?.pieces&&
+     (title.match(/\d+\s*(?:piezas|pcs|pzs)\b/g)||[]).length===1&&!/\b(?:manual|pdf|solo luces|caja vacia|sin piezas)\b/.test(title);
+   if(catalogOnly){
+     caption=['🧱 '+(ship?'Nave espacial de escritorio':'Robot Mech Squad Leader'),
+       '🧩 '+details.pieces+' piezas · '+details.unit+' / 100 piezas',
+       '💶 '+offer.price,'AliExpress · @ChollosBrick #Publi'].join('\n\n');
+   }
    const terms=source.match(/\p{L}{4,}/gu)||[];
    const matched=terms.some(w=>!['bloques','construccion','modelo','piezas','juego','para','building','blocks'].includes(w)&&title.split(/[^\p{L}\d]+/u).includes(w));
    if(!caption&&info?.pieces&&matched&&offer.title.length<=160&&!/https?:|@|[<>]/i.test(offer.title)){
      caption=['🧱 '+offer.title,'💶 '+offer.price+' · '+info.unit+' / 100 piezas','AliExpress · @ChollosBrick #Publi'].join('\n\n');
    }
    if(!caption){check.reasons.push('model');continue}
-   if(!matched){check.status='name-review';continue}
+   if(!catalogOnly&&!matched){check.status='name-review';continue}
    check.status='ready';
    return {key,check,params:{photo,caption,disable_notification:true,
      reply_markup:{inline_keyboard:[[{text:'🛒 Ver en AliExpress',url}]]}}};
