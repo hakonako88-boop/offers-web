@@ -60,6 +60,12 @@ test('solo usa datos de la ficha si el título de la fuente no se confirma',asyn
  assert.match(generic.params.caption,/Robot espacial/);
  assert.doesNotMatch(generic.params.caption,/76269|Robot X/);
 });
+test('diagnóstico de modelos conserva el nombre comercial, nunca el enlace',async()=>{
+ const state={};
+ await run(state,{...product,product_title:'Bloques de construcción Castillo 120 piezas'});
+ assert.equal(state.brickChecks.a.catalogTitle,'Bloques de construcción Castillo 120 piezas');
+ assert.equal(JSON.stringify(state).includes('https:'),false);
+});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {directBrick} from '../scripts/brick-direct.mjs';
