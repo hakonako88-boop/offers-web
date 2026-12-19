@@ -26,7 +26,7 @@ async function lookup(row,config){
 export async function directBrick(queue,state,config,resolve=lookup){
  if(config.trackingId!=='chollosaldia88id')return null;
  const now=Date.now(), checks=state.brickChecks??={};
- const needsRetry=c=>c&&((!c.modelV2&&(c.status==='name-review'||c.reasons?.includes('model')))||
+ const needsRetry=c=>c&&((!c.catalogTitle&&(c.status==='name-review'||c.reasons?.includes('model')))||
    (c.status==='review'&&!c.mediaV2&&(!c.reasons||c.reasons.every(x=>['photo','affiliate'].includes(x)))));
  const rows=queue.filter(r=>r.source==='telegram-brickclones'&&r.store==='AliExpress'&&isSourceItemReady(r)
    &&short.test(r.merchantUrl)&&Date.parse(r.publishedAt)<=now&&Date.parse(r.publishedAt)>now-86400000
@@ -59,6 +59,7 @@ export async function directBrick(queue,state,config,resolve=lookup){
    if(!p.product_title||/\blego\b/i.test(p.product_title))check.reasons.push('title');
    if(check.reasons.length)continue;
    const offer={source:row.source,source_url:row.sourceUrl,store:row.store,brickAffiliate:true,title:p.product_title,price:price.toFixed(2).replace('.',',')+' €'};
+   check.catalogTitle=String(p.product_title).split(/https?:|@/i)[0].replace(/[^\p{L}\p{N} .,:()/-]/gu,' ').trim().slice(0,170)||'—';
    let caption=brickCaption(offer,queue);
    const info=brick(offer.title,offer.price);
    const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
