@@ -7,6 +7,20 @@ test('solo dos comprobaciones por turno y sin repetir durante una hora',async()=
  await check();assert.equal(calls,3);
  assert.equal(await run({},{...product,product_title:'Bloques de construcción Castillo 120 piezas'}),null);
 });
+test('diagnóstico múltiple y nueva consulta única de revisiones sin detalle',async()=>{
+ const state={brickChecks:{a:{time:Date.now(),status:'review'}}};
+ assert.equal(await run(state,{...product,target_sale_price:'32.99',promotion_link:''}),null);
+ const check=state.brickChecks.a;
+ assert.deepEqual(check.reasons,['price-mismatch','affiliate']);
+ assert.equal(check.sourceCents,3579);
+ assert.equal(check.apiCents,3299);
+ assert.equal(await run(state),null);
+ assert.equal(JSON.stringify(state).includes('https:'),false);
+});
+test('normaliza enlaces oficiales HTTP a HTTPS y compara el enlace original normalizado',async()=>{
+ assert.equal((await run({},{...product,promotion_link:product.promotion_link.replace('https:','http:')}))?.params.reply_markup.inline_keyboard[0][0].url,product.promotion_link);
+ assert.equal(await run({},{...product,promotion_link:item.merchantUrl.replace('https:','http:')}),null);
+});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {directBrick} from '../scripts/brick-direct.mjs';
