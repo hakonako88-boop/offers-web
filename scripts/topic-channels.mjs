@@ -45,6 +45,7 @@ const failed=await isolated(canSend?targets:editOnly,async(topic,chat_id)=>{
  }else if(category!==topic)continue;
  const key=topic+':'+(o.source_product_id||o.chollometroId||o.url);
  const caption=topic==='brick'?brickCaption(o,queue):null;
+ if(topic==='brick' && !caption && /\bmoc\b/i.test(t) && !/bloques de construcci[oó]n|building blocks?/i.test(t))continue;
  const reply_markup=offerReplyMarkup({...o,id:o.chollometroId||o.source_product_id||o.message_id},'',false);
  if(state.sent[key]){
    const repairs={'1005013806241303':13,'1005013742962839':14,'1005013722019284':15,'1005013822839082':16,'3256813582179570':17,'1005013769218713':18};
