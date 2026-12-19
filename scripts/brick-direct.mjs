@@ -3,6 +3,8 @@ import {brickCaption} from './chollosbrick.mjs';
 import {isSourceItemReady} from './source-retry-policy.mjs';
 
 const short=/^https:\/\/s\.click\.aliexpress\.com\/e\/_[\w-]+$/;
+const officialLink=value=>String(value||'').trim().replace(/^(?:http:)?\/\//i,'https://');
+const validLink=(value,row)=>short.test(officialLink(value))&&officialLink(value)!==row.merchantUrl;
 async function lookup(row,config){
  let url=new URL(row.merchantUrl);
  for(let i=0;i<5;i++){
@@ -11,7 +13,7 @@ async function lookup(row,config){
    if(id && /\/item\/\d+\.html$/.test(url.pathname)){
      const products=await cataloguePrices([id],config,fetch,true);
      const p=products.find(x=>String(x.product_id)===id);
-     if(p&&!p.promotion_link)p.promotion_link=await generateAliExpressAffiliateLink('https://www.aliexpress.com/item/'+id+'.html',config);
+     if(p&&!validLink(p.promotion_link,row))p.promotion_link=await generateAliExpressAffiliateLink('https://www.aliexpress.com/item/'+id+'.html',config);
      return p;
    }
    const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(6000)});
@@ -24,13 +26,14 @@ async function lookup(row,config){
 export async function directBrick(queue,state,config,resolve=lookup){
  if(config.trackingId!=='chollosaldia88id')return null;
  const now=Date.now(), checks=state.brickChecks??={};
+ const needsRetry=c=>c?.status==='review'&&!c.mediaV2&&(!c.reasons||c.reasons.every(x=>['photo','affiliate'].includes(x)));
  const rows=queue.filter(r=>r.source==='telegram-brickclones'&&r.store==='AliExpress'&&isSourceItemReady(r)
    &&short.test(r.merchantUrl)&&Date.parse(r.publishedAt)<=now&&Date.parse(r.publishedAt)>now-86400000
-   &&(checks[r.id]?.status==='review'&&!checks[r.id].reasons||now-(checks[r.id]?.time||0)>=3600000));
+   &&(needsRetry(checks[r.id])||now-(checks[r.id]?.time||0)>=3600000));
  rows.sort((a,b)=>(checks[a.id]?.time||0)-(checks[b.id]?.time||0)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  for(const id of Object.keys(checks))if(now-checks[id].time>86400000)delete checks[id];
  for(const row of rows.slice(0,2)){
-   const check=checks[row.id]={time:now,status:'review',reasons:[]};
+   const check=checks[row.id]={time:now,status:'review',reasons:[],mediaV2:true};
    const price=Number(row.text?.match(/Ahora:\s*(\d+(?:[.,]\d{1,2})?)\s*€/i)?.[1]?.replace(',','.'));
    if(!(price>=5))check.reasons.push('source-price');
    if(/cup[oó]n|paypal|monedas|nuevos usuarios/i.test(row.text))check.reasons.push('conditional');
@@ -41,8 +44,8 @@ export async function directBrick(queue,state,config,resolve=lookup){
    if(!p){check.status='no-detail';continue}
    const key='brick:'+p.product_id;
    if(state.sent?.[key]||state.uncertain?.[key]){check.status='duplicate';continue}
-   const url=String(p.promotion_link||'').trim().replace(/^http:/i,'https:');
-   const photo=String(p.product_main_image_url||'').trim().replace(/^http:/i,'https:');
+   const url=officialLink(p.promotion_link);
+   const photo=officialLink(p.product_main_image_url);
    if(!/^\d{10,20}$/.test(String(p.product_id)))check.reasons.push('identity');
    if(p.target_sale_price_currency!=='EUR')check.reasons.push('currency');
    else if(!/^\d+(?:\.\d{1,2})?$/.test(String(p.target_sale_price))||Number(p.target_sale_price)<=0)check.reasons.push('api-price');
@@ -50,8 +53,8 @@ export async function directBrick(queue,state,config,resolve=lookup){
      check.apiCents=Math.round(Number(p.target_sale_price)*100);
      if(check.apiCents!==check.sourceCents)check.reasons.push('price-mismatch');
    }
-   if(!short.test(url)||url===row.merchantUrl)check.reasons.push('affiliate');
-   if(!/^https:\/\/[\w.-]+\.alicdn\.com\//.test(photo))check.reasons.push('photo');
+   if(!validLink(url,row))check.reasons.push('affiliate');
+   if(!/^https:\/\/[\w.-]+\.(?:alicdn|aliexpress-media)\.com\//i.test(photo))check.reasons.push('photo');
    if(!p.product_title||/\blego\b/i.test(p.product_title))check.reasons.push('title');
    if(check.reasons.length)continue;
    const offer={source:row.source,source_url:row.sourceUrl,store:row.store,brickAffiliate:true,title:p.product_title,price:price.toFixed(2).replace('.',',')+' €'};
