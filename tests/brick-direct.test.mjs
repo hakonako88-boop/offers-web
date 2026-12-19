@@ -21,6 +21,37 @@ test('normaliza enlaces oficiales HTTP a HTTPS y compara el enlace original norm
  assert.equal((await run({},{...product,promotion_link:product.promotion_link.replace('https:','http:')}))?.params.reply_markup.inline_keyboard[0][0].url,product.promotion_link);
  assert.equal(await run({},{...product,promotion_link:item.merchantUrl.replace('https:','http:')}),null);
 });
+test('admite el segundo dominio de fotos del catálogo sin aceptar dominios parecidos',async()=>{
+ const photo='https://ae-pic-a1.aliexpress-media.com/kf/test.jpg';
+ assert.equal((await run({},{...product,product_main_image_url:photo}))?.params.photo,photo);
+ assert.equal(await run({},{...product,product_main_image_url:photo.replace('.com/','.com.example.net/')}),null);
+});
+test('regenera con la API para el mismo identificador si el enlace del catálogo no sirve',async t=>{
+ const original=globalThis.fetch;
+ t.after(()=>{globalThis.fetch=original});
+ const canonical='https://www.aliexpress.com/item/'+product.product_id+'.html';
+ const calls=[];
+ globalThis.fetch=async input=>{
+  const u=new URL(input);
+  if(u.href===item.merchantUrl)return Response.redirect(canonical);
+  const method=u.searchParams.get('method');
+  calls.push(method);
+  const detail=method==='aliexpress.affiliate.productdetail.get';
+  if(!detail)assert.equal(u.searchParams.get('source_values'),canonical);
+  const result=detail?{products:{product:[{...product,promotion_link:item.merchantUrl}]}}:{promotion_links:{promotion_link:[{promotion_link:product.promotion_link}]}};
+  return Response.json({[method.replaceAll('.','_')+'_response']:{resp_result:{result}}});
+ };
+ const post=await directBrick([item],{},{trackingId:'chollosaldia88id',appKey:'test',appSecret:'test'});
+ assert.equal(post?.params.reply_markup.inline_keyboard[0][0].url,product.promotion_link);
+ assert.equal(calls.length,2);
+});
+test('recupera solo una vez los rechazos anteriores por foto y afiliado',async()=>{
+ const state={brickChecks:{a:{time:Date.now(),status:'review',reasons:['affiliate','photo']}}};
+ let calls=0;
+ const retry=()=>directBrick([item],state,{trackingId:'chollosaldia88id'},async()=>{calls++;return {...product,promotion_link:'',product_main_image_url:''}});
+ await retry();await retry();
+ assert.equal(calls,1);
+});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {directBrick} from '../scripts/brick-direct.mjs';
