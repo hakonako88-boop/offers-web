@@ -66,6 +66,18 @@ test('diagnóstico de modelos conserva el nombre comercial, nunca el enlace',asy
  assert.equal(state.brickChecks.a.catalogTitle,'Bloques de construcción Castillo 120 piezas');
  assert.equal(JSON.stringify(state).includes('https:'),false);
 });
+test('modelos genéricos: usa solo la ficha de la tienda sin atribuir licencias',async()=>{
+ for(const [title,expected] of [
+   ['830 piezas, set de modelo de vehículo espacial creativo para escritorio, ladrillos de nave espacial','Nave espacial'],
+   ['2503 piezas, bloques de construcción de robot de acción Mecha, Robot Mech Squad Leader','Robot Mech Squad Leader']
+ ]){
+   const row={...item,text:item.text.replace('Torre de los Vengadores',expected==='Nave espacial'?'Proyecto Salvación':'Fortnite: Líder del equipo meca')};
+   const post=await run({},{...product,product_title:title},row);
+   assert.ok(post.params.caption.includes(expected));
+   assert.doesNotMatch(post.params.caption,/Vengadores|76269|Fortnite|Salvación/);
+   assert.equal(await run({},{...product,product_title:title+' instrucciones'},row),null);
+ }
+});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {directBrick} from '../scripts/brick-direct.mjs';
