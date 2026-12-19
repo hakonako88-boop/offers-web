@@ -1,3 +1,4 @@
+import {brickOnly,routeBrick} from './brick-route.mjs';
 import { publicationTurn } from './store-queue.mjs';
 import { selectInterestingOffers } from './editorial-interest.mjs';
 import { offerQuality } from './offer-quality-score.mjs';
@@ -172,7 +173,7 @@ async function telegramPhoto(token, payload, photo, filename) {
 
 async function publishOffer(config, offer) {
   const payload = {
-    chat_id: config.telegramChannelId,
+    chat_id: routeBrick(offer,config.telegramChannelId),
     caption: formatMiraviaTelegramCaption(offer),
     parse_mode: 'HTML',
     reply_markup: offerReplyMarkup(offer),
@@ -260,6 +261,7 @@ async function saveOfferForWeb(offer, message) {
   const existingOffers = readJson(WEB_OFFERS_FILE, []);
   const image = await mirrorImageForWeb(offer, offer.image);
   const record = {
+    ...(brickOnly(offer)?{telegramChannel:'ChollosBrick'}:{}),
     message_id: message.message_id,
     source_product_id: offer.id,
     date: Math.floor(Date.now() / 1000),
@@ -530,7 +532,7 @@ for (const offer of candidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
   try {
     offer.image = await preferredMiraviaImage(offer);
     const message = await publishOffer(config, offer);
-    await mirrorTelegramMessage({
+    if(!brickOnly(offer))await mirrorTelegramMessage({
       token: config.telegramToken,
       sourceChatId: config.telegramChannelId,
       message,

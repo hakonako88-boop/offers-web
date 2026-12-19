@@ -1,3 +1,4 @@
+import {brickOnly,routeBrick} from './brick-route.mjs';
 import { publicationTurn } from './store-queue.mjs';
 import { selectInterestingOffers } from './editorial-interest.mjs';
 import { rankAli } from './ali-radar.mjs';
@@ -300,7 +301,7 @@ async function telegramPhoto(token, payload, photo, filename) {
 
 async function publishOffer(config, offer) {
   const payload = {
-    chat_id: config.telegramChannelId,
+    chat_id: routeBrick(offer,config.telegramChannelId),
     caption: formatAliExpressTelegramCaption(offer),
     parse_mode: 'HTML',
     reply_markup: offerReplyMarkup(offer),
@@ -360,6 +361,7 @@ async function saveOfferForWeb(offer, message) {
   const existingOffers = readJson(WEB_OFFERS_FILE, []);
   const image = await mirrorImageForWeb(offer);
   const record = {
+    ...(brickOnly(offer)?{telegramChannel:'ChollosBrick'}:{}),
     message_id: message.message_id,
     source_product_id: offer.id,
     date: Math.floor(Date.now() / 1000),
@@ -634,7 +636,7 @@ for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
   if (!offerAllowance.allowed || sent >= Math.min(MAX_POSTS_PER_RUN, offerAllowance.remaining)) break;
   attempted += 1;
   try {
-    const existingTelegramMessageId = telegramMessageIdForProduct(recentChannelHtml, offer.id);
+    const existingTelegramMessageId = brickOnly(offer)?null:telegramMessageIdForProduct(recentChannelHtml, offer.id);
     if (existingTelegramMessageId) {
       await saveOfferForWeb(offer, { message_id: existingTelegramMessageId, date: Math.floor(Date.now() / 1000) });
       published.push({
@@ -660,8 +662,20 @@ for (const offer of uniqueCandidates.slice(0, MAX_PUBLICATION_ATTEMPTS)) {
       console.log(`AliExpress product ${offer.id} is already visible as Telegram message ${existingTelegramMessageId}; recovered state without reposting.`);
       continue;
     }
+    if(brickOnly(offer)){
+      const history=readJson(path.join(ROOT,'data','topic-channel-state.json'),{});
+      if(config.trackingId!=='chollosaldia88id'||history.uncertain?.['brick:'+offer.id])continue;
+      const brickId=history.sent?.['brick:'+offer.id];
+      if(brickId){
+        if(!existingWebOffers.some(row=>String(row.source_product_id)===String(offer.id))){
+          await saveOfferForWeb(offer,{message_id:brickId});
+        }
+        continue;
+      }
+      if(offer.communitySource==='telegram-brickclones')continue;
+    }
     const message = await publishOffer(config, offer);
-    await mirrorTelegramMessage({
+    if(!brickOnly(offer))await mirrorTelegramMessage({
       token: config.telegramToken,
       sourceChatId: config.telegramChannelId,
       message,

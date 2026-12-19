@@ -1,3 +1,4 @@
+import {brickOnly} from './brick-route.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -342,7 +343,7 @@ async function main() {
     return;
   }
 
-  const selected = selectDailyOffers(readJson(OFFERS_FILE, []), targetDate, MAX_OFFERS);
+  const selected = selectDailyOffers(readJson(OFFERS_FILE, []).filter(o=>!brickOnly(o)), targetDate, MAX_OFFERS);
   if (selected.length < 2) {
     console.log(`Resumen omitido: solo hay ${selected.length} oferta completa del ${targetDate}.`);
     return;

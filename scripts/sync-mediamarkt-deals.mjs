@@ -1,3 +1,4 @@
+import {brickOnly,routeBrick} from './brick-route.mjs';
 import { publicationTurn } from './store-queue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -70,7 +71,7 @@ async function verifiedImage(url) {
 
 async function publish(config, offer, originalImage) {
   const payload = {
-    chat_id: config.channel,
+    chat_id: routeBrick(offer,config.channel),
     caption: formatMediaMarktTelegramCaption(offer),
     parse_mode: 'HTML',
     reply_markup: offerReplyMarkup(offer),
@@ -94,6 +95,7 @@ async function saveForWeb(offer, message, originalImage) {
   await sharp(originalImage, { failOn: 'none' }).rotate().resize(1200, 1200, { fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 90 }).toFile(path.join(WEB_IMAGES_DIR, filename));
   const existing = readJson(WEB_OFFERS_FILE, []);
   const record = {
+    ...(brickOnly(offer)?{telegramChannel:'ChollosBrick'}:{}),
     message_id: message.message_id,
     source_product_id: offer.id,
     date: Math.floor(Date.now() / 1000),
@@ -168,7 +170,7 @@ for (const offer of (publicationPolicy.allowed ? candidates : []).slice(0, MAX_P
   try {
     const originalImage = await verifiedImage(offer.image);
     const message = await publish(config, offer, originalImage);
-    await mirrorTelegramMessage({
+    if(!brickOnly(offer))await mirrorTelegramMessage({
       token: config.token,
       sourceChatId: config.channel,
       message,
