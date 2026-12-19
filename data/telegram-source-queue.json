@@ -73259,14 +73259,16 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/b35351czZsu3mvD735GeIHuLqF1oBhLEghn9yt7ti5cjeFcH08SryhfbgDZZLQV0W2h_tCM7tQR06MRW0LRPakXCYMj7wKRFWv-qqCoziQJs-_wNYcpSA45yTVZjD2WRaU7IxqWqwoUlamnn8VINL_4ASLr6SWh47rn9WSUaemgh--luCACKI2Wi53wzcNVOvDxVlUfchPcX-L6Mb8b0TgC06zv_TFukZmD6bTBhHWI2wVPCZEgrluWIpmciPZibQwNHFhCnicvvqTEfTLO2Yj4D4SPkau6T2lHv0VpcdpSOTCVaHDpB_pdYPfcanHECmGKPBmh5VxXO6yE0PYcCrw.jpg",
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4B3MZe7",
-      "status": "rejected",
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 4,
+      "attempts": 1,
       "createdAt": "2026-12-19T20:41:10.384Z",
-      "updatedAt": "2026-12-19T23:33:33.861Z",
-      "lastCountedDiagnosticAt": "2026-12-19T23:33:33.129Z"
+      "updatedAt": "2026-12-19T23:43:14.339Z",
+      "lastCountedDiagnosticAt": "2026-12-19T23:43:13.503Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "nextAttemptAt": "2026-12-20T00:03:14.339Z"
     },
     {
       "id": "telegram-paramanitas:5543:amazon:0",
@@ -73936,7 +73938,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-19T23:11:10.683Z",
-      "updatedAt": "2026-12-19T23:33:33.861Z"
+      "updatedAt": "2026-12-19T23:43:14.339Z"
     },
     {
       "id": "telegram-una-ganga:101234:amazon:0",
@@ -73975,7 +73977,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-19T23:31:38.858Z",
-      "updatedAt": "2026-12-19T23:33:33.861Z"
+      "updatedAt": "2026-12-19T23:43:14.339Z"
     },
     {
       "id": "telegram-una-ganga:101235:miravia:0",
@@ -73989,12 +73991,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4jA9h0O",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-19T23:41:15.999Z",
-      "updatedAt": "2026-12-19T23:41:16.000Z"
+      "updatedAt": "2026-12-19T23:43:14.339Z",
+      "lastCountedDiagnosticAt": "2026-12-19T23:43:13.503Z",
+      "nextAttemptAt": "2026-12-20T00:03:14.339Z"
     }
   ]
 }
