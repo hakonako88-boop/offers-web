@@ -1,3 +1,19 @@
+test('AliExpress distingue consultas de fallos y conserva el motivo sin nueva consulta',t=>{
+ const cwd=mkdtempSync(path.join(tmpdir(),'rocky-ali-'));
+ t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+ mkdirSync(path.join(cwd,'data'));
+ const file=n=>path.join(cwd,'data',n+'.json');
+ const now=new Date().toISOString();
+ writeFileSync(file('telegram-source-queue'),JSON.stringify({items:[{id:'brick',store:'AliExpress',publishedAt:now,status:'pending',attempts:0}]}));
+ for(const lastCheckedAt of [now,now,'']){
+  writeFileSync(file('community-signal-state'),JSON.stringify({lastCheckedAt,seen:[{id:'brick',seenAt:now,disposition:'candidate'}]}));
+  execFileSync(process.execPath,[fileURLToPath(new URL('../scripts/reconcile-telegram-source-queue.mjs',import.meta.url))],{cwd});
+ }
+ const [row]=JSON.parse(readFileSync(file('telegram-source-queue'))).items;
+ assert.equal(row.checkCount,1);
+ assert.equal(row.attempts,0);
+ assert.match(row.reason,/selección/);
+});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
