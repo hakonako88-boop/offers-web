@@ -523,6 +523,7 @@ export function nextCommunitySignalState(previous = {}, discovery = {}) {
     .filter(([, retryAt]) => Date.parse(retryAt) > Date.now()));
   const retryAt = discovery.retryAt || new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString();
   for (const signal of discovery.retrySignals || []) {
+    if (signal.queueItemId && discovery.amazonChecks && !discovery.amazonChecks[signal.queueItemId]) continue;
     if (!consumedIds.has(signal.id)) retryAfter[signal.id] = retryAt;
   }
   for (const id of consumedIds) delete retryAfter[id];
