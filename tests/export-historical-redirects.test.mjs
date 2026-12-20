@@ -15,7 +15,7 @@ test('preserves old Telegram links only for the correct exported offer', (t) => 
   fs.writeFileSync(path.join(dir, 'dist', 'server', 'index.js'), `
     export default { async fetch(request) {
       const p = new URL(request.url).pathname;
-      if (p === '/sitemap.xml') return new Response('<loc>https://chollosaldia.com/oferta/active/</loc>');
+      if (p === '/sitemap.xml') return new Response('<loc>https://chollosaldia.com/oferta/active/</loc><loc>https://chollosaldia.com/chollos/nueva-categoria/</loc>');
       if (p === '/productos-manifest.json') return Response.json({products: []});
       if (p === '/oferta/missing') return new Response('Not found', {status: 404});
       if (p === '/oferta/active' && process.env.TEST_ACTIVE_COLLISION === 'true') return new Response('<article data-offer-id="different-product">Wrong product</article>');
@@ -35,6 +35,7 @@ test('preserves old Telegram links only for the correct exported offer', (t) => 
     {message_id: 800, source_product_id: 'collision'},
   ]));
   execFileSync(process.execPath, [path.resolve('scripts/export-github.mjs')], { cwd: dir, stdio: 'pipe' });
+  assert.ok(fs.existsSync(path.join(dir,'out-github','chollos','nueva-categoria','index.html')), 'Categoría del sitemap sin exportar');
   const read = (id) => fs.readFileSync(path.join(dir, 'out-github', 'oferta', id, 'index.html'), 'utf8');
   assert.equal(fs.existsSync(path.join(dir, 'out-github', 'oferta', '4473', 'index.html')), true, 'the historical Telegram URL must be exported');
   assert.match(read('4473'), /url=\/oferta\/aliexpress-3256812511037916\//);

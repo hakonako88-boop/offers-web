@@ -42,8 +42,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/telegram-channel-checkpoints.json data/telegram-source-queue.json
           git diff --cached --quiet || git commit -m "Actualizar vigilancia de canales [source-watch]"
-          git pull --rebase origin main
-          git push
+          node scripts/save-state.mjs
 
       - name: Revisar ofertas nuevas de las tres tiendas
         if: ${{ steps.source_check.outputs.changed == 'true' }}
