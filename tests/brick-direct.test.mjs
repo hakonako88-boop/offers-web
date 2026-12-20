@@ -78,6 +78,19 @@ test('modelos genéricos: usa solo la ficha de la tienda sin atribuir licencias'
    assert.equal(await run({},{...product,product_title:title+' instrucciones'},row),null);
  }
 });
+test('Hubble y trofeo usan identidad del catálogo sin atribuir licencias',async()=>{
+ const title='Set de construcción del Telescopio Espacial Hubble, 1252 piezas';
+ const check=(name,product_title)=>run({},{...product,product_title},{...item,text:item.text.replace('Torre de los Vengadores - 76269',name)});
+ const hubble=await check('Telescopio Espacial Hubble - 11382',title);
+ assert.match(hubble.params.caption,/1252 piezas/);
+ assert.doesNotMatch(hubble.params.caption,/11382/);
+ const cup='FIFA 43020 Trofeo de la Copa, bloques de construcción del mundo, regalo coleccionable';
+ const post=await check('Trofeo Oficial de la Copa Mundial de la FIFA - 43020',cup);
+ assert.match(post.params.caption,/43020/);
+ assert.doesNotMatch(post.params.caption,/oficial|LEGO/i);
+ assert.equal(await check('Trofeo Oficial de la Copa Mundial de la FIFA - 99999',cup),null);
+ assert.equal(await check('Puente de la Torre - 21067','piezas, modelo detallado de puente colgante, realista'),null);
+});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {directBrick} from '../scripts/brick-direct.mjs';

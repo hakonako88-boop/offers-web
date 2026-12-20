@@ -80,6 +80,13 @@ export async function directBrick(queue,state,config,resolve=lookup){
    }
    const terms=source.match(/\p{L}{4,}/gu)||[];
    const matched=terms.some(w=>!['bloques','construccion','modelo','piezas','juego','para','building','blocks'].includes(w)&&title.split(/[^\p{L}\d]+/u).includes(w));
+   const reference=source.match(/[-–]\s*(\d{4,7})\s*$/)?.[1];
+   const exactReference=reference&&title.split(/\D+/).includes(reference);
+   if(/\bsets? de construccion\b/.test(title)&&!exactReference)caption=null;
+   if(!caption&&info&&exactReference&&matched&&/\boficial\b/.test(source)&&
+      !/\b(oficial|original|replica|clon|imitacion)\b/.test(title)&&offer.title.length<=150&&!/https?:|@|[<>]/i.test(offer.title)){
+     caption=['🧱 '+offer.title,'💶 '+offer.price,'AliExpress · @ChollosBrick #Publi'].join('\n\n');
+   }
    if(!caption&&info?.pieces&&matched&&offer.title.length<=160&&!/https?:|@|[<>]/i.test(offer.title)){
      caption=['🧱 '+offer.title,'💶 '+offer.price+' · '+info.unit+' / 100 piezas','AliExpress · @ChollosBrick #Publi'].join('\n\n');
    }
