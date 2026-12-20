@@ -65,6 +65,7 @@ function normalise(value: string) {
 function cleanTitle(value?: string) {
   const original = String(value ?? "")
     .replace(/^[^\p{L}\p{N}]+/u, "")
+    .replace(/^en\s+stock\s+(?=kit de bloques\b)/iu, "")
     .replace(/^(OFERT[ÓO]N\s+(AMAZON|ALIEXPRESS|MIRAVIA|XIAOMI|PCCOMPONENTES|MEDIA\s*MARKT|EL CORTE INGL[EÉ]S)\s*[-–—:]?\s*)/i, "")
     .replace(/\s*[|·-]?\s*#(?:Amazon|AliExpress|Miravia|Xiaomi|PcComponentes|MediaMarkt|ElCorteIngles|Publicidad|Publi|OfertaFlash)\b/giu, "")
     .replace(/\s*\[(?:en\s+stock|disponible|oferta)\]\s*$/iu, "")
