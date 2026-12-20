@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-20T16:29:16.592Z",
+  "updatedAt": "2026-12-20T16:40:03.735Z",
   "summary": {
-    "pending": 2797,
+    "pending": 2796,
     "duplicate": 88,
     "published": 128,
-    "rejected": 529,
+    "rejected": 530,
     "ignored": 255
   },
   "recent": [
@@ -169,13 +169,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101276,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101276",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-20T15:03:44.550Z",
-      "nextAttemptAt": "2026-12-20T16:27:40.187Z"
+      "lastCheckedAt": "2026-12-20T16:33:37.546Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101275:amazon:0",
@@ -626,7 +626,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/6)",
+      "reason": "Producto localizado; pendiente de selección y nueva comprobación del precio",
       "sourceUrl": "https://t.me/BrickClones/24571",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-20T15:54:10.938Z",
@@ -639,7 +639,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/6)",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/BrickClones/24570",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-20T15:54:48.697Z",
@@ -730,7 +730,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/101267",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-20T15:13:41.142Z",
