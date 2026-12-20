@@ -9,6 +9,7 @@ import TeslaSeo from './TeslaSeo';
 import { teslaGuides } from '../lib/tesla-guides';
 import './tesla.css';
 import './tesla-design.css';
+import './tesla-deals.css';
 
 export const metadata: Metadata = {
   title: 'Accesorios Tesla Model Y y Model 3: ofertas y guías',
