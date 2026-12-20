@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import StoreLogo from "../components/StoreLogo";
 import BrandLink from "../components/BrandLink";
-import { dealHref, type PublishedDeal } from "../lib/deals";
+import type { PublishedDeal } from "../lib/deals";
+import { dealHref } from "../lib/deal-href";
 import { campaignStage, selectCampaignDeals } from "../../scripts/black-friday-selection.mjs";
 
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });

@@ -6,6 +6,7 @@ test('enlaces y contenido de ahorro disponibles sin ejecutar JavaScript',async()
    ['/',['Recibir alertas gratis por Telegram','/ofertas/pccomponentes/']],
    ['/ofertas/amazon/',['Amazon España','/tesla/#amazon','/tesla/#comparar']],
    ['/ofertas/aliexpress/',['cupones de descuento','/tesla/#productos-recibidos']],
+   ['/black-friday-2026/',['campaign26Method','Un descuento grande no siempre es un buen chollo.']],
    ['/tesla/',['Comparar el precio final','/ofertas/aliexpress/','/ofertas/amazon/']]
  ]){
    const r=await worker.fetch(new Request('https://chollosaldia.com'+path,{headers:{accept:'text/html'}}),{ASSETS:{fetch:async()=>new Response('',{status:404})}},{waitUntil(){}});

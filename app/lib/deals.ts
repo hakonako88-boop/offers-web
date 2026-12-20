@@ -304,9 +304,7 @@ const legacyMessageIds = new Map(
     .map((offer) => [String(offer.message_id), publicDealId(offer.source_product_id)]),
 );
 
-export function dealHref(id: string) {
-  return `/oferta/${encodeURIComponent(id)}/`;
-}
+export { dealHref } from './deal-href';
 
 export function getDealById(id: string) {
   let requestedId = id;
