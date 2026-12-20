@@ -744,7 +744,8 @@ writeJson(COMMUNITY_STATE_FILE, nextCommunitySignalState(communityState, {
       ? 'duplicate'
     : published.some((entry) => entry.communitySignalId === id)
         ? 'published'
-        : uniqueCandidates.some(offer=>offer.communitySignalId===id) ? 'candidate' : 'attempted',
+        : uniqueCandidates.some(offer=>offer.communitySignalId===id) ? 'candidate'
+        : process.env.QUEUE_RELIEF==='true' && candidates.some(offer=>offer.communitySignalId===id) && !sourceDiagnostics.items[id] ? 'filtered' : 'attempted',
   ])),
   retrySignals: [...retrySignals.values()],
 }));

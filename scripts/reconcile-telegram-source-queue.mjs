@@ -120,6 +120,18 @@ for (const item of queue.items || []) {
     delete item.nextAttemptAt;
     continue;
   }
+  if (process.env.QUEUE_RELIEF==='true' && item.store==='Miravia' && item.status==='rejected'
+    && item.retryPolicyVersion===MIRAVIA_RETRY_POLICY && !item.miraviaSelectionRetry
+    && publishedAt>=retryCutoff && publishedAt<=Date.now() && item.attempts===STORE_MAX_ATTEMPTS.Miravia) {
+    item.miraviaSelectionRetry=true;
+    item.status='pending';
+    item.attempts--;
+    item.updatedAt=now;
+    item.reason='Miravia: última comprobación tras separar espera y fallo de ficha';
+    item.lastCountedDiagnosticAt=miraviaCommunityState.lastCheckedAt || now;
+    delete item.nextAttemptAt;
+    reopenedIds.add(item.id);
+  }
   if (item.store === 'Miravia'
     && item.status === 'rejected'
     && item.retryPolicyVersion !== MIRAVIA_RETRY_POLICY
@@ -171,6 +183,21 @@ for (const item of queue.items || []) {
       continue;
     }
     item.lastCountedDiagnosticAt = diagnostic.checkedAt;
+    if(process.env.QUEUE_RELIEF==='true'){
+      const result=miraviaCommunityState.queueResults?.[item.id];
+      if(result==='candidate'||result==='duplicate'){
+        item.updatedAt=now;
+        if(result==='duplicate'){
+          item.status='duplicate';
+          item.reason='Miravia: referencia ya publicada';
+          delete item.nextAttemptAt;
+        }else{
+          item.reason='Miravia: producto localizado, pendiente de selección y revisión del precio';
+          item.nextAttemptAt=nextSourceRetryAt(1,new Date(now));
+        }
+        continue;
+      }
+    }
   }
 
   if (item.store === 'Amazon' && /eligibility requirements/iu.test(amazonError)) {
@@ -214,6 +241,12 @@ for (const item of queue.items || []) {
     item.lastLookupAt=latestAliExpressCheck;
     item.checkCount=Number(item.checkCount||0)+1;
     const lookup=aliExpressCommunityState.seen.find(row=>row.id===item.id);
+    if(process.env.QUEUE_RELIEF==='true' && lookup?.disposition==='filtered'){
+      item.reason='AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar';
+      item.updatedAt=now;
+      item.nextAttemptAt=nextSourceRetryAt(3,new Date(now));
+      continue;
+    }
     if(lookup?.disposition==='candidate'){
       item.reason='Producto localizado; pendiente de selección y nueva comprobación del precio';
       item.updatedAt=now;

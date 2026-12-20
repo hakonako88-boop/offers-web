@@ -99,7 +99,9 @@ export function publicationAllowance({ store, offers = [], now = new Date(), byp
   const isNoloSource = source === 'nolodejesescapar';
   const weekend = ['Sat', 'Sun', 'sáb', 'dom'].includes(local.weekday);
 
+  const relief = process.env.QUEUE_RELIEF === 'true';
   const today = offers.filter((offer) => {
+    if (relief && offer.telegramChannel === 'ChollosBrick') return false;
     const stamp = Number(offer.date) > 10_000_000_000 ? Number(offer.date) : Number(offer.date) * 1000;
     return Number.isFinite(stamp) && madridParts(new Date(stamp)).date === local.date;
   });
@@ -159,7 +161,10 @@ export function publicationAllowance({ store, offers = [], now = new Date(), byp
     && offer.source !== 'nolodejesescapar');
   const storeCount = ordinaryToday.filter((offer) => normalizedStore(offer.store) === storeName).length;
   const eventDays = isBlackFridayCampaign(local.date);
-  const storeLimit = (STORE_DAILY_LIMITS[storeName] || 1) + (eventDays && storeName in STORE_DAILY_LIMITS ? 4 : 0);
+  const afternoon = relief && process.env.EXPANDED_DEAL_SCHEDULE === 'true' && local.minuteOfDay >= 17*60;
+  const limitFor = name => (STORE_DAILY_LIMITS[name] || 1) +
+    ((eventDays && name in STORE_DAILY_LIMITS) || (afternoon && name === 'Amazon') ? 4 : 0);
+  const storeLimit = limitFor(storeName);
   // A direct/manual ingestion path can occasionally add many posts from one
   // retailer before the scheduled discovery jobs run. Count at most each
   // retailer's editorial quota towards the shared slot. This keeps a burst of
@@ -173,7 +178,7 @@ export function publicationAllowance({ store, offers = [], now = new Date(), byp
     scheduledByStore.set(scheduledStore, (scheduledByStore.get(scheduledStore) || 0) + 1);
   }
   const editorialPublishedToday = [...scheduledByStore.entries()].reduce((total, [scheduledStore, count]) => {
-    const editorialCap = (STORE_DAILY_LIMITS[scheduledStore] || 1) + (eventDays && scheduledStore in STORE_DAILY_LIMITS ? 4 : 0);
+    const editorialCap = limitFor(scheduledStore);
     return total + Math.min(count, editorialCap);
   }, 0);
   // A bounded shared reserve lets underrepresented retailers get a turn even

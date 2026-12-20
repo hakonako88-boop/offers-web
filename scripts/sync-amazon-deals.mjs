@@ -371,5 +371,6 @@ writeJson(COMMUNITY_STATE_FILE, { ...nextCommunitySignalState(communityState, {
         : 'attempted',
   ])),
   retrySignals: [...retrySignals.values()],
+  amazonChecks: process.env.QUEUE_RELIEF==='true' ? queueChecks : undefined,
 }), queueChecks });
 console.log(`Amazon discovery checked ${topics.map((topic) => topic.keywords).join(', ')}, found ${uniqueCandidates.length} publishable candidate(s), attempted ${attempted}, and published ${sent} offer(s).${searchErrors.length ? ` Source warning: ${searchErrors[0]}` : ''}`);

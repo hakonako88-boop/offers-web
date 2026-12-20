@@ -450,6 +450,7 @@ if (!feed) throw new Error('No Spanish Miravia product feed is available for thi
 // publisher's private Awin feeds, so neither another channel's photo nor its
 // affiliate tracking is reused.
 const exactQueueCandidates = [];
+const queueResults = {};
 const attemptedQueueItemIds = [];
 for (const signal of communitySignals
   .filter((entry) => pendingMiraviaQueueIds.has(entry.queueItemId))
@@ -468,6 +469,7 @@ for (const signal of communitySignals
     }
     if (!metadata.productId) metadata.productId = miraviaProductIdFromUrl(metadata.finalUrl || destinationUrl);
     const exactOffer = exactMiraviaOffer(metadata, signal, metadata.finalUrl || destinationUrl);
+    if (exactOffer) queueResults[signal.queueItemId] = seenProductIds.has(exactOffer.id) ? 'duplicate' : 'candidate';
     if (exactOffer && !seenProductIds.has(exactOffer.id)) exactQueueCandidates.push(exactOffer);
     else console.warn(`Exact Miravia queue item ${signal.id} could not be verified in the Awin feed.`);
   } catch (error) {
@@ -487,9 +489,13 @@ if (!alreadyChecked || queuedOffers.length < 5) {
   console.log(`Miravia feed ${feed.feed_id} is unchanged; using ${queuedOffers.length} validated queued candidates.`);
 }
 
+const orderedCandidates = process.env.QUEUE_RELIEF==='true'
+  ? [...queuedOffers,...discovered.candidates,...exactQueueCandidates]
+  : [...exactQueueCandidates,...queuedOffers,...discovered.candidates];
 const mergedCandidates = Array.from(new Map(
-  [...exactQueueCandidates, ...queuedOffers, ...discovered.candidates].map((offer) => [offer.id, offer]),
+  orderedCandidates.map((offer) => [offer.id, offer]),
 ).values()).map((offer) => {
+  if(process.env.QUEUE_RELIEF==='true' && exactQueueCandidates.includes(offer)) return offer;
   const exactCommunityMatch = communitySignals.find((signal) => {
     const linkedProductId = miraviaProductIdFromUrl(signal.merchantUrl || '');
     return linkedProductId && linkedProductId === String(offer.sourceProductId || offer.id || '');
@@ -583,6 +589,7 @@ for (const signalId of consumedCommunitySignalIds) delete signalRetryAfter[signa
 writeJson(COMMUNITY_STATE_FILE, {
   recentSignals: communitySignals,
   attemptedQueueItemIds,
+  queueResults,
   signalRetryAfter: Object.fromEntries(Object.entries(signalRetryAfter).slice(-500)),
   lastCheckedAt: new Date().toISOString(),
   micholloLastCheckedAt,
