@@ -1,15 +1,19 @@
 name: Especial Tesla con cupón
-on: workflow_dispatch
+on:
+  schedule:
+    - cron: '35 17 * * 5'
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency: tesla-special
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && vars.TESLA_SPECIAL != 'false'
+    if: github.ref == 'refs/heads/main' && vars.TESLA_SPECIAL != 'false' && github.run_attempt == 1
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node scripts/tesla-special.mjs --send
+      - run: node scripts/tesla-week-send.mjs
         env:
+          PUBLISH: ${{ github.event_name == 'schedule' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

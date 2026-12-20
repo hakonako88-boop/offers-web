@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DealExplorer, type Deal, type DealSummary } from "./components/DealExplorer";
-import { dealDiscount, publishedDeals } from "./lib/deals";
+import { dealDiscount, dealHref, publishedDeals } from "./lib/deals";
 import { isProductSelection, publishedPosts } from "./lib/posts";
 import {periodTopOffers} from '../scripts/period-top-offers.mjs';
 import PeriodTopOffers from './components/PeriodTopOffers';
@@ -8,7 +8,7 @@ import SeasonalBanners from './components/SeasonalBanners';
 import TodayGtaFeature from './components/TodayGtaFeature';
 
 const title = "Chollos de hoy: ofertas, descuentos y cupones";
-const description = "Encuentra ofertas y chollos de hoy en Amazon, AliExpress, Miravia y más tiendas. Descubre rebajas, descuentos y cupones para ahorrar en tus compras online.";
+const description = "Compara chollos de Amazon, AliExpress y Miravia en España. Encuentra ofertas por menos de 20 €, cupones y guías para comprar más barato.";
 
 export const metadata: Metadata = {
   title,
@@ -114,6 +114,7 @@ export default function Home() {
   // The browser receives the complete active inventory so counts and filters
   // describe the same set. DealExplorer renders only 12 cards initially and
   // progressively reveals more on request, keeping the first visit focused.
+  const budget = publishedDeals.filter(d=>d.active && d.price>0 && d.price<20).slice(0,4);
   const homepageDeals = publishedDeals.map((deal) => ({ ...deal, store: deal.store as Deal["store"] }));
   const discountedDeals = publishedDeals.filter((deal) => deal.oldPrice > deal.price);
   const summary: DealSummary = {
@@ -139,13 +140,19 @@ export default function Home() {
       <nav aria-label="Guías y ofertas de Chollos al Día" style={{ maxWidth: "76rem", margin: "2rem auto", padding: "0 1rem" }}>
         <h2>Guías de compra y ofertas por tienda</h2>
         <ul style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem 1.5rem", listStyle: "none", padding: 0 }}>
-          <li><a href="/black-friday-2026/">Ofertas y cupones de Black Friday</a></li>
+          <li><a href="/telegram/">Recibir alertas gratis por Telegram</a></li>
+          <li><a href="/ofertas/miravia/">Cupones y ofertas de Miravia</a></li>
+          <li><a href="/ofertas/pccomponentes/">Informática en PcComponentes</a></li>
           <li><a href="/gta-vi-mas-barato-ps5/">Dónde comprar GTA VI para PS5</a></li>
           <li><a href="/tesla/">Accesorios Tesla Model 3 y Model Y</a></li>
           <li><a href="/ofertas/amazon/">Ofertas de Amazon</a></li>
           <li><a href="/ofertas/aliexpress/">Ofertas de AliExpress</a></li>
           <li><a href="/blog/">Comparativas y guías de compra</a></li>
         </ul>
+        {budget.length>0 && <section id="menos-de-20"><h2>Chollos por menos de 20 €</h2>
+          <p>Precio anunciado antes de posibles gastos. Un envío gratis no siempre significa que el pedido salga más barato: compara el total sin añadir artículos innecesarios.</p>
+          <ul>{budget.map(d=><li key={d.id}><a href={dealHref(d.id)}>{d.title} · {d.price.toFixed(2).replace('.',',')} € en {d.store}</a></li>)}</ul>
+        </section>}
       </nav>
     </>
   );
