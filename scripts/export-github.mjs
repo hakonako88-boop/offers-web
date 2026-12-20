@@ -1,4 +1,5 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import {staticPage} from './static-page.mjs';
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -21,11 +22,7 @@ function publicDealId(value) {
 }
 
 async function render(route, destination, expectedOfferId = "") {
-  let response = await worker.fetch(new Request(`https://chollosaldia.com${route}`, { headers: { accept: "text/html" } }), { ASSETS: assets }, context);
-  if (response.status >= 300 && response.status < 400 && response.headers.get("location")) {
-    const redirectedUrl = new URL(response.headers.get("location"), `https://chollosaldia.com${route}`);
-    response = await worker.fetch(new Request(redirectedUrl, { headers: { accept: "text/html" } }), { ASSETS: assets }, context);
-  }
+  const response = await staticPage(worker,route,assets,context);
   if (!response.ok) throw new Error(`No se pudo exportar ${route}: ${response.status}`);
   const html = await response.text();
   if (expectedOfferId && !html.includes(`data-offer-id="${expectedOfferId}"`)) {
@@ -45,11 +42,7 @@ async function render(route, destination, expectedOfferId = "") {
 async function renderHistoricalOffer(id) {
   const encodedId = encodeURIComponent(id);
   const route = `/oferta/${encodedId}`;
-  let response = await worker.fetch(new Request(`https://chollosaldia.com${route}`, { headers: { accept: "text/html" } }), { ASSETS: assets }, context);
-  if (response.status >= 300 && response.status < 400 && response.headers.get("location")) {
-    const redirectedUrl = new URL(response.headers.get("location"), `https://chollosaldia.com${route}`);
-    response = await worker.fetch(new Request(redirectedUrl, { headers: { accept: "text/html" } }), { ASSETS: assets }, context);
-  }
+  const response = await staticPage(worker,route,assets,context);
   if (!response.ok) return false;
   const html = await response.text();
   if (html.includes("Esta oferta ya no está disponible") || html.includes("Oferta no encontrada")) return false;
@@ -110,7 +103,9 @@ const sitemap = await sitemapResponse.text();
 for (const store of ["amazon", "aliexpress", "miravia", "xiaomi", "pccomponentes", "el-corte-ingles", "mediamarkt"]) {
   await render(`/ofertas/${store}`, `ofertas/${store}/index.html`);
 }
-for (const category of ["tecnologia", "videojuegos", "hogar", "cocina", "bricolaje", "juguetes", "moda", "deporte", "belleza"]) {
+const categories=new Set(["tecnologia","videojuegos","hogar","cocina","bricolaje","juguetes","moda","deporte","belleza","informatica","telefonia","electrodomesticos","motor","alimentacion","bebes","viajes","servicios","otros"]);
+for(const match of sitemap.matchAll(/<loc>https:\/\/chollosaldia\.com\/chollos\/([a-z0-9-]+)\/?<\/loc>/g)) categories.add(match[1]);
+for (const category of categories) {
   await render(`/chollos/${category}`, `chollos/${category}/index.html`);
 }
 const guideIds = [...new Set([...sitemap.matchAll(/<loc>https:\/\/chollosaldia\.com\/guias\/([^<]+)<\/loc>/g)]
