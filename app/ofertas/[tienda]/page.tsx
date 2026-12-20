@@ -14,17 +14,17 @@ const stores = {
     name: "Amazon",
     label: "Ofertas Amazon",
     eyebrow: "SELECCION AMAZON",
-    title: "Ofertas de Amazon con ahorro visible.",
+    title: "Ofertas de Amazon España: chollos y bajadas de precio",
     description: "Ofertas y chollos de Amazon: productos rebajados con precio actual, descuento y precio anterior cuando está disponible. Compara antes de comprar.",
-    guidance: "Compara siempre la variante, el envio y el precio final dentro de Amazon antes de completar la compra.",
+    guidance: "Compara el mismo tamaño, capacidad y vendedor. Si ves un cupón, comprueba si hay que marcarlo en la ficha. Revisa si el precio requiere Prime o una compra recurrente y cuánto cuesta el envío sin suscripción.",
   },
   aliexpress: {
     name: "AliExpress",
     label: "Ofertas AliExpress",
     eyebrow: "SELECCION ALIEXPRESS",
-    title: "Chollos de AliExpress con precio y cupon claros.",
+    title: "Chollos de AliExpress España y cupones de descuento",
     description: "Ofertas y chollos de AliExpress con precio publicado, descuentos y cupones cuando figuran en la oferta. Revisa las condiciones para ahorrar en tu pedido.",
-    guidance: "En AliExpress, revisa el cupon, la variante, el envio y la fecha estimada de entrega antes de pagar.",
+    guidance: "Selecciona la variante y el destino antes de aplicar el código. Si te faltan 4 € para conseguir un cupón de 3 €, añadir algo que no necesitas encarece el pedido en 1 €. Compara los dos totales con envío.",
   },
   miravia: {
     name: "Miravia",
@@ -92,7 +92,7 @@ export async function generateMetadata({ params }: StorePageProps): Promise<Meta
   const store = getStore(tienda);
   if (!store) return { title: "Pagina no encontrada", robots: { index: false, follow: false } };
   const path = `/ofertas/${tienda}/`;
-  const title = `${store.label} de hoy: descuentos y precios`;
+  const title = tienda==='aliexpress' ? 'Ofertas AliExpress de hoy: cupones y chollos' : `${store.label} de hoy: descuentos y precios`;
   return {
     title,
     description: store.description,
@@ -136,7 +136,9 @@ export default async function StoreOffersPage({ params }: StorePageProps) {
           const discount = dealDiscount(deal); const savings = dealSavings(deal);
           return <article className="dealCard" key={deal.id}><Link className="imageWrap dealPreviewLink" href={dealHref(deal.id)} aria-label={`Ver oferta: ${deal.title}`}><img src={deal.imageUrl} alt={deal.title} width={720} height={560} />{discount > 0 && <span className="discountBadge">-{discount}%</span>}<span className="storeBadge">{deal.store}</span></Link><div className="dealBody"><p className="categoryLabel">{deal.category}</p><h3><Link href={dealHref(deal.id)}>{deal.title}</Link></h3><div className="priceRow"><strong>{money.format(deal.price)}</strong>{discount > 0 && <span>Antes <s>{money.format(deal.oldPrice)}</s></span>}</div>{savings > 0 && <p className="saving">Ahorras {money.format(savings)}</p>}{deal.coupon ? <CouponCopy code={deal.coupon} compact /> : <p className="noCoupon">Precio directo, sin cupon extra</p>}<Link className="dealButton" href={dealHref(deal.id)}>Ver oferta y analisis <span aria-hidden="true">→</span></Link></div></article>;
         })}</div> : <div className="empty"><b>Ahora mismo no hay ofertas activas de {store.name} que pasen nuestro filtro.</b><span>Vuelve pronto o consulta todas las ofertas seleccionadas.</span><Link href="/#ofertas">Ver todas las ofertas</Link></div>}</section>
-        <section className="storeAdvice"><div><h2>Que conviene revisar.</h2></div><p>{store.guidance} Mostramos el precio disponible cuando se publica la oferta, no una promesa de precio futuro.</p></section>
+        <section className="storeAdvice"><div><h2>Cómo comprar más barato en {store.name}</h2></div><div><p>{store.guidance}</p>
+          {(tienda==='amazon'||tienda==='aliexpress')&&<p><Link href={tienda==='amazon'?'/tesla/#amazon':'/tesla/#productos-recibidos'}>Accesorios Tesla en {store.name}</Link> · <Link href="/tesla/#comparar">Comparar el coste final</Link></p>}
+          <p><Link href="/telegram/">Recibir avisos gratis en Telegram</Link> · <Link href="/como-verificamos-ofertas/">Cómo revisamos las ofertas</Link></p></div></section>
       </article>
       <footer><div className="shell footnote"><span>© {new Date().getFullYear()} Chollos al Dia</span><p>Algunos enlaces son de afiliacion y pueden generar una comision sin cambiar el precio para ti.</p></div></footer>
     </main>
