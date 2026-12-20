@@ -1,3 +1,8 @@
+export function estimatedTotal(price,coupon){
+  if(!coupon || ![price,coupon.minimum,coupon.amount].every(Number.isFinite) || price<=coupon.minimum || coupon.amount<=0)return null;
+  const cents=Math.round(price*100)-Math.round(coupon.amount*100);
+  return cents>0?cents/100:null;
+}
 export const TESLA_PRICE_MAX_AGE = 24 * 60 * 60 * 1000;
 export function freshTeslaPrice(observation, now = Date.now()) {
   const checked = Date.parse(observation?.checkedAt || '');

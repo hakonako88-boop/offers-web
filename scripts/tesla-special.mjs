@@ -1,0 +1,34 @@
+import {readFileSync} from 'node:fs';
+import {freshTeslaPrice,teslaCoupon,estimatedTotal} from './tesla-pricing.mjs';
+const rows=JSON.parse(readFileSync('data/tesla-price-observations.json')).items;
+const base='https://chollosaldia.com/tesla/';
+const euro=n=>n.toFixed(2).replace('.',',')+' €';
+const picks=[['1005013510336573','Alerón trasero · Model Y Juniper'],['1005012918316372','Organizadores de consola y puerta'],['1005013129864846','Cubierta organizadora de maletero']];
+let code;
+const lines=picks.map(([id,name],index)=>{
+ const item=rows.find(x=>x.productId===id);
+ if(!freshTeslaPrice(item)||!item.originalUrl?.startsWith('https://s.click.aliexpress.com/e/'))throw Error('Revisar ficha');
+ const link='<a href="'+base+'#tesla-'+id+'">'+name+'</a> · desde '+euro(item.listedPrice);
+ if(index)return '🔹 '+link;
+ const coupon=teslaCoupon(item),total=estimatedTotal(item.listedPrice,coupon);
+ if(!total)throw Error('Revisar cupón');
+ code=coupon.code;
+ return '🚗 '+link+'\n✂️ <code>'+code+'</code> · '+euro(coupon.amount)+' de descuento en pedidos superiores a '+euro(coupon.minimum)+'\nSi la cesta lo acepta: <b>'+euro(total)+'</b> antes de gastos.';
+});
+const caption=['⚡ <b>Especial Tesla | Tres ideas para tu Model Y</b>',...lines,'💡 Antes de pagar, compara la forma de la consola y del maletero con las fotos de la variante. El año por sí solo no garantiza que encaje.','Precios de partida en AliExpress. Revisa envío, impuestos y cupos. #Publi'].join('\n\n');
+if(caption.length>1024)throw Error('Texto largo');
+import sharp from 'sharp';
+const jpeg=await sharp('public/images/tesla/model-y.webp').jpeg({quality:92}).toBuffer();
+if(process.argv.includes('--send')){
+ const html=await (await fetch(base)).text();
+ if(!html.includes(code)||!html.includes('Si la cesta acepta')||!picks.every(([id])=>html.includes('id="tesla-'+id+'"')))throw Error('Web pendiente');
+ const body=new FormData();
+ body.set('chat_id','@aldiachollos');
+ body.set('photo',new Blob([jpeg],{type:'image/jpeg'}),'tesla.jpg');
+ body.set('caption',caption);
+ body.set('parse_mode','HTML');
+ body.set('reply_markup',JSON.stringify({inline_keyboard:[[{text:'Copiar cupón',copy_text:{text:code}}],[{text:'Ver accesorios Tesla',url:base}]]}));
+ const result=await fetch('https://api.telegram.org/bot'+process.env.TELEGRAM_BOT_TOKEN+'/sendPhoto',{method:'POST',body}).then(r=>r.json()).catch(()=>null);
+ if(!result?.ok)throw Error('Comprobar canal antes de reintentar');
+ console.log(result.result.message_id);
+}else console.log(caption);
