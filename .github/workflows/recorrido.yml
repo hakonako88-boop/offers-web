@@ -1,0 +1,17 @@
+name: Recorrido de ofertas en 24 horas
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 21 * * *'
+permissions:
+  contents: read
+jobs:
+  report:
+    if: vars.OFFER_REPORT != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: node scripts/recorrido.mjs >> "$GITHUB_STEP_SUMMARY"

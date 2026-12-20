@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {auditPrice,auditRecentPublications,inspectWebPublication,inspectTelegramPublication} from '../scripts/publication-sync-audit.mjs';
 import {dashboardKeyboard,formatDashboard} from '../scripts/telegram-admin-dashboard.mjs';
+test('Brick nunca se confirma mediante un mensaje del principal con igual número',async()=>{
+ const offer={message_id:42,telegramChannel:'ChollosBrick',date:100,title:'Set',price:24.99,url:affiliate};
+ const audit=async html=>(await auditRecentPublications({offers:[offer],fetchImpl:async()=>new Response(html)})).items[0];
+ assert.equal((await audit(message())).telegram.status,'unverified');
+ const result=await audit(message().replace('aldiachollos','ChollosBrick').replace('PRECIO OFERTA:','💶'));
+ assert.equal(result.telegramUrl,'https://t.me/s/ChollosBrick/42');
+ assert.equal(result.telegram.status,'confirmed');
+});
 const url='https://chollosaldia.com/oferta/amazon-B012345678/';
 const affiliate='https://www.amazon.es/dp/B012345678?tag=owner-21&ref=test';
 const escaped=affiliate.replaceAll('&','&amp;');

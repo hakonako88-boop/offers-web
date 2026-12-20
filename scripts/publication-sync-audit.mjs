@@ -39,9 +39,9 @@ export function inspectWebPublication({html='',status=200,url,expectedPrice,affi
  if(!purchaseLinks.some(href=>sameUrl(href,affiliateUrl))) return {status:'link-difference',label:'Enlace de compra distinto o no encontrado',actualPrice};
  return {status:'confirmed',label:'Ficha, precio guardado y enlace coinciden',actualPrice};
 }
-export function inspectTelegramPublication({html='',status=200,messageId,affiliateUrl,expectedPrice}={}) {
+export function inspectTelegramPublication({html='',status=200,messageId,affiliateUrl,expectedPrice,channel=CHANNEL}={}) {
  if(status!==200) return {status:'unverified',label:status?`Telegram no comprobado · HTTP ${status}`:'Sin respuesta verificable de Telegram'};
- const marker=`data-post="${CHANNEL}/${messageId}"`;
+ const marker=`data-post="${channel}/${messageId}"`;
  const start=html.indexOf(marker);
  if(start<0) return {status:'unverified',label:'Mensaje no confirmado en la vista pública'};
  const next=html.indexOf('data-post=',start+marker.length);
@@ -49,7 +49,7 @@ export function inspectTelegramPublication({html='',status=200,messageId,affilia
  if(!hrefs(block).some(href=>sameUrl(href,affiliateUrl))) return {status:'message-only',label:'Mensaje encontrado; botón de compra no confirmado'};
  if(expectedPrice!==undefined){
   const text=decode(block.replace(/<[^>]+>/g,' '));
-  const price=auditPrice(text.match(/\b(?:precio\s+oferta|precio\s+final|ahora|precio)\s*:?\s*(?:desde\s*)?([0-9][\d.,]*)\s*€/iu)?.[1]);
+  const price=auditPrice(text.match(/(?:💶|\b(?:precio\s+oferta|precio\s+final|ahora|precio))\s*:?\s*(?:desde\s*)?([0-9][\d.,]*)\s*€/iu)?.[1]);
   if(price===null)return {status:'message-only',label:'Mensaje y enlace encontrados; precio no comprobado'};
   if(!samePrice(price,expectedPrice))return {status:'price-difference',label:'El precio de Telegram difiere del guardado',actualPrice:price};
   return {status:'confirmed',label:'Mensaje, precio guardado y enlace coinciden',actualPrice:price};
@@ -77,10 +77,11 @@ export async function auditRecentPublications({offers=[],fetchImpl=fetch,now=new
  // At most four simultaneous public reads; no bot token or merchant API.
  for(let index=0;index<selected.length;index+=2){
   const batch=await Promise.all(selected.slice(index,index+2).map(async({offer,url})=>{
-   const telegramUrl=`https://t.me/s/${CHANNEL}/${Number(offer.message_id)}`;
+   const channel=offer.telegramChannel==='ChollosBrick'?'ChollosBrick':CHANNEL;
+   const telegramUrl=`https://t.me/s/${channel}/${Number(offer.message_id)}`;
    const [webPage,telegramPage]=await Promise.all([readPublic(url,fetchImpl),readPublic(telegramUrl,fetchImpl)]);
    const timestamp=Number(offer.date);
-   return {id:String(offer.source_product_id||offer.message_id),messageId:Number(offer.message_id),title:String(offer.title),url,telegramUrl,telegram:inspectTelegramPublication({...telegramPage,messageId:offer.message_id,affiliateUrl:offer.url,expectedPrice:auditPrice(offer.price)}),web:inspectWebPublication({...webPage,url,expectedPrice:auditPrice(offer.price),affiliateUrl:offer.url,offerDate:timestamp>10_000_000_000?timestamp:timestamp*1000,build})};
+   return {id:String(offer.source_product_id||offer.message_id),messageId:Number(offer.message_id),title:String(offer.title),url,telegramUrl,telegram:inspectTelegramPublication({...telegramPage,channel,messageId:offer.message_id,affiliateUrl:offer.url,expectedPrice:auditPrice(offer.price)}),web:inspectWebPublication({...webPage,url,expectedPrice:auditPrice(offer.price),affiliateUrl:offer.url,offerDate:timestamp>10_000_000_000?timestamp:timestamp*1000,build})};
   }));
   items.push(...batch);
  }
