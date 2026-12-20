@@ -4,6 +4,14 @@ on:
     types: [source_poll]
   workflow_dispatch:
     inputs:
+      amazon_once:
+        type: boolean
+        default: false
+        description: Un solo LEGO Technic en ChollosBrick
+      repair_visual:
+        type: boolean
+        default: false
+        description: Editar solo las imágenes y textos de ChollosBrick 20–22
       pin_directory:
         type: boolean
         default: false
@@ -34,13 +42,16 @@ jobs:
               o.date>Date.now()/1000-86400 && o.brickAffiliate && !state.sent['brick:'+o.source_product_id] && brick(o.title,o.price));
             console.log('needed='+pending)" >> "$GITHUB_OUTPUT"
       - name: Preparar imágenes de ChollosBrick
-        if: steps.cards.outputs.needed == 'true' && vars.CHOLLOSBRICK_ENABLED == 'true' && vars.BRICK_CARD_B != 'false'
+        if: vars.CHOLLOSBRICK_ENABLED == 'true' && vars.BRICK_CARD_B != 'false' && (steps.cards.outputs.needed == 'true' || github.event_name != 'schedule')
         id: brick
         continue-on-error: true
         run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/topic-channels.mjs
         env:
+          BRICK_VISUAL: ${{ vars.BRICK_CARD_B != 'false' }}
           BRICK_CARD_B: ${{ steps.brick.outcome == 'success' }}
+          AMAZON_ONCE: ${{ inputs.amazon_once || 'false' }}
+          REPAIR_VISUAL: ${{ inputs.repair_visual || 'false' }}
           PIN_DIRECTORY: ${{ inputs.pin_directory || 'false' }}
           BRICK_DIRECT: ${{ vars.BRICK_DIRECT != 'false' && (github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && !inputs.pin_directory)) }}
           BRICK_DISCOVERY: ${{ vars.BRICK_DISCOVERY != 'false' && vars.BRICK_ROUTING != 'false' && github.event_name == 'repository_dispatch' }}
