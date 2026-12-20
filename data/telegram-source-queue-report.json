@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-20T20:41:08.548Z",
+  "updatedAt": "2026-12-20T20:44:42.640Z",
   "summary": {
-    "pending": 2815,
+    "pending": 2816,
     "rejected": 516,
     "published": 125,
     "ignored": 264,
@@ -9,6 +9,19 @@
     "needs_review": 5
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101298:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101298,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/una_ganga/101298",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-20T20:44:41.919Z",
+      "nextAttemptAt": "2026-12-20T21:04:42.640Z"
+    },
     {
       "id": "telegram-una-ganga:101297:amazon:0",
       "source": "telegram-una-ganga",
@@ -535,12 +548,12 @@
       "messageId": 101289,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/una_ganga/101289",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-20T20:16:36.883Z",
-      "nextAttemptAt": "2026-12-20T20:38:07.093Z"
+      "lastCheckedAt": "2026-12-20T20:44:41.919Z",
+      "nextAttemptAt": "2026-12-20T22:04:42.640Z"
     },
     {
       "id": "telegram-ofertos:48069:amazon:0",
@@ -717,12 +730,12 @@
       "messageId": 101282,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/101282",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-20T20:16:36.883Z",
-      "nextAttemptAt": "2026-12-20T20:38:07.093Z"
+      "lastCheckedAt": "2026-12-20T20:44:41.919Z",
+      "nextAttemptAt": "2026-12-20T21:24:42.640Z"
     },
     {
       "id": "telegram-una-ganga:101281:amazon:0",
@@ -1180,6 +1193,19 @@
       "nextAttemptAt": ""
     },
     {
+      "id": "telegram-brickclones:24575:aliexpress:0",
+      "source": "telegram-brickclones",
+      "messageId": 24575,
+      "store": "AliExpress",
+      "status": "duplicate",
+      "attempts": 0,
+      "reason": "El mismo producto ya se publicó durante los últimos 14 días; se evita repetirlo",
+      "sourceUrl": "https://t.me/BrickClones/24575",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-20T20:34:33.817Z",
+      "nextAttemptAt": ""
+    },
+    {
       "id": "telegram-brickclones:24578:aliexpress:0",
       "source": "telegram-brickclones",
       "messageId": 24578,
@@ -1217,19 +1243,6 @@
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": "2026-12-20T21:28:02.789Z"
-    },
-    {
-      "id": "telegram-brickclones:24575:aliexpress:0",
-      "source": "telegram-brickclones",
-      "messageId": 24575,
-      "store": "AliExpress",
-      "status": "duplicate",
-      "attempts": 0,
-      "reason": "El mismo producto ya se publicó durante los últimos 14 días; se evita repetirlo",
-      "sourceUrl": "https://t.me/BrickClones/24575",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-20T20:34:33.817Z",
-      "nextAttemptAt": ""
     },
     {
       "id": "telegram-brickclones:24574:aliexpress:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-20T20:37:12.993Z",
       "nextAttemptAt": "2026-12-20T22:01:08.548Z"
-    },
-    {
-      "id": "telegram-una-ganga:101268:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101268,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
-      "sourceUrl": "https://t.me/una_ganga/101268",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": "2026-12-20T21:28:02.789Z"
     }
   ]
 }
