@@ -1,13 +1,26 @@
 {
-  "updatedAt": "2026-12-20T15:18:05.073Z",
+  "updatedAt": "2026-12-20T15:23:07.303Z",
   "summary": {
-    "pending": 2797,
+    "pending": 2798,
     "ignored": 257,
     "rejected": 528,
     "duplicate": 87,
     "published": 128
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101281:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101281,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101281",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101280:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -612,12 +625,12 @@
       "messageId": 48044,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/Ofertos/48044",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-20T14:33:29.204Z",
-      "nextAttemptAt": "2026-12-20T15:13:30.068Z"
+      "lastCheckedAt": "2026-12-20T15:23:06.609Z",
+      "nextAttemptAt": "2026-12-20T16:43:07.303Z"
     },
     {
       "id": "telegram-ofertos:48043:amazon:0",
@@ -1293,19 +1306,6 @@
       "sourceUrl": "https://t.me/una_ganga/101258",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-20T13:43:09.612Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-brickclones:24565:aliexpress:0",
-      "source": "telegram-brickclones",
-      "messageId": 24565,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
-      "sourceUrl": "https://t.me/BrickClones/24565",
-      "resultUrl": "",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
