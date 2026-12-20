@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-20T14:53:23.508Z",
+  "updatedAt": "2026-12-20T15:07:40.187Z",
   "summary": {
     "pending": 2796,
-    "rejected": 530,
-    "ignored": 256,
+    "ignored": 257,
+    "rejected": 528,
     "duplicate": 87,
     "published": 128
   },
@@ -41,7 +41,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
       "sourceUrl": "https://t.me/una_ganga/101277",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -79,12 +79,12 @@
       "messageId": 101276,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/una_ganga/101276",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-20T14:14:22.099Z",
-      "nextAttemptAt": "2026-12-20T14:54:22.737Z"
+      "lastCheckedAt": "2026-12-20T15:03:44.550Z",
+      "nextAttemptAt": "2026-12-20T16:27:40.187Z"
     },
     {
       "id": "telegram-una-ganga:101275:amazon:0",
@@ -325,13 +325,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101270,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/101270",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-20T14:53:22.331Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-20T15:03:44.550Z",
+      "nextAttemptAt": "2026-12-20T15:27:40.187Z"
     },
     {
       "id": "telegram-ofertos:48053:amazon:0",
@@ -443,12 +443,12 @@
       "messageId": 24578,
       "store": "AliExpress",
       "status": "pending",
-      "attempts": 0,
-      "reason": "Esperando una nueva comprobación de AliExpress; el fallo anterior no cuenta como otro intento",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/6)",
       "sourceUrl": "https://t.me/BrickClones/24578",
       "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-20T15:06:34.005Z",
+      "nextAttemptAt": "2026-12-20T15:27:40.187Z"
     },
     {
       "id": "telegram-brickclones:24577:aliexpress:0",
@@ -639,7 +639,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/101267",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-20T14:23:31.974Z",
