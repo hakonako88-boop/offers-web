@@ -1,4 +1,5 @@
 import {brickOnly} from './brick-route.mjs';
+import {discoverSet} from './brick-discovery.mjs';
 import {directBrick} from './brick-direct.mjs';
 import {guide} from './channel-guide.mjs';
 import {notice,isolated,sendSafely} from './rocky-distribution.mjs';
@@ -79,10 +80,17 @@ const failed=await isolated(canSend?targets:editOnly,async(topic,chat_id)=>{
    }
  state.sent[key]=res.message_id;save();
  }
- if(topic==='brick'&&canSend&&process.env.BRICK_DIRECT==='true'){
+ if(topic==='brick'&&canSend&&(process.env.BRICK_DIRECT==='true'||process.env.BRICK_DISCOVERY==='true')){
    const config={appKey:process.env.ALIEXPRESS_APP_KEY,appSecret:process.env.ALIEXPRESS_APP_SECRET,trackingId:process.env.ALIEXPRESS_TRACKING_ID};
-   if(!config.appKey||!config.appSecret||config.trackingId!=='chollosaldia88id')throw Error('Revisar afiliación');
-   const post=await directBrick(queue,state,config);
+   let post=null;
+   if(process.env.BRICK_DIRECT==='true'){
+     if(!config.appKey||!config.appSecret||config.trackingId!=='chollosaldia88id')problems.add(topic);
+     else post=await directBrick(queue,state,config);
+   }
+   if(!post&&process.env.BRICK_DISCOVERY==='true'){
+     post=await discoverSet(state,all);
+     if(state.catalogSearch?.status==='unavailable')problems.add('catálogo '+state.catalogSearch.store);
+   }
    if(post){
      try{
        const result=await call('sendPhoto',{chat_id,...post.params});
