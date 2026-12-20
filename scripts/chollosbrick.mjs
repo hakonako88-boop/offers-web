@@ -33,7 +33,7 @@ function mocCar(title){
 
 export function brick(title, price) {
   const t = String(title).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-  if (!mocCar(title)&&!/\b(bloques de construccion|building blocks|building block model|mould king|cobi|cada bricks|lego\s+(?:technic|city|creator|icons|friends|\d{5}))\b/.test(t)) return null;
+  if (!mocCar(title)&&!/\b(sets? de construccion|bloques de construccion|building blocks|building block model|mould king|cobi|cada bricks|lego\s+(?:technic|city|creator|icons|friends|\d{5}))\b/.test(t)) return null;
   if (/\b(clones?|clon|replicas?|fake|imitacion|copia|compatible con lego|para lego|luces|iluminacion|vitrina|instrucciones|recambio|pegatinas|soporte para)\b/.test(t)) return null;
   const amount = String(price).trim();
   if (!/^\d+(?:[.,]\d{1,2})?\s*€?$/.test(amount)) return null;

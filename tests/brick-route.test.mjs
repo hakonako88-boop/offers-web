@@ -1,3 +1,6 @@
+test('los sets de construcción tampoco llegan al general',()=>{
+ assert.equal(routeBrick({title:'Set de construcción del Telescopio Espacial Hubble'},'general'),-1005984399695);
+});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {brickOnly,routeBrick} from '../scripts/brick-route.mjs';
