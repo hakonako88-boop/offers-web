@@ -396,6 +396,15 @@ export async function cataloguePrices(ids, config, fetchImpl = fetch, details=fa
   return apiProducts(data, 'aliexpress_affiliate_productdetail_get_response');
 }
 
+export async function searchBrickProducts(keywords,config){
+  const data=await callAliExpressApi('aliexpress.affiliate.product.query',{
+    country:'ES',keywords,page_no:'1',page_size:'12',target_currency:'EUR',target_language:'ES',
+    tracking_id:config.trackingId,
+    fields:'product_id,product_title,target_sale_price,target_sale_price_currency,target_original_price,target_original_price_currency,product_main_image_url,promotion_link,lastest_volume',
+  },config,fetch);
+  return apiProducts(data,'aliexpress_affiliate_product_query_response');
+}
+
 async function queryAliExpressProductById(productId, config, fetchImpl) {
   const data = await callAliExpressApi('aliexpress.affiliate.product.query', {
     country: 'ES',

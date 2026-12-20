@@ -1,0 +1,47 @@
+name: Consultar catálogos de bloques sin enviar mensajes
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar sin Telegram
+        id: catalog
+        env:
+          AMAZON_CREATOR_CREDENTIAL_ID: ${{ secrets.AMAZON_CREATOR_CREDENTIAL_ID }}
+          AMAZON_CREATOR_SECRET: ${{ secrets.AMAZON_CREATOR_SECRET }}
+          AMAZON_CREATOR_VERSION: ${{ secrets.AMAZON_CREATOR_VERSION }}
+          AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG }}
+          ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}
+          ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
+          ALIEXPRESS_TRACKING_ID: ${{ secrets.ALIEXPRESS_TRACKING_ID }}
+        run: |
+          node --input-type=module <<'JS'
+          import {discoverSet} from './scripts/brick-discovery.mjs';
+          import fs from 'node:fs';
+          const state=JSON.parse(fs.readFileSync('data/topic-channel-state.json'));
+          delete state.catalogSearch;
+          const offers=JSON.parse(fs.readFileSync('data/offers.json'));
+          for(const n of [0,1]){
+            const post=await discoverSet(state,offers,undefined,Date.now()+n*3600000);
+            const c=state.catalogSearch;
+            const status=post?'candidate':c.status;
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,c.store+'='+status+'\n');
+            console.log(c.store,status,c.results||0);
+          }
+          JS
+      - name: Amazon responde
+        if: steps.catalog.outputs.Amazon != 'unavailable'
+        run: echo OK
+      - name: AliExpress responde
+        if: steps.catalog.outputs.AliExpress != 'unavailable'
+        run: echo OK
+      - name: Amazon con candidato
+        if: steps.catalog.outputs.Amazon == 'candidate'
+        run: echo OK
+      - name: AliExpress con candidato
+        if: steps.catalog.outputs.AliExpress == 'candidate'
+        run: echo OK
