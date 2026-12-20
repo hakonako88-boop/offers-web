@@ -28,13 +28,34 @@ async function request(method,args){
  return x.result;
 }
 const problems=new Set();
-const canSend=publicationWindow().allowed;
-const editOnly=targets.brick && process.env.PIN_DIRECTORY==='true'?{brick:targets.brick}:{};
+const once=process.env.AMAZON_ONCE==='true';
+const repairing=once||process.env.REPAIR_VISUAL==='true';
+const canSend=!repairing&&publicationWindow().allowed;
+const editOnly=targets.brick && (repairing||process.env.PIN_DIRECTORY==='true')?{brick:targets.brick}:{};
 const failed=await isolated(canSend?targets:editOnly,async(topic,chat_id)=>{
  const me=await call('getMe',{});let member;
  member=await call('getChatMember',{chat_id,user_id:me.id});
  if(!member.can_post_messages)throw Error('Sin permiso');
  if(topic==='brick' && (await call('getChat',{chat_id})).username?.toLowerCase()!=='chollosbrick')throw Error('Destino distinto');
+ if(once){
+   if(process.env.BRICK_VISUAL==='false'||state.amazonSample)return;
+   const post=await discoverSet({...state,catalogSearch:null},all);
+   if(post?.card.store!=='Amazon')throw Error('Sin candidato Amazon');
+   const {visualPayload}=await import('./brick-visual.mjs');
+   const payload=await visualPayload(post);
+   (state.uncertain??={})[post.key]=true;
+   state.amazonSample={key:post.key,status:'pending'};save();
+   const result=await call('sendPhoto',payload);
+   if(!result?.message_id)throw Error('Sin confirmación');
+   state.sent[post.key]=result.message_id;
+   delete state.uncertain[post.key];
+   state.amazonSample={key:post.key,status:'sent',message:result.message_id};save();return;
+ }
+ if(repairing){
+   if(process.env.BRICK_VISUAL==='false')throw Error('Diseño desactivado');
+   const {repairVisual}=await import('./brick-repair.mjs');
+   return repairVisual(state,call,save);
+ }
  for(const o of [...offers].sort((a,b)=>a.message_id-b.message_id)){
  if(o.telegramChannel==='ChollosBrick'||(topic!=='brick'&&brickOnly(o)))continue;
  const t=o.title?.toLowerCase()||'';
@@ -93,7 +114,16 @@ const failed=await isolated(canSend?targets:editOnly,async(topic,chat_id)=>{
    }
    if(post){
      try{
-       const result=await call('sendPhoto',{chat_id,...post.params});
+       let payload={chat_id,...post.params};
+       if(process.env.BRICK_VISUAL!=='false'){
+         try{
+           const {visualPayload}=await import('./brick-visual.mjs');
+           payload=await visualPayload(post);
+         }catch{
+           post.check.status='image-review';save();problems.add('imagen Brick');return;
+         }
+       }
+       const result=await call('sendPhoto',payload);
        if(!result?.message_id)throw Error('Sin confirmación');
        state.sent[post.key]=result.message_id;
        post.check.status='sent';
@@ -106,11 +136,11 @@ const failed=await isolated(canSend?targets:editOnly,async(topic,chat_id)=>{
    save();
  }
 });
-if(process.env.PIN_DIRECTORY==='true')await guide(call,state,save);
+if(!repairing&&process.env.PIN_DIRECTORY==='true')await guide(call,state,save);
 for(const name of failed)problems.add(name);
 if(problems.size)console.warn('Incidencias en: '+[...problems].join(', '));
 const chat_id=process.env.TELEGRAM_ALLOWED_CHAT_ID?.trim();
-if(process.env.ROCKY_SUPERVISOR!=='false' && /^[1-9]\d+$/.test(chat_id||'')){
+if(!repairing&&process.env.ROCKY_SUPERVISOR!=='false' && /^[1-9]\d+$/.test(chat_id||'')){
  const monitor=state.monitor??={};
  const report=notice(all,monitor);
  const issues=[...problems].sort().join(', ');

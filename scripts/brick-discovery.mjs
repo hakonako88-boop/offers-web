@@ -69,7 +69,12 @@ export async function discoverSet(state,offers,search=catalogue,now=Date.now()){
      o.isPrime&&'Consulta las condiciones Prime.',
      store+' · @ChollosBrick #Publi',
      amazon&&'Precio Amazon comprobado el '+new Date(now).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})+'. Puede cambiar; se aplica el mostrado en Amazon al comprar.'].filter(Boolean).join('\n\n');
-   if(caption.length<=1024)choices.push({key,check,discount,params:{photo:o.image,caption,disable_notification:true,reply_markup:{inline_keyboard:[[{text:'🛒 Ver en '+store,url:o.url}]]}}});
+   const short=o.title.split(/[,|]| - /)[0].trim();
+   const ref=o.title.match(/\b\d{4,7}\b/)?.[0];
+   const name=amazon&&short.length>=20?short+(ref&&!short.includes(ref)?' · '+ref:''):o.title;
+   const card={name,pieces:info.pieces,price:euro(price),store,saving:'−'+discount+' % sobre '+euro(before)+' de referencia',
+     note:amazon?[o.isPrime?'Consulta las condiciones Prime.':'',caption.split('\n\n').at(-1)].filter(Boolean).join('\n'):''};
+   if(caption.length<=1024)choices.push({key,check,card,discount,params:{photo:o.image,caption,disable_notification:true,reply_markup:{inline_keyboard:[[{text:'🛒 Ver en '+store,url:o.url}]]}}});
  }
  return choices.sort((a,b)=>b.discount-a.discount)[0]||null;
 }

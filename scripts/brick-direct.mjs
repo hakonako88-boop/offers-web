@@ -93,7 +93,8 @@ export async function directBrick(queue,state,config,resolve=lookup){
    if(!caption){check.reasons.push('model');continue}
    if(!catalogOnly&&!matched){check.status='name-review';continue}
    check.status='ready';
-   return {key,check,params:{photo,caption,disable_notification:true,
+   const name=caption.split('\n')[0].replace(/^🧱\s*/u,'').split(' · ')[0];
+   return {key,check,card:{name,pieces:details?.pieces,price:offer.price,store:'AliExpress'},params:{photo,caption,disable_notification:true,
      reply_markup:{inline_keyboard:[[{text:'🛒 Ver en AliExpress',url}]]}}};
  }
  return null;

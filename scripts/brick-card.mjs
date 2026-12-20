@@ -7,12 +7,12 @@ function label(value,size,color='#ffffff'){
   return sharp({text:{text:'<span foreground="'+color+'">'+escaped+'</span>',font:'Arial, Liberation Sans, sans-serif Bold '+size,rgba:true}});
 }
 
-export async function brickLayout(o,items){
-  const model=brickModel(o,items);
+export async function brickLayout(o,items,verified){
+  const model=verified||brickModel(o,items);
   if(!model)return null;
   const series=model.name.match(/^[^:]{1,16}:/)?.[0]||'';
   const words=model.name.slice(series.length).trim().split(/\s+/);
-  for(let size=83;size>=41;size-=3){
+  for(let size=83;size>=26;size-=3){
     const lines=[];
     let line='';
     for(const word of words){
@@ -23,18 +23,21 @@ export async function brickLayout(o,items){
         line=word;
       }else line=next;
     }
-    if(line && (lines.length+1)*size*1.13<=466)return {...model,series,lines:[...lines,line],size};
+    if(line && (lines.length+1)*size*1.13<=466){
+      if(size>50&&lines.some(l=>l.length<4))continue;
+      return {...model,series,lines:[...lines,line],size};
+    }
   }
   return null;
 }
 
-export async function renderBrickCard(o,items){
-  if(!/^\/tg\/[\w-]+\.(?:jpe?g|png|webp)$/i.test(o.image))return null;
+export async function renderBrickCard(o,items,verified,buffer){
+  if(!Buffer.isBuffer(buffer)&&!/^\/tg\/[\w-]+\.(?:jpe?g|png|webp)$/i.test(o.image))return null;
   try{
-    const layout=await brickLayout(o,items);
+    const layout=await brickLayout(o,items,verified);
     if(!layout)return null;
     const {series,ref,pieces,lines,size}=layout;
-    const image=sharp('public'+o.image,{limitInputPixels:24000000});
+    const image=sharp(buffer||'public'+o.image,{limitInputPixels:24000000});
     const {width,height}=await image.metadata();
     // Only crop tall, centred towers; fit wider sets in full.
     const tower=/rascacielos|torre de los vengadores/i.test(o.title+' '+layout.name);
@@ -53,11 +56,11 @@ export async function renderBrickCard(o,items){
       layers.push({input,top,left});
     }
     await add('ChollosBrick',68,49,undefined,398,151);
-    await add((series?series.slice(0,-1).toUpperCase()+' / ':'REF. ')+ref,201,34,yellow);
+    await add(verified?[series.slice(0,-1),verified.store].filter(Boolean).join(' / ').toUpperCase():(series?series.slice(0,-1).toUpperCase()+' / ':'REF. ')+ref,201,34,yellow);
     const start=490-lines.length*size*.55;
     for(const [i,line] of lines.entries())await add(line,Math.round(start+i*size*1.13),size);
     await add(o.price,805,106,yellow,403);
-    if(pieces)await add(pieces.toLocaleString('es-ES')+' piezas',943,38,undefined,300);
+    if(pieces)await add(pieces.toLocaleString('de-DE')+' piezas',943,38,undefined,300);
     return await sharp({create:{width:1080,height:1080,channels:3,background:'#16191c'}})
       .composite(layers).jpeg({quality:93}).toBuffer();
   }catch{return null}
