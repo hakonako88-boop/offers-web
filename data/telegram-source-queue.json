@@ -71018,7 +71018,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T10:01:51.785Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z"
     },
     {
       "id": "telegram-ofertos:48028:amazon:0",
@@ -71922,7 +71922,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T11:51:16.560Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z"
     },
     {
       "id": "telegram-ofertos:48055:aliexpress:0",
@@ -71965,7 +71965,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T11:51:16.560Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z"
     },
     {
       "id": "telegram-ofertos:48056:aliexpress:0",
@@ -73445,7 +73445,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:22.933Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z"
     },
     {
       "id": "telegram-lacestadelacompra:39216:aliexpress:1",
@@ -73465,7 +73465,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:22.933Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z"
     },
     {
       "id": "telegram-brickclones:24588:aliexpress:0",
@@ -73485,7 +73485,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:23.876Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z"
     },
     {
       "id": "telegram-brickclones:24588:aliexpress:1",
@@ -73505,7 +73505,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:23.876Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z"
     },
     {
       "id": "telegram-ofertos:48084:amazon:0",
@@ -73546,7 +73546,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:28.982Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z"
     },
     {
       "id": "telegram-errores-de-precio:15897:aliexpress:1",
@@ -73566,7 +73566,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:28.982Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z"
     },
     {
       "id": "telegram-ofertos:48085:aliexpress:0",
@@ -74531,7 +74531,7 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/3Wqtddr",
       "status": "pending",
-      "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 3,
@@ -75257,9 +75257,10 @@
       "priority": true,
       "attempts": 4,
       "createdAt": "2026-12-21T08:31:11.578Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z",
-      "lastCountedDiagnosticAt": "2026-12-21T14:34:21.331Z",
-      "retryPolicyVersion": "exact-official-page-v1"
+      "updatedAt": "2026-12-21T14:44:35.205Z",
+      "lastCountedDiagnosticAt": "2026-12-21T14:44:34.470Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "miraviaSelectionRetry": true
     },
     {
       "id": "telegram-ofertos:48095:aliexpress:0",
@@ -75301,9 +75302,10 @@
       "priority": false,
       "attempts": 4,
       "createdAt": "2026-12-21T08:41:10.059Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z",
-      "lastCountedDiagnosticAt": "2026-12-21T14:34:21.331Z",
-      "retryPolicyVersion": "exact-official-page-v1"
+      "updatedAt": "2026-12-21T14:44:35.205Z",
+      "lastCountedDiagnosticAt": "2026-12-21T14:44:34.470Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "miraviaSelectionRetry": true
     },
     {
       "id": "telegram-paramanitas:5557:amazon:0",
@@ -76313,14 +76315,16 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/Bqn3v8HVhYQDaRenscDbZ2p7KtKgUXADD7LzMHXb-6nIX4zqZvTmw6oBroicvqgYvOrEkRGqpJVngbgnD08l8JoMrgBOwmUsWPBFlZ_g1Tb6qb8RfoY1iUipUZBbaTxsrSS-B6Z1ZBNdxctTIwa6pE0i_rvYfdK7_7XpEryFikaJEpfCcCRXFnZSX_N6npgowpjGDbqJllIlyTWE2wfqb0_cK1nlrPHvsL8okclyuXWrv2kIkqrVf2Uxhcy062xsorBdAkm68B7HctPwWoq9WPXCaeAiRAJk86uS-neoYTJ09mktvxa3-T5ZEW6cqnAizibox_PIWEsYeeNCqhgBwg.jpg",
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4BTGxqj",
-      "status": "rejected",
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 4,
+      "attempts": 1,
       "createdAt": "2026-12-21T11:41:12.267Z",
-      "updatedAt": "2026-12-21T14:38:43.695Z",
-      "lastCountedDiagnosticAt": "2026-12-21T14:34:21.331Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z",
+      "lastCountedDiagnosticAt": "2026-12-21T14:44:34.470Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "nextAttemptAt": "2026-12-21T15:04:35.205Z"
     },
     {
       "id": "telegram-una-ganga:101344:aliexpress:0",
@@ -76458,14 +76462,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4DdBMsK",
       "status": "pending",
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 1,
       "createdAt": "2026-12-21T13:44:03.152Z",
-      "updatedAt": "2026-12-21T14:14:42.231Z",
-      "lastCountedDiagnosticAt": "2026-12-21T14:14:20.543Z",
-      "nextAttemptAt": "2026-12-21T14:34:42.231Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z",
+      "lastCountedDiagnosticAt": "2026-12-21T14:44:34.470Z",
+      "nextAttemptAt": "2026-12-21T15:04:35.205Z"
     },
     {
       "id": "telegram-ofertos:48132:amazon:0",
@@ -76540,12 +76544,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4AWkHlE",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-21T14:41:17.742Z",
-      "updatedAt": "2026-12-21T14:41:17.742Z"
+      "updatedAt": "2026-12-21T14:44:35.205Z",
+      "lastCountedDiagnosticAt": "2026-12-21T14:44:34.470Z",
+      "nextAttemptAt": "2026-12-21T15:04:35.205Z"
     }
   ]
 }
