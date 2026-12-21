@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-21T23:13:04.585Z",
+  "updatedAt": "2026-12-21T23:23:21.896Z",
   "summary": {
-    "pending": 2873,
+    "pending": 2874,
     "rejected": 528,
     "duplicate": 92,
     "published": 125,
@@ -9,6 +9,19 @@
     "needs_review": 11
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101375:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101375,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101375",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101374:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -406,7 +419,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/101370",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-21T22:03:15.798Z",
@@ -731,7 +744,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/101361",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-21T22:03:15.798Z",
@@ -1295,19 +1308,6 @@
       "resultUrl": "https://s.click.aliexpress.com/e/_c3tH678h",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:48120:aliexpress:0",
-      "source": "telegram-ofertos",
-      "messageId": 48120,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
-      "sourceUrl": "https://t.me/Ofertos/48120",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": "2026-12-21T22:58:18.607Z"
     }
   ]
 }
