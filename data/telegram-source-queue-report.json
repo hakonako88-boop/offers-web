@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-21T08:12:59.855Z",
+  "updatedAt": "2026-12-21T08:16:59.149Z",
   "summary": {
-    "pending": 2840,
+    "pending": 2839,
     "rejected": 528,
     "ignored": 258,
     "duplicate": 90,
-    "published": 122,
+    "published": 123,
     "needs_review": 6
   },
   "recent": [
@@ -54,12 +54,12 @@
       "messageId": 48090,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/Ofertos/48090",
       "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-21T08:16:58.281Z",
+      "nextAttemptAt": "2026-12-21T08:36:59.149Z"
     },
     {
       "id": "telegram-ofertos:48090:miravia:0",
@@ -287,13 +287,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101325,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101325",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-21T06:53:28.599Z",
-      "nextAttemptAt": "2026-12-21T08:13:29.337Z"
+      "lastCheckedAt": "2026-12-21T08:16:58.281Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101324:amazon:0",
@@ -365,13 +365,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101319,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
       "sourceUrl": "https://t.me/una_ganga/101319",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-21T08:05:28.001Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-21T08:16:58.281Z",
+      "nextAttemptAt": "2026-12-21T08:36:59.149Z"
     },
     {
       "id": "telegram-una-ganga:101318:amazon:0",
@@ -1255,7 +1255,7 @@
       "sourceUrl": "https://t.me/Ofertos/48081",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-21T07:03:06.617Z",
-      "nextAttemptAt": "2026-12-21T07:27:49.267Z"
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101292:miravia:0",
