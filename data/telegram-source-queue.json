@@ -71517,7 +71517,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:22.933Z",
-      "updatedAt": "2026-12-22T10:19:06.935Z"
+      "updatedAt": "2026-12-22T10:23:44.046Z"
     },
     {
       "id": "telegram-lacestadelacompra:39216:aliexpress:1",
@@ -71537,7 +71537,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:22.933Z",
-      "updatedAt": "2026-12-22T10:19:06.935Z"
+      "updatedAt": "2026-12-22T10:23:44.046Z"
     },
     {
       "id": "telegram-brickclones:24588:aliexpress:0",
@@ -71557,7 +71557,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:23.876Z",
-      "updatedAt": "2026-12-22T10:19:06.935Z"
+      "updatedAt": "2026-12-22T10:23:44.046Z"
     },
     {
       "id": "telegram-brickclones:24588:aliexpress:1",
@@ -71577,7 +71577,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:23.876Z",
-      "updatedAt": "2026-12-22T10:19:06.935Z"
+      "updatedAt": "2026-12-22T10:23:44.046Z"
     },
     {
       "id": "telegram-ofertos:48084:amazon:0",
@@ -71618,7 +71618,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:28.982Z",
-      "updatedAt": "2026-12-22T10:19:06.935Z"
+      "updatedAt": "2026-12-22T10:23:44.046Z"
     },
     {
       "id": "telegram-errores-de-precio:15897:aliexpress:1",
@@ -71638,7 +71638,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-20T19:51:28.982Z",
-      "updatedAt": "2026-12-22T10:19:06.935Z"
+      "updatedAt": "2026-12-22T10:23:44.046Z"
     },
     {
       "id": "telegram-ofertos:48085:aliexpress:0",
@@ -76265,9 +76265,10 @@
       "priority": false,
       "attempts": 4,
       "createdAt": "2026-12-22T04:41:09.826Z",
-      "updatedAt": "2026-12-22T10:19:06.935Z",
-      "lastCountedDiagnosticAt": "2026-12-22T10:14:09.105Z",
-      "retryPolicyVersion": "exact-official-page-v1"
+      "updatedAt": "2026-12-22T10:23:44.046Z",
+      "lastCountedDiagnosticAt": "2026-12-22T10:23:43.261Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "miraviaSelectionRetry": true
     },
     {
       "id": "telegram-una-ganga:101383:aliexpress:0",
@@ -76678,15 +76679,14 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/I4ymDiRMgLhk-A7WJkGqXkal_zlTb0HBPX7UcJnkzpaCJvSw0StZWWKsmXb2TNd5LK4ObTrFiClQOUfV6Yvgm67ahmy6mMYt9MX7OxxxfpWPnYedqghc7kVhG0PcgeDxQUMaobbetz9eK-9vGnQdbPYy88J5JemEGfKZ-BXmfoiq3M1k0HiXCeq18zvUksRvMPJxKZUMjHKNztNMmSwb6h8YEqlVmKj7UaBZtoSYCn2MpsEzAzl3tbSrRPYjz0IiEMYYn2DsLFlnxUca4Wt_kp-bxCer6Akhg8mCxMNBoaQ8t-B9axT3w8c2L6nHZbt_xhyVngZhOOtY2kXk7iXOhA.jpg",
       "store": "Miravia",
       "merchantUrl": "https://www.awin1.com/cread.php?awinmid=37166&amp;awinaffid=965977&amp;ued=https%3A%2F%2Fwww.miravia.es%2Fproducts%2Fjuego-de-mancuernas-ajustables-2-en-1con-barrasmultifucion-10kg-15kg-20kg-30kg-juego-de-pesas-con-barra-libremente-combinable-con-barras-conexion-1015kg20kg30kg-ajustables-mancuernas-cortas-y-largas-mancuerna-man-001-229-269-309-389-d7-i1366884950634214-s2084396336721638.html",
-      "status": "pending",
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceWeight": 40,
       "priority": true,
-      "attempts": 3,
+      "attempts": 4,
       "createdAt": "2026-12-22T07:41:13.823Z",
-      "updatedAt": "2026-12-22T08:59:05.795Z",
-      "lastCountedDiagnosticAt": "2026-12-22T08:53:49.075Z",
-      "nextAttemptAt": "2026-12-22T10:19:05.795Z"
+      "updatedAt": "2026-12-22T10:23:44.046Z",
+      "lastCountedDiagnosticAt": "2026-12-22T10:23:43.261Z"
     },
     {
       "id": "telegram-ofertos:48157:miravia:1",
@@ -76699,15 +76699,14 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/I4ymDiRMgLhk-A7WJkGqXkal_zlTb0HBPX7UcJnkzpaCJvSw0StZWWKsmXb2TNd5LK4ObTrFiClQOUfV6Yvgm67ahmy6mMYt9MX7OxxxfpWPnYedqghc7kVhG0PcgeDxQUMaobbetz9eK-9vGnQdbPYy88J5JemEGfKZ-BXmfoiq3M1k0HiXCeq18zvUksRvMPJxKZUMjHKNztNMmSwb6h8YEqlVmKj7UaBZtoSYCn2MpsEzAzl3tbSrRPYjz0IiEMYYn2DsLFlnxUca4Wt_kp-bxCer6Akhg8mCxMNBoaQ8t-B9axT3w8c2L6nHZbt_xhyVngZhOOtY2kXk7iXOhA.jpg",
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4qHeEgr",
-      "status": "pending",
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceWeight": 40,
       "priority": true,
-      "attempts": 3,
+      "attempts": 4,
       "createdAt": "2026-12-22T07:41:13.823Z",
-      "updatedAt": "2026-12-22T08:59:05.795Z",
-      "lastCountedDiagnosticAt": "2026-12-22T08:53:49.075Z",
-      "nextAttemptAt": "2026-12-22T10:19:05.795Z"
+      "updatedAt": "2026-12-22T10:23:44.046Z",
+      "lastCountedDiagnosticAt": "2026-12-22T10:23:43.261Z"
     },
     {
       "id": "telegram-paramanitas:5564:amazon:0",
@@ -76921,15 +76920,15 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/tuPGn2Xt47rfEFS1I_c3zDp1dcw_Hx7AncjuyFkTs2_Kzy2vx86N6lPDo5LCPDkXLDw0WkrQsQrsmf6vflPlK0WOf4quCD48SZDSv1KDb9t5va9vm51LjUBr0xc3eL71YYB28erNNN8kb-TrYrZScsqBXSsDKK8TebtKgYHM9c17UWwPpiCqOud0JKtQUftu6ACYy2U-urmTnbz4L5SBEWJf_qpMY7iVcOk8HlSfrhfarQ3J2lFLD1sDs20_5nH2xzsbLfywdCKQzov5ADKgLLoA0I8ZHlqf5FcZKf8J1YnU9FrMGlsL2LlJjwoHPzL_PLSu54NTT1ArMRVAtArCmw.jpg",
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B06XDDH5YM?ref=cm_sw_r_cso_tg_apan_dp_CP4220B0EMFF1PD58CS4&amp;ref_=cm_sw_r_cso_tg_apan_dp_CP4220B0EMFF1PD58CS4&amp;social_share=cm_sw_r_cso_tg_apan_dp_CP4220B0EMFF1PD58CS4&amp;rsd=1Dx%2B4LlBT23TznCAvlAnYTqLeGEJAycN8o3WoshNzmXceI7Q2w7D3EH0fyOR1FSXHhyu5cI%2B3hDRVvvU3h5fkpIwFUn9l%2B1Dei7qeuk4FuqEmQVxKaR62Aw3uW8%3D&amp;edk=AQIDAHgOZZCMJvsAWWx2XENlCtOhnyGPYOfcOPZapfcvWNpQvQH94Ms6L3RZYJt70t32ZchDAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM25UHotCsskG78QsHAgEQgDv40QbkP9WDYq9mcagavigV2sRrgCXfQFolzlruG8g0Do%2BIkhPyy9buzxTwXjq29FnfPRkp5MbbDQv86Q%3D%3D&amp;tag=ofertos03-21",
-      "status": "needs_review",
-      "reason": "Sin ahorro suficiente o fuera de la selección editorial automática",
+      "status": "pending",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 1,
       "createdAt": "2026-12-22T08:31:12.549Z",
-      "updatedAt": "2026-12-22T10:19:14.508Z",
+      "updatedAt": "2026-12-22T10:23:00.976Z",
       "lastCountedDiagnosticAt": "2026-12-22T08:32:42.746Z",
-      "nextAttemptAt": "2026-12-22T08:59:25.923Z"
+      "editorialPolicyVersion": "source-evidence-v2"
     },
     {
       "id": "telegram-ofertos:48159:miravia:0",
