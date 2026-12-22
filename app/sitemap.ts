@@ -1,18 +1,23 @@
 import type { MetadataRoute } from "next";
-import { categoryIsIndexable, categoryPages } from "./lib/categories";
+import { categoryDeals, categoryIsIndexable, categoryPages } from "./lib/categories";
 import { dealHref, dealIsIndexable, publishedDeals } from "./lib/deals";
-import { postHref, postIsIndexable, publishedPosts } from "./lib/posts";
+import { isProductSelection, postHref, postIsIndexable, publishedPosts } from "./lib/posts";
 import { indexableProducts, productHref } from "./lib/products";
 import { guides } from "./lib/guides";
 import { teslaLastModified, TESLA_SEO_UPDATED } from './lib/tesla-seo';
 
 const siteUrl = "https://chollosaldia.com";
-const latestPublication = Math.max(0, ...publishedDeals.map((deal) => Date.parse(deal.verifiedDate || "") || 0), ...publishedPosts.map((post) => Date.parse(post.publishedAt) || 0));
-const homepageLastModified = latestPublication ? new Date(latestPublication) : new Date("2026-08-11T00:00:00.000Z");
-function storeLastModified(store: string) {
-  const dates = publishedDeals.filter(deal => deal.store === store)
-    .map(deal => Date.parse(deal.verifiedDate || "")).filter(Number.isFinite);
+function latest(values: (string | undefined)[]) {
+  const now = Date.now();
+  const dates = values.map(value => Date.parse(value || "")).filter(time => time <= now);
   return dates.length ? new Date(Math.max(...dates)) : undefined;
+}
+
+const blogDates = publishedPosts.filter(post => isProductSelection(post) || post.id === "aliexpress-11-11-2026-cupones-ofertas")
+  .slice(0, 13).map(post => post.modifiedAt || post.publishedAt);
+const homepageLastModified = latest([...publishedDeals.map(deal => deal.verifiedDate), ...blogDates]);
+function storeLastModified(store: string) {
+  return latest(publishedDeals.filter(deal => deal.store === store).map(deal => deal.verifiedDate));
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -24,14 +29,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter(([slug]) => slug !== "miravia" || publishedDeals.some(deal => deal.store === "Miravia"))
       .map(([slug, store]) => ({ url: `${siteUrl}/ofertas/${slug}/`, lastModified: storeLastModified(store), changeFrequency: "daily" as const, priority: 0.8 })),
     ...Object.entries(guides).map(([slug, guide]) => ({ url: `${siteUrl}/guias/${slug}/`, lastModified: new Date(`${"updatedAt" in guide ? guide.updatedAt : "2026-08-25"}T00:00:00.000Z`), changeFrequency: "monthly" as const, priority: 0.72 })),
-    { url: `${siteUrl}/blog/`, lastModified: homepageLastModified, changeFrequency: "weekly", priority: 0.74 },
-    { url: `${siteUrl}/black-friday-2026/`, lastModified: homepageLastModified, changeFrequency: "daily", priority: 0.88 },
+    { url: `${siteUrl}/blog/`, lastModified: latest(blogDates), changeFrequency: "weekly", priority: 0.74 },
+    { url: `${siteUrl}/black-friday-2026/`, changeFrequency: "daily", priority: 0.88 },
     { url: `${siteUrl}/telegram/`, lastModified: new Date("2026-08-26T00:00:00.000Z"), changeFrequency: "weekly", priority: 0.82 },
     { url: `${siteUrl}/gta-vi-mas-barato-ps5/`, lastModified: new Date("2026-11-18T00:00:00+01:00"), changeFrequency: "daily", priority: 0.95 },
     { url: `${siteUrl}/como-verificamos-ofertas/`, lastModified: new Date("2026-08-12T00:00:00.000Z"), changeFrequency: "monthly", priority: 0.65 },
     ...Object.keys(categoryPages)
       .filter((category) => categoryIsIndexable(category, publishedDeals))
-      .map((category) => ({ url: `${siteUrl}/chollos/${category}/`, lastModified: homepageLastModified, changeFrequency: "daily" as const, priority: 0.75 })),
+      .map((category) => ({ url: `${siteUrl}/chollos/${category}/`, lastModified: latest(categoryDeals(category, publishedDeals).map(deal => deal.verifiedDate)), changeFrequency: "daily" as const, priority: 0.75 })),
     { url: `${siteUrl}/aviso-legal/`, lastModified: new Date("2026-08-11T00:00:00.000Z"), changeFrequency: "yearly", priority: 0.3 },
     { url: `${siteUrl}/privacidad/`, lastModified: new Date("2026-08-11T00:00:00.000Z"), changeFrequency: "yearly", priority: 0.3 },
     { url: `${siteUrl}/terminos/`, lastModified: new Date("2026-08-28T00:00:00.000Z"), changeFrequency: "yearly", priority: 0.3 },
@@ -42,13 +47,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPages,
     ...publishedDeals.filter((deal) => dealIsIndexable(deal.id)).map((deal) => ({
       url: `${siteUrl}${dealHref(deal.id)}`,
-      lastModified: deal.verifiedDate ? new Date(deal.verifiedDate) : homepageLastModified,
+      lastModified: latest([deal.verifiedDate]),
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
     ...indexableProducts.map((product) => ({
       url: `${siteUrl}${productHref(product)}`,
-      lastModified: product.bestOffer?.verifiedDate ? new Date(product.bestOffer.verifiedDate) : homepageLastModified,
+      lastModified: latest([product.bestOffer?.verifiedDate]),
       changeFrequency: "daily" as const,
       priority: 0.72,
     })),
