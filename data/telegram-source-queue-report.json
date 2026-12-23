@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-23T06:33:59.690Z",
+  "updatedAt": "2026-12-23T06:43:24.327Z",
   "summary": {
-    "pending": 2863,
+    "pending": 2865,
     "rejected": 522,
     "ignored": 263,
     "duplicate": 80,
@@ -9,6 +9,32 @@
     "needs_review": 20
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101422:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101422,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/una_ganga/101422",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-23T06:43:23.613Z",
+      "nextAttemptAt": "2026-12-23T07:03:24.327Z"
+    },
+    {
+      "id": "telegram-brickclones:24636:aliexpress:0",
+      "source": "telegram-brickclones",
+      "messageId": 24636,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/BrickClones/24636",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101421:amazon:0",
       "source": "telegram-una-ganga",
@@ -211,11 +237,11 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
       "sourceUrl": "https://t.me/una_ganga/101409",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-23T06:13:55.233Z",
-      "nextAttemptAt": "2026-12-23T06:33:55.979Z"
+      "lastCheckedAt": "2026-12-23T06:43:23.613Z",
+      "nextAttemptAt": "2026-12-23T07:03:24.327Z"
     },
     {
       "id": "telegram-paramanitas:5571:ignored",
@@ -1282,32 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": "2026-12-22T23:10:20.402Z"
-    },
-    {
-      "id": "telegram-ofertos:48172:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 48172,
-      "store": "Amazon",
-      "status": "published",
-      "attempts": 1,
-      "reason": "Publicada automáticamente en Telegram y la web",
-      "sourceUrl": "https://t.me/Ofertos/48172",
-      "resultUrl": "https://www.amazon.es/dp/B0H17ZSKRY?tag=chollos00a-21",
-      "lastCheckedAt": "2026-12-22T11:53:08.641Z",
-      "nextAttemptAt": "2026-12-22T12:16:38.462Z"
-    },
-    {
-      "id": "telegram-ofertos:48173:aliexpress:0",
-      "source": "telegram-ofertos",
-      "messageId": 48173,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
-      "sourceUrl": "https://t.me/Ofertos/48173",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": "2026-12-22T23:53:04.778Z"
     }
   ]
 }
