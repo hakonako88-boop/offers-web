@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-24T16:03:00.348Z",
+  "updatedAt": "2026-12-24T16:05:21.524Z",
   "summary": {
-    "pending": 2875,
+    "pending": 2874,
     "ignored": 313,
-    "rejected": 450,
-    "published": 125,
+    "rejected": 449,
+    "published": 126,
     "duplicate": 74,
-    "needs_review": 39
+    "needs_review": 40
   },
   "recent": [
     {
@@ -54,12 +54,12 @@
       "messageId": 101500,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/101500",
       "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-24T16:05:20.764Z",
+      "nextAttemptAt": "2026-12-24T16:25:21.524Z"
     },
     {
       "id": "telegram-una-ganga:101499:amazon:0",
@@ -339,13 +339,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101491,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/101491",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-24T15:43:25.804Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-24T16:05:20.764Z",
+      "nextAttemptAt": "2026-12-24T16:25:21.524Z"
     },
     {
       "id": "telegram-una-ganga:101490:amazon:0",
@@ -378,9 +378,9 @@
       "source": "telegram-ofertos",
       "messageId": 48275,
       "store": "Amazon",
-      "status": "pending",
+      "status": "needs_review",
       "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Sin ahorro suficiente o fuera de la selección editorial automática",
       "sourceUrl": "https://t.me/Ofertos/48275",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -560,11 +560,11 @@
       "source": "telegram-ofertos",
       "messageId": 48267,
       "store": "Amazon",
-      "status": "pending",
+      "status": "published",
       "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Publicada automáticamente en Telegram y la web",
       "sourceUrl": "https://t.me/Ofertos/48267",
-      "resultUrl": "",
+      "resultUrl": "https://www.amazon.es/dp/B0HGD4FP1M?tag=chollos00a-21",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
     },
