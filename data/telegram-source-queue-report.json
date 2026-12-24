@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24T03:53:27.318Z",
+  "updatedAt": "2026-12-24T04:03:24.091Z",
   "summary": {
-    "pending": 2856,
+    "pending": 2857,
     "rejected": 466,
     "published": 122,
     "duplicate": 79,
@@ -9,6 +9,19 @@
     "needs_review": 38
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101468:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101468,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/una_ganga/101468",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101467:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -54,12 +67,12 @@
       "messageId": 101464,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/una_ganga/101464",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-24T03:12:52.189Z",
-      "nextAttemptAt": "2026-12-24T03:52:52.903Z"
+      "lastCheckedAt": "2026-12-24T04:03:23.556Z",
+      "nextAttemptAt": "2026-12-24T05:23:24.091Z"
     },
     {
       "id": "telegram-una-ganga:101463:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": "2026-12-23T23:53:25.959Z"
-    },
-    {
-      "id": "telegram-ofertos:48213:miravia:1",
-      "source": "telegram-ofertos",
-      "messageId": 48213,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/Ofertos/48213",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-23T16:10:06.586Z",
-      "nextAttemptAt": ""
     }
   ]
 }
