@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-25T19:42:19.771Z",
+  "updatedAt": "2026-12-25T19:54:38.062Z",
   "summary": {
-    "pending": 2886,
+    "pending": 2887,
     "rejected": 444,
     "published": 125,
     "ignored": 319,
@@ -9,6 +9,19 @@
     "needs_review": 44
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101586:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101586,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/una_ganga/101586",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-25T19:45:43.790Z",
+      "nextAttemptAt": "2026-12-25T20:14:38.062Z"
+    },
     {
       "id": "telegram-una-ganga:101585:amazon:0",
       "source": "telegram-una-ganga",
@@ -158,12 +171,12 @@
       "messageId": 101574,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/101574",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-25T19:21:57.869Z",
-      "nextAttemptAt": "2026-12-25T19:43:55.360Z"
+      "lastCheckedAt": "2026-12-25T19:45:43.790Z",
+      "nextAttemptAt": "2026-12-25T20:34:38.062Z"
     },
     {
       "id": "telegram-una-ganga:101573:amazon:0",
@@ -185,7 +198,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/101571",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-25T19:07:47.288Z",
@@ -266,7 +279,7 @@
       "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101568",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-25T19:27:05.267Z",
+      "lastCheckedAt": "2026-12-25T19:45:43.790Z",
       "nextAttemptAt": ""
     },
     {
@@ -536,11 +549,11 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/6)",
+      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
       "sourceUrl": "https://t.me/BrickClones/24658",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-25T18:43:40.353Z",
-      "nextAttemptAt": "2026-12-25T19:31:53.381Z"
+      "nextAttemptAt": "2026-12-25T21:14:38.062Z"
     },
     {
       "id": "telegram-brickclones:24657:aliexpress:0",
@@ -549,11 +562,11 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/6)",
+      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
       "sourceUrl": "https://t.me/BrickClones/24657",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-25T19:23:30.075Z",
-      "nextAttemptAt": "2026-12-25T19:43:55.360Z"
+      "nextAttemptAt": "2026-12-25T21:14:38.062Z"
     },
     {
       "id": "telegram-brickclones:24656:aliexpress:0",
@@ -562,7 +575,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/6)",
+      "reason": "Producto localizado; pendiente de selección y nueva comprobación del precio",
       "sourceUrl": "https://t.me/BrickClones/24656",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-25T18:46:15.634Z",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-25T05:04:13.916Z",
       "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:101524:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101524,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
-      "sourceUrl": "https://t.me/una_ganga/101524",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": "2026-12-25T19:58:18.044Z"
     }
   ]
 }
