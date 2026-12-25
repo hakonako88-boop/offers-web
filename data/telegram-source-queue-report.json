@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-25T05:04:14.755Z",
+  "updatedAt": "2026-12-25T05:13:27.601Z",
   "summary": {
-    "pending": 2902,
-    "ignored": 320,
-    "rejected": 447,
+    "pending": 2901,
+    "ignored": 321,
+    "rejected": 448,
     "published": 121,
     "duplicate": 72,
     "needs_review": 40
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101542:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101542,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/una_ganga/101542",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101541:miravia:0",
       "source": "telegram-una-ganga",
@@ -209,13 +222,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101526,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101526",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-25T03:43:43.162Z",
-      "nextAttemptAt": "2026-12-25T05:03:43.908Z"
+      "lastCheckedAt": "2026-12-25T05:13:26.754Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101525:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:48272:aliexpress:0",
-      "source": "telegram-ofertos",
-      "messageId": 48272,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
-      "sourceUrl": "https://t.me/Ofertos/48272",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": "2026-12-24T22:24:55.609Z"
     }
   ]
 }
