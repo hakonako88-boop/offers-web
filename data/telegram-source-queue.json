@@ -77255,14 +77255,16 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/D4TK1tfiEFniMwwgaR4_hQpLiTTXQ1SjCa86lG4y-YX9IpX-WyBAMEOo3fUUyGTcDybg6CVf3hBYDhDM1hRGe74DfbO3gbZg7s6bGuX-FFDQvtMC-9oW04LHpllMUs35XDapost4scrYgOsMxdWYF7xqfcQxy-kIcCywiImjiUqMLA82n3nRIyphyrHx-eLdvH7qkQMPMVEmiTeJgTHf9qgrLqhYtbhR2D_boFONTqjrjQBg5BU_y7jKyYL8YKCovzBXAIqLR7Oz-1Vf4xAp-aGA4KEgQiU-hUfSctLPeRhM8TrB-kqZgF1Cqcqp2VSKeydP9LsgJjvSjRkmtl3CMQ.jpg",
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/48IiUEx",
-      "status": "rejected",
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 4,
+      "attempts": 1,
       "createdAt": "2026-12-25T10:51:10.317Z",
-      "updatedAt": "2026-12-25T13:48:00.747Z",
-      "lastCountedDiagnosticAt": "2026-12-25T13:47:59.996Z"
+      "updatedAt": "2026-12-25T13:50:31.706Z",
+      "lastCountedDiagnosticAt": "2026-12-25T13:50:30.833Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "nextAttemptAt": "2026-12-25T14:10:31.706Z"
     },
     {
       "id": "telegram-paramanitas:5594:amazon:0",
@@ -77843,7 +77845,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-25T13:43:52.511Z",
-      "updatedAt": "2026-12-25T13:48:00.747Z"
+      "updatedAt": "2026-12-25T13:50:31.706Z"
     },
     {
       "id": "telegram-una-ganga:101567:amazon:0",
@@ -77876,12 +77878,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/49AjIf9",
       "status": "pending",
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-25T13:43:52.511Z",
-      "updatedAt": "2026-12-25T13:43:52.511Z"
+      "updatedAt": "2026-12-25T13:50:31.706Z",
+      "lastCountedDiagnosticAt": "2026-12-25T13:50:30.833Z",
+      "nextAttemptAt": "2026-12-25T14:10:31.706Z"
     }
   ]
 }
