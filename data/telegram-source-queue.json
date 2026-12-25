@@ -72152,10 +72152,10 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-23T09:16:01.663Z",
-      "updatedAt": "2026-12-24T20:53:19.544Z",
-      "lastLookupAt": "2026-12-24T20:37:54.812Z",
-      "checkCount": 9,
-      "nextAttemptAt": "2026-12-24T22:13:19.544Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 10,
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-una-ganga:101427:amazon:0",
@@ -72344,7 +72344,7 @@
       "store": "Amazon",
       "merchantUrl": "https://link.amazon/B08nIO9jH",
       "status": "pending",
-      "reason": "Producto localizado; pendiente de selección para publicar",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 0,
@@ -72826,10 +72826,10 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-23T19:07:43.181Z",
-      "updatedAt": "2026-12-24T20:36:14.979Z",
-      "lastLookupAt": "2026-12-24T20:18:05.266Z",
-      "checkCount": 5,
-      "nextAttemptAt": "2026-12-24T21:56:14.979Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 6,
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-ofertos:48233:amazon:0",
@@ -73057,10 +73057,10 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-23T19:07:43.974Z",
-      "updatedAt": "2026-12-24T20:36:14.979Z",
-      "lastLookupAt": "2026-12-24T20:18:05.266Z",
-      "checkCount": 5,
-      "nextAttemptAt": "2026-12-24T21:56:14.979Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 6,
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-una-ganga:101437:miravia:0",
@@ -73096,7 +73096,7 @@
       "store": "Amazon",
       "merchantUrl": "https://link.amazon/B04EdpEdc",
       "status": "pending",
-      "reason": "Producto localizado; pendiente de selección para publicar",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 0,
@@ -73159,18 +73159,17 @@
       "sourceImageUrl": "",
       "store": "AliExpress",
       "merchantUrl": "https://chz.to/umbwa",
-      "status": "pending",
-      "reason": "Pendiente de reintento (5/6)",
+      "status": "rejected",
+      "reason": "AliExpress no permitió completar identidad API, id, título, foto, enlace afiliado",
       "sourceWeight": 22,
       "priority": false,
-      "attempts": 5,
+      "attempts": 6,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-23T19:07:44.701Z",
-      "updatedAt": "2026-12-24T20:36:14.979Z",
-      "lastLookupAt": "2026-12-24T20:18:05.266Z",
-      "checkCount": 5,
-      "lastCountedDiagnosticAt": "2026-12-24T20:33:34.936Z",
-      "nextAttemptAt": "2026-12-25T00:36:14.979Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 6,
+      "lastCountedDiagnosticAt": "2026-12-25T08:27:26.075Z"
     },
     {
       "id": "telegram-paramanitas:5575:amazon:0",
@@ -73539,14 +73538,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0FXMTMGS8?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (2/3)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 1,
+      "attempts": 2,
       "createdAt": "2026-12-23T21:01:39.488Z",
-      "updatedAt": "2026-12-24T07:56:58.930Z",
-      "lastCountedDiagnosticAt": "2026-12-24T07:56:51.985Z",
-      "nextAttemptAt": "2026-12-24T08:16:58.930Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:21.857Z",
+      "nextAttemptAt": "2026-12-25T09:07:41.159Z"
     },
     {
       "id": "telegram-paramanitas:5579:amazon:9",
@@ -73560,14 +73559,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0D1VN2VB7/?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (2/3)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 1,
+      "attempts": 2,
       "createdAt": "2026-12-23T21:01:39.488Z",
-      "updatedAt": "2026-12-24T07:56:58.930Z",
-      "lastCountedDiagnosticAt": "2026-12-24T07:56:53.968Z",
-      "nextAttemptAt": "2026-12-24T08:16:58.930Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:33.706Z",
+      "nextAttemptAt": "2026-12-25T09:07:41.159Z"
     },
     {
       "id": "telegram-paramanitas:5579:amazon:10",
@@ -73581,14 +73580,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0049T8AZK?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (2/3)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 1,
+      "attempts": 2,
       "createdAt": "2026-12-23T21:01:39.488Z",
-      "updatedAt": "2026-12-24T07:56:58.930Z",
-      "lastCountedDiagnosticAt": "2026-12-24T07:56:57.968Z",
-      "nextAttemptAt": "2026-12-24T08:16:58.930Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:41.879Z",
+      "nextAttemptAt": "2026-12-25T09:07:41.159Z"
     },
     {
       "id": "telegram-paramanitas:5579:amazon:11",
@@ -73602,14 +73601,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0H5S3NJ2R/?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (2/3)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 1,
+      "attempts": 2,
       "createdAt": "2026-12-23T21:01:39.488Z",
-      "updatedAt": "2026-12-24T07:59:34.389Z",
-      "lastCountedDiagnosticAt": "2026-12-24T07:58:56.747Z",
-      "nextAttemptAt": "2026-12-24T08:19:34.389Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:50.551Z",
+      "nextAttemptAt": "2026-12-25T09:07:41.159Z"
     },
     {
       "id": "telegram-paramanitas:5579:amazon:12",
@@ -73861,10 +73860,10 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-23T23:28:35.243Z",
-      "updatedAt": "2026-12-24T20:16:20.115Z",
-      "lastLookupAt": "2026-12-24T19:57:11.045Z",
-      "checkCount": 3,
-      "nextAttemptAt": "2026-12-24T21:36:20.115Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 4,
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-una-ganga:101454:amazon:0",
@@ -73921,17 +73920,17 @@
       "store": "AliExpress",
       "merchantUrl": "https://chz.to/z53gd",
       "status": "pending",
-      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
+      "reason": "Pendiente de reintento (2/6)",
       "sourceWeight": 22,
       "priority": false,
-      "attempts": 1,
+      "attempts": 2,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-23T23:48:15.426Z",
-      "updatedAt": "2026-12-24T20:16:20.115Z",
-      "lastLookupAt": "2026-12-24T19:57:11.045Z",
-      "checkCount": 3,
-      "lastCountedDiagnosticAt": "2026-12-24T09:16:27.637Z",
-      "nextAttemptAt": "2026-12-24T21:36:20.115Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 4,
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:59.814Z",
+      "nextAttemptAt": "2026-12-25T09:07:41.159Z"
     },
     {
       "id": "telegram-una-ganga:101456:aliexpress:0",
@@ -73951,10 +73950,10 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-24T00:03:56.039Z",
-      "updatedAt": "2026-12-24T20:16:20.115Z",
-      "lastLookupAt": "2026-12-24T19:57:11.045Z",
-      "checkCount": 3,
-      "nextAttemptAt": "2026-12-24T21:36:20.115Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 4,
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-una-ganga:101457:amazon:0",
@@ -75088,10 +75087,10 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-24T09:26:14.309Z",
-      "updatedAt": "2026-12-24T20:16:20.115Z",
-      "lastLookupAt": "2026-12-24T19:57:11.045Z",
-      "checkCount": 3,
-      "nextAttemptAt": "2026-12-24T21:36:20.115Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 4,
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-ofertos:48259:amazon:0",
@@ -75194,10 +75193,10 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-24T09:26:14.968Z",
-      "updatedAt": "2026-12-24T20:16:20.115Z",
-      "lastLookupAt": "2026-12-24T19:57:11.045Z",
-      "checkCount": 3,
-      "nextAttemptAt": "2026-12-24T21:36:20.115Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 4,
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-una-ganga:101484:amazon:0",
@@ -75389,10 +75388,10 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-24T10:12:22.941Z",
-      "updatedAt": "2026-12-24T20:36:14.979Z",
-      "lastLookupAt": "2026-12-24T20:18:05.266Z",
-      "checkCount": 3,
-      "nextAttemptAt": "2026-12-24T21:56:14.979Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 4,
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-ofertos:48272:aliexpress:0",
@@ -75558,10 +75557,10 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-24T11:43:34.418Z",
-      "updatedAt": "2026-12-24T20:16:20.115Z",
-      "lastLookupAt": "2026-12-24T19:57:11.045Z",
-      "checkCount": 2,
-      "nextAttemptAt": "2026-12-24T21:36:20.115Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 3,
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-una-ganga:101490:amazon:0",
@@ -75624,10 +75623,10 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-24T12:01:44.758Z",
-      "updatedAt": "2026-12-24T20:16:20.115Z",
-      "lastLookupAt": "2026-12-24T19:57:11.045Z",
-      "checkCount": 2,
-      "nextAttemptAt": "2026-12-24T21:36:20.115Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 3,
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-una-ganga:101493:amazon:0",
@@ -75662,7 +75661,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B093C9B1HK?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 16,
       "priority": false,
       "attempts": 0,
@@ -75803,9 +75802,9 @@
       "attempts": 1,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-24T13:43:07.862Z",
-      "updatedAt": "2026-12-25T08:23:37.820Z",
-      "lastLookupAt": "2026-12-25T08:12:53.518Z",
-      "checkCount": 4,
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 5,
       "lastCountedDiagnosticAt": "2026-12-24T20:43:18.387Z",
       "nextAttemptAt": "2026-12-24T21:13:19.544Z"
     },
@@ -75923,11 +75922,11 @@
       "attempts": 1,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-24T13:43:07.862Z",
-      "updatedAt": "2026-12-25T07:04:40.319Z",
-      "lastLookupAt": "2026-12-25T07:02:47.704Z",
-      "checkCount": 4,
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 5,
       "lastCountedDiagnosticAt": "2026-12-24T20:45:45.283Z",
-      "nextAttemptAt": "2026-12-25T08:24:40.319Z"
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-brickclones:24650:aliexpress:0",
@@ -75947,11 +75946,11 @@
       "attempts": 1,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-24T13:43:07.862Z",
-      "updatedAt": "2026-12-25T07:04:40.319Z",
-      "lastLookupAt": "2026-12-25T07:02:47.704Z",
-      "checkCount": 3,
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 4,
       "lastCountedDiagnosticAt": "2026-12-24T17:54:07.353Z",
-      "nextAttemptAt": "2026-12-25T08:24:40.319Z"
+      "nextAttemptAt": "2026-12-25T09:47:41.159Z"
     },
     {
       "id": "telegram-brickclones:24651:aliexpress:0",
@@ -75965,17 +75964,17 @@
       "store": "AliExpress",
       "merchantUrl": "https://s.click.aliexpress.com/e/_c4XOoJDu",
       "status": "pending",
-      "reason": "Pendiente de reintento (3/6)",
+      "reason": "Pendiente de reintento (4/6)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 3,
+      "attempts": 4,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-24T13:43:07.862Z",
-      "updatedAt": "2026-12-25T07:04:40.319Z",
-      "lastLookupAt": "2026-12-25T07:02:47.704Z",
-      "checkCount": 3,
-      "lastCountedDiagnosticAt": "2026-12-25T07:03:13.458Z",
-      "nextAttemptAt": "2026-12-25T08:24:40.319Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastLookupAt": "2026-12-25T08:26:09.749Z",
+      "checkCount": 4,
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:23.227Z",
+      "nextAttemptAt": "2026-12-25T11:07:41.159Z"
     },
     {
       "id": "telegram-una-ganga:101496:amazon:0",
@@ -76377,12 +76376,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B083SVTBNW?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-24T17:41:44.699Z",
-      "updatedAt": "2026-12-24T17:41:44.699Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:48.656Z",
+      "nextAttemptAt": "2026-12-25T08:47:41.159Z"
     },
     {
       "id": "telegram-ofertos:48276:amazon:0",
@@ -76745,12 +76746,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B08PZBGP1K?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-24T21:05:39.927Z",
-      "updatedAt": "2026-12-24T21:05:39.927Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:46.071Z",
+      "nextAttemptAt": "2026-12-25T08:47:41.159Z"
     },
     {
       "id": "telegram-paramanitas:5589:amazon:0",
@@ -76974,12 +76977,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0F9X7H8W6?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-24T21:05:39.927Z",
-      "updatedAt": "2026-12-24T21:05:39.927Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:31.818Z",
+      "nextAttemptAt": "2026-12-25T08:47:41.159Z"
     },
     {
       "id": "telegram-paramanitas:5589:amazon:11",
@@ -76993,12 +76998,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0FHKLTSS6/?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-24T21:05:39.927Z",
-      "updatedAt": "2026-12-24T21:05:39.927Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:35.891Z",
+      "nextAttemptAt": "2026-12-25T08:47:41.159Z"
     },
     {
       "id": "telegram-paramanitas:5589:amazon:12",
@@ -77012,12 +77019,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/gp/product/B00UYJEBJS?smid=A1AT7YVPFBWXBL&amp;#038;th=1&amp;%23038;tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-24T21:05:39.927Z",
-      "updatedAt": "2026-12-24T21:05:39.927Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:38.072Z",
+      "nextAttemptAt": "2026-12-25T08:47:41.159Z"
     },
     {
       "id": "telegram-paramanitas:5589:amazon:13",
@@ -77031,12 +77040,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0CX8MQF7R?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-24T21:05:39.927Z",
-      "updatedAt": "2026-12-24T21:05:39.927Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:39.966Z",
+      "nextAttemptAt": "2026-12-25T08:47:41.159Z"
     },
     {
       "id": "telegram-paramanitas:5589:amazon:14",
@@ -77050,12 +77061,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0CFY6YN98?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
       "sourceWeight": 16,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-24T21:05:39.927Z",
-      "updatedAt": "2026-12-24T21:05:39.927Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:43.758Z",
+      "nextAttemptAt": "2026-12-25T08:47:41.159Z"
     },
     {
       "id": "telegram-paramanitas:5590:ignored",
@@ -77414,16 +77427,15 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/PwFBQ54W7vkhaUVnuaSdRvnuAXoAUeD0vKpEA7Ofgjt7ndEdE6vD6xqRt_Epg8mK7R6OiIUcII-On0xN01joQ96WsIj_5PlT-vhpEpwi6McBMYlBxOABcl8t-sQNO2FAa4SU02qkqpdm8VENWVx-Q1LaZCMhWNq-2mHTwqVXY_ZfsrCuGk6FBm17PVOsoS2oulMcAXVJ0vZBNp6IEoAUcdVatFRjmInootzkz6xd4jNRjQopGp9XKqaUZ8l3z4DAaiVTB3yphXBpq_BhfxtGRILcA4CHOB5OFkp5ylidyHW-cGpz0DNxJxA_QdfrIBCPhrK51J_p26He6s72pZ_xZQ.jpg",
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/3W5j4mH",
-      "status": "pending",
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 3,
+      "attempts": 4,
       "createdAt": "2026-12-25T02:41:10.968Z",
-      "updatedAt": "2026-12-25T07:04:40.319Z",
-      "lastCountedDiagnosticAt": "2026-12-25T07:03:12.488Z",
-      "retryPolicyVersion": "exact-official-page-v1",
-      "nextAttemptAt": "2026-12-25T08:24:40.319Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:39.220Z",
+      "retryPolicyVersion": "exact-official-page-v1"
     },
     {
       "id": "telegram-una-ganga:101536:aliexpress:0",
@@ -77608,15 +77620,14 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/g8GZ0w-_RMpivVpA1H5VTBfXJom78APWQgi2s2cr_Z_iTPIqZ6J3PrZVKywoVWTE1rA-zXUl7u0zVW9ubn9_Saje0To0fJEoyCcpYy-8UDhOJYQD5eLF1aO7bNkrE5HI6p2R7I_kykVu132SD60jOSAbNp2uGRnJohX3e1Py3S65lM5zduTkBPBnFcBqDa0Fnd-A6SC6QInulGv1Vcn1IqCR1p9XFKc53G-5StA1iIdKWK-3PhEnDe2adYpqNz8R5Zd0kA8K4nXxT3zo2ACLuypvLChVzlXdBNqSUZh7qTH-t0sUi5a1BejTW6bGb6jkC0wUPbPNTg38ilLxjIKInA.jpg",
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4AYUW49",
-      "status": "pending",
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 3,
+      "attempts": 4,
       "createdAt": "2026-12-25T05:41:14.844Z",
-      "updatedAt": "2026-12-25T07:04:40.319Z",
-      "lastCountedDiagnosticAt": "2026-12-25T07:03:12.488Z",
-      "nextAttemptAt": "2026-12-25T08:24:40.319Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:39.220Z"
     },
     {
       "id": "telegram-una-ganga:101545:aliexpress:0",
@@ -77899,7 +77910,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B097C9DR12?&amp;tag=ofertos03-21",
       "status": "pending",
-      "reason": "",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
@@ -77918,7 +77929,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0F2WB3YDR?linkCode=ml1&amp;linkId=b68781e641e55950fbc58eb24e46f4f7&amp;gaOptInStatus=true&amp;btn_type=ss&amp;btn_ref=srctok-4b32b80c122e4242&amp;tag=ofertos03-21",
       "status": "pending",
-      "reason": "",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
@@ -77937,12 +77948,14 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0HHMVJY3Y?linkCode=ml1&amp;linkId=3612e26bdeb23d7b5483a523b07fb57b&amp;gaOptInStatus=true&amp;btn_type=ss&amp;btn_ref=srctok-0dc35195de4e8bb8&amp;tag=ofertos03-21",
       "status": "pending",
-      "reason": "",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
       "sourceWeight": 40,
       "priority": true,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-25T08:24:33.292Z",
-      "updatedAt": "2026-12-25T08:24:33.292Z"
+      "updatedAt": "2026-12-25T08:27:41.159Z",
+      "lastCountedDiagnosticAt": "2026-12-25T08:26:14.960Z",
+      "nextAttemptAt": "2026-12-25T08:47:41.159Z"
     },
     {
       "id": "telegram-una-ganga:101552:amazon:0",
@@ -77956,7 +77969,7 @@
       "store": "Amazon",
       "merchantUrl": "https://link.amazon/B0g84i5l1",
       "status": "pending",
-      "reason": "",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 0,
@@ -77975,7 +77988,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0DGLN5J2H?tag=vamoalcine-21",
       "status": "pending",
-      "reason": "",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 16,
       "priority": false,
       "attempts": 0,
