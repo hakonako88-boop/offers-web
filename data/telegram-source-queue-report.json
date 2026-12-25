@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-25T16:15:54.280Z",
+  "updatedAt": "2026-12-25T16:19:05.156Z",
   "summary": {
-    "pending": 2900,
-    "rejected": 445,
+    "pending": 2897,
+    "rejected": 446,
     "ignored": 319,
     "duplicate": 72,
-    "published": 124,
-    "needs_review": 42
+    "published": 125,
+    "needs_review": 43
   },
   "recent": [
     {
@@ -131,13 +131,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101565,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101565",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-25T14:37:02.934Z",
-      "nextAttemptAt": "2026-12-25T16:11:50.146Z"
+      "lastCheckedAt": "2026-12-25T16:19:04.253Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-tiesometro:8381:aliexpress:0",
@@ -495,9 +495,9 @@
       "source": "telegram-ofertos",
       "messageId": 48291,
       "store": "Amazon",
-      "status": "pending",
+      "status": "needs_review",
       "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Sin ahorro suficiente o fuera de la selección editorial automática",
       "sourceUrl": "https://t.me/Ofertos/48291",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-25T10:55:33.559Z",
@@ -508,11 +508,11 @@
       "source": "telegram-ofertos",
       "messageId": 48289,
       "store": "Amazon",
-      "status": "pending",
+      "status": "published",
       "attempts": 0,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Publicada automáticamente en Telegram y la web",
       "sourceUrl": "https://t.me/Ofertos/48289",
-      "resultUrl": "",
+      "resultUrl": "https://www.amazon.es/dp/B0DZCNPFY9?tag=chollos00a-21",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
     },
