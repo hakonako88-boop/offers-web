@@ -376,7 +376,8 @@
   },
   "monitor": {
     "alert": "idle:9762",
-    "daily": "daily:2026-12-25"
+    "daily": "daily:2026-12-25",
+    "issues": "catálogo AliExpress"
   },
   "directory": {
     "id": 9545,
@@ -519,12 +520,15 @@
       "apiCents": 4639
     },
     "telegram-brickclones:24668:aliexpress:0": {
-      "time": 1798305698155,
-      "status": "api-error",
-      "reasons": [],
+      "time": 1798312273471,
+      "status": "review",
+      "reasons": [
+        "price-mismatch"
+      ],
       "mediaV2": true,
       "catalogV3": true,
-      "sourceCents": 3319
+      "sourceCents": 3319,
+      "apiCents": 4539
     },
     "telegram-brickclones:24667:aliexpress:0": {
       "time": 1798308072747,
@@ -646,11 +650,10 @@
     }
   },
   "catalogSearch": {
-    "index": 2,
-    "time": 1798308077866,
-    "store": "Amazon",
-    "status": "empty",
-    "results": 1
+    "index": 3,
+    "time": 1798312276165,
+    "store": "AliExpress",
+    "status": "unavailable"
   },
   "uncertain": {},
   "amazonSample": {
