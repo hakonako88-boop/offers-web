@@ -484,6 +484,11 @@
       "id": "telegram-ofertos:48222:amazon:0",
       "seenAt": "2026-12-25T16:55:25.565Z",
       "disposition": "published"
+    },
+    {
+      "id": "telegram-ofertos:48300:amazon:0",
+      "seenAt": "2026-12-26T09:26:35.608Z",
+      "disposition": "duplicate"
     }
   ],
   "retryAfter": {
@@ -600,15 +605,18 @@
     "telegram-paramanitas:5589:amazon:14": "2026-12-26T12:32:53.144Z",
     "telegram-paramanitas:5588:amazon:0": "2026-12-26T12:32:53.144Z",
     "telegram-paramanitas:5587:amazon:0": "2026-12-26T12:32:53.144Z",
-    "chollometro-subiendo:https://www.chollometro.com/ofertas/essence-the-slim-stick-de-larga-duracion-cuidado-expresion-del-resultado-color-intenso-mate-17g-2130822?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=essence-the-slim-stick-de-larga-duracion-cuidado-expresion-del-resultado-color-intenso-mate-17g-2130822": "2026-12-26T12:57:44.515Z"
+    "chollometro-subiendo:https://www.chollometro.com/ofertas/essence-the-slim-stick-de-larga-duracion-cuidado-expresion-del-resultado-color-intenso-mate-17g-2130822?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=essence-the-slim-stick-de-larga-duracion-cuidado-expresion-del-resultado-color-intenso-mate-17g-2130822": "2026-12-26T12:57:44.515Z",
+    "chollometro-subiendo:https://www.chollometro.com/ofertas/my-time-at-sandrock-collectors-edition-ps5-2131090?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=my-time-at-sandrock-collectors-edition-ps5-2131090": "2026-12-26T13:26:48.870Z",
+    "telegram-una-ganga:101627:amazon:0": "2026-12-26T13:26:48.870Z",
+    "telegram-paramanitas:5602:amazon:0": "2026-12-26T13:26:48.870Z"
   },
-  "lastCheckedAt": "2026-12-26T09:22:31.751Z",
+  "lastCheckedAt": "2026-12-26T09:26:35.608Z",
   "micholloLastCheckedAt": "2026-12-26T06:02:47.421Z",
   "sourceHealth": [
     {
       "source": "telegram-source-queue",
       "status": "ok",
-      "found": 101
+      "found": 105
     },
     {
       "source": "chollometro-subiendo",
@@ -625,5 +633,21 @@
       "found": 100
     }
   ],
-  "queueChecks": {}
+  "queueChecks": {
+    "telegram-ofertos:48300:amazon:0": {
+      "checkedAt": "2026-12-26T09:26:39.960Z",
+      "status": "candidate",
+      "reason": "Ningún resultado superó la verificación de producto y oferta"
+    },
+    "telegram-una-ganga:101627:amazon:0": {
+      "checkedAt": "2026-12-26T09:26:44.472Z",
+      "status": "candidate",
+      "reason": "Ningún resultado superó la verificación de producto y oferta"
+    },
+    "telegram-paramanitas:5602:amazon:0": {
+      "checkedAt": "2026-12-26T09:26:46.678Z",
+      "status": "unmatched",
+      "reason": "Ningún resultado superó la verificación de producto y oferta"
+    }
+  }
 }
