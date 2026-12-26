@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-26T04:13:09.294Z",
+  "updatedAt": "2026-12-26T04:23:07.337Z",
   "summary": {
     "pending": 2915,
     "published": 119,
     "ignored": 322,
-    "rejected": 447,
+    "rejected": 448,
     "duplicate": 68,
     "needs_review": 44
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101612:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101612,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101612",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101611:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -105,13 +118,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101604,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101604",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-26T02:53:09.480Z",
-      "nextAttemptAt": "2026-12-26T04:13:10.704Z"
+      "lastCheckedAt": "2026-12-26T04:23:06.685Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101603:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-25T21:47:45.142Z",
       "nextAttemptAt": "2026-12-25T22:40:22.683Z"
-    },
-    {
-      "id": "telegram-ofertos:48292:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 48292,
-      "store": "Amazon",
-      "status": "published",
-      "attempts": 0,
-      "reason": "Publicada automáticamente en Telegram y la web",
-      "sourceUrl": "https://t.me/Ofertos/48292",
-      "resultUrl": "https://www.amazon.es/dp/B0FBX8SN35?tag=chollos00a-21",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
