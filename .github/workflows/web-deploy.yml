@@ -96,6 +96,9 @@ jobs:
       - name: Comprobar tarjetas, contenido y navegación
         if: steps.source.outputs.needed == 'true'
         run: npm run test:storefront
+      - name: Verificar fechas del mapa y páginas SEO
+        if: steps.source.outputs.needed == 'true' && vars.CHECK_SEO_SITEMAP != 'false'
+        run: node --test tests/sitemap-freshness.test.mjs tests/seo-tesla-upgrade.test.mjs tests/tesla-blog-seo.test.mjs
       - name: Compilar y exportar la web pública
         if: steps.source.outputs.needed == 'true'
         env:
