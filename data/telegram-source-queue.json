@@ -77854,9 +77854,10 @@
       "priority": false,
       "attempts": 4,
       "createdAt": "2026-12-25T22:41:22.556Z",
-      "updatedAt": "2026-12-26T04:33:07.170Z",
-      "lastCountedDiagnosticAt": "2026-12-26T04:33:06.420Z",
-      "retryPolicyVersion": "exact-official-page-v1"
+      "updatedAt": "2026-12-26T04:43:10.417Z",
+      "lastCountedDiagnosticAt": "2026-12-26T04:43:09.804Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "miraviaSelectionRetry": true
     },
     {
       "id": "telegram-una-ganga:101595:miravia:0",
@@ -77875,9 +77876,10 @@
       "priority": false,
       "attempts": 4,
       "createdAt": "2026-12-25T22:41:22.556Z",
-      "updatedAt": "2026-12-26T04:33:07.170Z",
-      "lastCountedDiagnosticAt": "2026-12-26T04:33:06.420Z",
-      "retryPolicyVersion": "exact-official-page-v1"
+      "updatedAt": "2026-12-26T04:43:10.417Z",
+      "lastCountedDiagnosticAt": "2026-12-26T04:43:09.804Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "miraviaSelectionRetry": true
     },
     {
       "id": "telegram-una-ganga:101596:aliexpress:0",
@@ -77897,7 +77899,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-25T23:27:28.383Z",
-      "updatedAt": "2026-12-26T04:33:07.170Z"
+      "updatedAt": "2026-12-26T04:43:10.417Z"
     },
     {
       "id": "telegram-una-ganga:101597:amazon:0",
@@ -77958,7 +77960,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-25T23:51:06.360Z",
-      "updatedAt": "2026-12-26T04:33:07.170Z"
+      "updatedAt": "2026-12-26T04:43:10.417Z"
     },
     {
       "id": "telegram-una-ganga:101599:aliexpress:0",
@@ -77978,7 +77980,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T00:11:06.258Z",
-      "updatedAt": "2026-12-26T04:33:07.170Z"
+      "updatedAt": "2026-12-26T04:43:10.417Z"
     },
     {
       "id": "telegram-una-ganga:101600:amazon:0",
@@ -78011,7 +78013,7 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4fCK5Ex",
       "status": "pending",
-      "reason": "Pendiente de reintento (2/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 2,
@@ -78039,7 +78041,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T01:11:05.141Z",
-      "updatedAt": "2026-12-26T04:33:07.170Z"
+      "updatedAt": "2026-12-26T04:43:10.417Z"
     },
     {
       "id": "telegram-una-ganga:101603:amazon:0",
@@ -78100,7 +78102,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T02:01:50.288Z",
-      "updatedAt": "2026-12-26T04:33:07.170Z"
+      "updatedAt": "2026-12-26T04:43:10.417Z"
     },
     {
       "id": "telegram-una-ganga:101606:amazon:0",
@@ -78160,7 +78162,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T03:21:06.413Z",
-      "updatedAt": "2026-12-26T04:33:07.170Z"
+      "updatedAt": "2026-12-26T04:43:10.417Z"
     },
     {
       "id": "telegram-una-ganga:101609:amazon:0",
@@ -78220,7 +78222,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T04:11:05.768Z",
-      "updatedAt": "2026-12-26T04:33:07.170Z"
+      "updatedAt": "2026-12-26T04:43:10.417Z"
     },
     {
       "id": "telegram-una-ganga:101612:amazon:0",
@@ -78253,12 +78255,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/3W6DwmX",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-26T04:41:14.499Z",
-      "updatedAt": "2026-12-26T04:41:14.499Z"
+      "updatedAt": "2026-12-26T04:43:10.417Z",
+      "lastCountedDiagnosticAt": "2026-12-26T04:43:09.804Z",
+      "nextAttemptAt": "2026-12-26T05:03:10.417Z"
     }
   ]
 }
