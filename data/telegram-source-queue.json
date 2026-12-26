@@ -72166,17 +72166,16 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/kt69Evo0HmkNWFBOUANSjqtP2EpOBAp0T_WB1jS-mMo9I2Mj-RltInHqxY0HuoyyAFyI73jGhoCfdNqx70t0Vp_6fnsYeH8WOxwxYj8n8y68DzGsKgKZMO1NCIvaQ0A-o-q7Hn2G75yfaST8BQUKn3ZL5qY7hoeRV0Xt3nZ6IpMLTPfz3m7kN_hWeuJm_uVdeK0ERSKgndZdwttlPdk9Pk1WqJrE2q51SE99TAHyG0SJ8SvAiA7GBeQPNUPTKTbMqP-430kngvPcdwq4YvwoQTh726aBUngzSMxGdChYD4ASbfEQbumnTObLHZ4N8e4S07rA77MMtJtR2pnx2aMSSw.jpg",
       "store": "AliExpress",
       "merchantUrl": "https://s.click.aliexpress.com/e/_c4Fz8twS",
-      "status": "pending",
-      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
+      "status": "ignored",
+      "reason": "Oferta de AliExpress caducada: se conserva como historial, pero no se publicará con un precio antiguo",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-24T07:23:14.567Z",
-      "updatedAt": "2026-12-25T21:06:41.924Z",
+      "updatedAt": "2026-12-26T07:22:29.330Z",
       "lastLookupAt": "2026-12-25T20:50:21.626Z",
-      "checkCount": 11,
-      "nextAttemptAt": "2026-12-25T22:26:41.924Z"
+      "checkCount": 11
     },
     {
       "id": "telegram-una-ganga:101478:amazon:0",
@@ -72402,7 +72401,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0G43VZTR9?psc=1&amp;tag=ofertos03-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
@@ -72468,7 +72467,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B07P6GXY45?tag=ofertos03-21&amp;linkCode=ogi&amp;th=1&amp;psc=1",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
@@ -72487,7 +72486,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0DV5BZ8SV?tag=ofertos03-21&amp;linkCode=ogi&amp;th=1&amp;psc=1",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 2,
@@ -72555,7 +72554,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0H9R4K6BF?&amp;tag=ofertos03-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
@@ -72702,7 +72701,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0DSLQJ2ZZ?tag=kodiadictos0a-21&amp;linkCode=ogi&amp;th=1&amp;psc=1",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
@@ -72721,7 +72720,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0GTQ2VFHV?tag=ofertos03-21&amp;linkCode=ogi&amp;th=1&amp;psc=1",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
@@ -72740,7 +72739,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B01ET9V90M?linkCode=ml1&amp;linkId=ec5fbb3349b9f78a405e421ff2121a60&amp;gaOptInStatus=true&amp;btn_type=ss&amp;btn_ref=srctok-7e967a40242605d6&amp;tag=ofertos03-21",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
@@ -72758,13 +72757,15 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/pVa7V5Nd7N04VOn2acnKbRSZSdJJ1pQf2kUh24fcM8iSbFGUJq_uPBmlUoaU12JH7NF8nOCW-oqDmXAyNgUZz8SVua6KnHDcCjPx86akD8T07RuhPXP-Vg7beoHgqbjh6JdhH2_HlUcW7uvg1EgDOmddb7UyTI1BNOOp2uZGjXjY7KjKMwUpVtFYmbqRsUfiQyyx6i7rksWNSKv1KUBGvdqV_Cyt0DhrJHVYgeAUOKdYIYfPVff0Icr7nYu805mpjNXXGaEgTZkMrDQdB6B87-JL0H5FrTWr57rijxSsVs0nITnZ-J-s7MZwrHB_rrkjaqNmESTBV1XRGpkeDfgYIQ.jpg",
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B01CHRN7AS?linkCode=ml1&amp;linkId=c89a1c0d28104a27b3d022780149c4cf&amp;gaOptInStatus=true&amp;btn_type=ss&amp;btn_ref=srctok-33d910a24351e2e3&amp;tag=ofertos03-21",
-      "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "status": "published",
+      "reason": "Publicada automáticamente en Telegram y la web",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
       "createdAt": "2026-12-24T09:26:14.309Z",
-      "updatedAt": "2026-12-24T09:26:14.309Z"
+      "updatedAt": "2026-12-26T07:22:40.966Z",
+      "telegramMessageId": 9736,
+      "resultUrl": "https://www.amazon.es/dp/B01CHRN7AS?tag=chollos00a-21"
     },
     {
       "id": "telegram-ofertos:48266:aliexpress:0",
@@ -73934,7 +73935,7 @@
       "store": "Amazon",
       "merchantUrl": "https://link.amazon/B04mybQpt",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Producto localizado; pendiente de selección para publicar",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 0,
@@ -74105,13 +74106,13 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/Cz5a0qm2xIcr3t4PiS0GpOEehIvFPpVSD4tM89Cw1FAy-Xu5gdTA7I_NhNfT1uc0juZVQQRrwrunEaU5ycavC1a2sCP5VUEvSUxmyO6UBka2gSf1xooHQsA7kyyRK6WRn3CU0g6O_zKAaHy22XdN4_dfClqQVx1eedz7PCkVePjQMlJjMiKJ3B75TjmoRn_q41wq7QzolAsiuCihY4fcjmwp1b1QFaqjE3GS2gT9_znVmxhlwK00dgMminsKvldGyjKqZ3HNJ9ODWA4E8OvGRcOVD6CIm6FPRwfQ4rhWhA4buZ5fM27Cn6U6pRIqLk9CpJpVcNLZliJ-VfLCbGhoXg.jpg",
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0C2281T9Q?tag=chollosofertas02-21&amp;linkCode=ogi&amp;th=1&amp;psc=1",
-      "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "status": "needs_review",
+      "reason": "Sin ahorro suficiente o fuera de la selección editorial automática",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
       "createdAt": "2026-12-24T21:05:38.089Z",
-      "updatedAt": "2026-12-25T07:50:12.294Z",
+      "updatedAt": "2026-12-26T07:22:36.658Z",
       "editorialPolicyVersion": "source-evidence-v2"
     },
     {
@@ -75460,13 +75461,13 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/Sq7wvi8YfS0pki7LwUVqeTt_RlRlgMShn_Xo1OaAbKP5hR-Cz1lL-60IwiXdgF0WQBr1NdtVB7bOVnBl5-Twb_DbmwxaKUuwiT3g_7fs8VcGxeTxb2A1s4vduBnytKWjxKMZKOzjWhVsnRkZui7zcMjlXK5Ex-X2R7LXxJbhCeO3Fib48De2SQm_dxvJxqxDir5Rhpc8wbXnWRcrgDOFdQ7pdcIH8u1zK7IGN7vJ4fdkzO_3BOmYc2HZuMxv96o5yBe6-5RYL3lW4WlAJDM6LdZbnDcJZKd4H--nqReQy1X23wcASAq35FRuvj8QA9drPeZ0Sl_kQbPJ7LtZ7zgW7Q.jpg",
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0DV9T8Y2D?&amp;tag=ofertos03-21",
-      "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "status": "duplicate",
+      "reason": "El mismo ASIN ya estaba publicado recientemente",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
       "createdAt": "2026-12-25T07:49:01.711Z",
-      "updatedAt": "2026-12-25T07:49:01.711Z"
+      "updatedAt": "2026-12-26T07:22:34.758Z"
     },
     {
       "id": "telegram-una-ganga:101550:miravia:0",
@@ -75501,13 +75502,13 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/K4ppNmiD5vITStnWPV1ANNBSDpeoica9ZAo7-abvwZL98xecLfsWPM0lEDioLTMZfVqxm0tH6qcbdHcf-o4kQTU4ZX6g5GyAn8U1TsQtBIqv4JWlIk08emTaJsZWOqoRbX30_cSsVl7P9eUJ9bp5haqQ6UDUAa8D-HqQGPThIxgzOkoNJH9EYKJRGuxXZoi2OSMHWoqmOK-ofN5ybJMzYPzDStgfgYlQU2Iub8nM0hBLOlQ_8mStiL8MznxpvE-6Q8299LpGYoLhEkFaQ_s9t6Sb51FpWgKxWr_OXoHhQkpAFQTCT_xlTn1kjsx38X9jK3iqn8RJE10R8WIGOnYudg.jpg",
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0C815WY3Z?&amp;tag=ofertos03-21",
-      "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "status": "duplicate",
+      "reason": "El mismo ASIN ya estaba publicado recientemente",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
       "createdAt": "2026-12-25T08:01:09.546Z",
-      "updatedAt": "2026-12-25T08:01:09.547Z"
+      "updatedAt": "2026-12-26T07:22:32.341Z"
     },
     {
       "id": "telegram-ofertos:48283:amazon:0",
@@ -76699,14 +76700,14 @@
       "store": "Amazon",
       "merchantUrl": "https://link.amazon/B0h1jz4Pu",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (2/3)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 1,
+      "attempts": 2,
       "createdAt": "2026-12-25T15:11:54.979Z",
-      "updatedAt": "2026-12-25T16:56:40.748Z",
-      "lastCountedDiagnosticAt": "2026-12-25T16:56:06.412Z",
-      "nextAttemptAt": "2026-12-25T17:16:40.748Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z",
+      "lastCountedDiagnosticAt": "2026-12-26T07:03:09.476Z",
+      "nextAttemptAt": "2026-12-26T08:02:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101572:aliexpress:0",
@@ -76829,14 +76830,14 @@
       "store": "Amazon",
       "merchantUrl": "https://link.amazon/B0bqTNTqz",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (2/3)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 1,
+      "attempts": 2,
       "createdAt": "2026-12-25T16:21:17.307Z",
-      "updatedAt": "2026-12-25T16:56:40.748Z",
-      "lastCountedDiagnosticAt": "2026-12-25T16:55:56.621Z",
-      "nextAttemptAt": "2026-12-25T17:16:40.748Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z",
+      "lastCountedDiagnosticAt": "2026-12-26T07:02:59.996Z",
+      "nextAttemptAt": "2026-12-26T08:02:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101577:miravia:0",
@@ -77668,12 +77669,14 @@
       "store": "Amazon",
       "merchantUrl": "https://link.amazon/B0dP8LsvT",
       "status": "pending",
-      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-25T21:24:45.070Z",
-      "updatedAt": "2026-12-25T21:24:45.070Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z",
+      "lastCountedDiagnosticAt": "2026-12-26T07:02:57.833Z",
+      "nextAttemptAt": "2026-12-26T07:42:29.330Z"
     },
     {
       "id": "telegram-paramanitas:5598:ignored",
@@ -77796,7 +77799,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-25T23:27:28.383Z",
-      "updatedAt": "2026-12-26T06:53:10.740Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101597:amazon:0",
@@ -77857,7 +77860,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-25T23:51:06.360Z",
-      "updatedAt": "2026-12-26T06:53:10.740Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101599:aliexpress:0",
@@ -77877,7 +77880,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T00:11:06.258Z",
-      "updatedAt": "2026-12-26T06:53:10.740Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101600:amazon:0",
@@ -77938,7 +77941,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T01:11:05.141Z",
-      "updatedAt": "2026-12-26T06:53:10.740Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101603:amazon:0",
@@ -77971,7 +77974,7 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4qL38iM",
       "status": "pending",
-      "reason": "Pendiente de reintento (3/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 3,
@@ -77999,7 +78002,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T02:01:50.288Z",
-      "updatedAt": "2026-12-26T06:53:10.740Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101606:amazon:0",
@@ -78060,7 +78063,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T03:21:06.413Z",
-      "updatedAt": "2026-12-26T06:53:10.740Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101609:amazon:0",
@@ -78093,7 +78096,7 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4d2hTbX",
       "status": "pending",
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 1,
@@ -78121,7 +78124,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T04:11:05.768Z",
-      "updatedAt": "2026-12-26T06:53:10.740Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101612:amazon:0",
@@ -78154,7 +78157,7 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/3W6DwmX",
       "status": "pending",
-      "reason": "Pendiente de reintento (3/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 3,
@@ -78181,7 +78184,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T05:11:05.220Z",
-      "updatedAt": "2026-12-26T06:53:10.740Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101615:amazon:0",
@@ -78214,14 +78217,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4Cp1omn",
       "status": "pending",
-      "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
+      "reason": "Pendiente de reintento (2/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 1,
+      "attempts": 2,
       "createdAt": "2026-12-26T05:41:04.373Z",
-      "updatedAt": "2026-12-26T06:33:44.051Z",
-      "lastCountedDiagnosticAt": "2026-12-26T06:33:43.184Z",
-      "nextAttemptAt": "2026-12-26T06:53:44.051Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z",
+      "lastCountedDiagnosticAt": "2026-12-26T07:02:54.735Z",
+      "nextAttemptAt": "2026-12-26T08:02:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101617:aliexpress:0",
@@ -78241,7 +78244,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T06:11:11.837Z",
-      "updatedAt": "2026-12-26T06:53:10.740Z"
+      "updatedAt": "2026-12-26T07:22:29.330Z"
     },
     {
       "id": "telegram-una-ganga:101618:amazon:0",
@@ -78274,7 +78277,7 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4lwhyV4",
       "status": "pending",
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 1,
