@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-26T06:13:21.895Z",
+  "updatedAt": "2026-12-26T06:23:21.266Z",
   "summary": {
     "pending": 2916,
-    "rejected": 450,
+    "rejected": 451,
     "published": 118,
     "ignored": 320,
     "duplicate": 68,
     "needs_review": 44
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101618:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101618,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101618",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101617:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -222,13 +235,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101601,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101601",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-26T04:53:29.586Z",
-      "nextAttemptAt": "2026-12-26T06:13:30.419Z"
+      "lastCheckedAt": "2026-12-26T06:23:20.632Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101600:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-25T20:10:22.332Z",
       "nextAttemptAt": "2026-12-25T22:43:23.547Z"
-    },
-    {
-      "id": "telegram-brickclones:24658:aliexpress:0",
-      "source": "telegram-brickclones",
-      "messageId": 24658,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 2,
-      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
-      "sourceUrl": "https://t.me/BrickClones/24658",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-25T18:43:40.353Z",
-      "nextAttemptAt": "2026-12-25T23:03:14.713Z"
     }
   ]
 }
