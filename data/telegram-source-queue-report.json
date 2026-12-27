@@ -1,14 +1,40 @@
 {
-  "updatedAt": "2026-12-27T12:05:10.954Z",
+  "updatedAt": "2026-12-27T12:27:10.748Z",
   "summary": {
-    "pending": 2809,
-    "rejected": 442,
-    "duplicate": 52,
-    "ignored": 285,
+    "pending": 2812,
+    "duplicate": 51,
+    "rejected": 439,
     "published": 102,
+    "ignored": 284,
     "needs_review": 123
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101708:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101708,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/una_ganga/101708",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-una-ganga:101707:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101707,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "sourceUrl": "https://t.me/una_ganga/101707",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101706:amazon:0",
       "source": "telegram-una-ganga",
@@ -270,6 +296,32 @@
       "nextAttemptAt": ""
     },
     {
+      "id": "telegram-ofertos:48308:miravia:1",
+      "source": "telegram-ofertos",
+      "messageId": 48308,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/Ofertos/48308",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-27T12:07:48.796Z",
+      "nextAttemptAt": "2026-12-27T12:47:10.748Z"
+    },
+    {
+      "id": "telegram-ofertos:48308:miravia:0",
+      "source": "telegram-ofertos",
+      "messageId": 48308,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/Ofertos/48308",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-27T12:07:48.796Z",
+      "nextAttemptAt": "2026-12-27T12:47:10.748Z"
+    },
+    {
       "id": "telegram-ofertos:48309:miravia:1",
       "source": "telegram-ofertos",
       "messageId": 48309,
@@ -287,38 +339,12 @@
       "source": "telegram-ofertos",
       "messageId": 48309,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/Ofertos/48309",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-27T10:29:09.093Z",
-      "nextAttemptAt": "2026-12-27T11:49:09.637Z"
-    },
-    {
-      "id": "telegram-ofertos:48308:miravia:1",
-      "source": "telegram-ofertos",
-      "messageId": 48308,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/Ofertos/48308",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-27T11:46:04.524Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:48308:miravia:0",
-      "source": "telegram-ofertos",
-      "messageId": 48308,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/Ofertos/48308",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-27T11:46:04.524Z",
+      "lastCheckedAt": "2026-12-27T12:07:48.796Z",
       "nextAttemptAt": ""
     },
     {
@@ -353,12 +379,12 @@
       "messageId": 101695,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/101695",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-27T11:23:47.913Z",
-      "nextAttemptAt": "2026-12-27T12:03:10.979Z"
+      "lastCheckedAt": "2026-12-27T12:07:48.796Z",
+      "nextAttemptAt": "2026-12-27T13:07:10.748Z"
     },
     {
       "id": "telegram-una-ganga:101694:amazon:0",
@@ -435,7 +461,7 @@
       "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101689",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-27T11:46:04.524Z",
+      "lastCheckedAt": "2026-12-27T12:07:48.796Z",
       "nextAttemptAt": ""
     },
     {
@@ -1282,32 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-27T07:03:33.069Z",
       "nextAttemptAt": "2026-12-27T08:02:57.661Z"
-    },
-    {
-      "id": "telegram-una-ganga:101635:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101635,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
-      "sourceUrl": "https://t.me/una_ganga/101635",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": "2026-12-27T11:17:52.579Z"
-    },
-    {
-      "id": "telegram-una-ganga:101634:amazon:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101634,
-      "store": "Amazon",
-      "status": "needs_review",
-      "attempts": 0,
-      "reason": "Sin ahorro suficiente o fuera de la selección editorial automática",
-      "sourceUrl": "https://t.me/una_ganga/101634",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
