@@ -60,10 +60,10 @@ const stores = {
   },
   mediamarkt: {
     name: "MediaMarkt",
-    label: "Ofertas MediaMarkt",
-    eyebrow: "SELECCION MEDIAMARKT",
-    title: "Chollos de MediaMarkt en tecnología y hogar.",
-    description: "Ofertas de MediaMarkt filtradas por ahorro real en móviles, informática, televisores, gaming y electrodomésticos.",
+    label: "Ofertas de MediaMarkt",
+    eyebrow: "TECNOLOGÍA Y HOGAR",
+    title: "Ofertas de MediaMarkt de hoy",
+    description: "Compara precios de MediaMarkt en tecnología y electrodomésticos. Consulta el modelo, cuándo comprobamos el precio y si necesitas un cupón antes de comprar.",
     guidance: "Comprueba la disponibilidad, la modalidad de entrega o recogida, la variante y el vendedor antes de finalizar la compra.",
   },
 } as const;
@@ -134,7 +134,7 @@ export default async function StoreOffersPage({ params }: StorePageProps) {
         <header className="storeHero"><div><h1>{store.title}</h1><p>{store.description}</p></div><aside><strong>{deals.length}</strong><span>ofertas activas</span><b>{averageDiscount ? `-${averageDiscount}%` : "Precio"}</b><small>{averageDiscount ? "descuento medio" : "registrado al publicar"}</small></aside></header>
         <section className="storeDeals" aria-labelledby="store-deals-title"><div className="sectionIntro"><div><h2 id="store-deals-title">{store.label} de hoy</h2></div><p>Mostramos primero las {Math.min(60, deals.length)} ofertas más recientes. Los precios, el stock y los cupones pueden cambiar.</p></div>{deals.length ? <div className="dealGrid storeDealGrid">{displayedDeals.map((deal) => {
           const discount = dealDiscount(deal); const savings = dealSavings(deal);
-          return <article className="dealCard" key={deal.id}><Link className="imageWrap dealPreviewLink" href={dealHref(deal.id)} aria-label={`Ver oferta: ${deal.title}`}><img src={deal.imageUrl} alt={deal.title} width={720} height={560} />{discount > 0 && <span className="discountBadge">-{discount}%</span>}<span className="storeBadge">{deal.store}</span></Link><div className="dealBody"><p className="categoryLabel">{deal.category}</p><h3><Link href={dealHref(deal.id)}>{deal.title}</Link></h3><div className="priceRow"><strong>{money.format(deal.price)}</strong>{discount > 0 && <span>Antes <s>{money.format(deal.oldPrice)}</s></span>}</div>{savings > 0 && <p className="saving">Ahorras {money.format(savings)}</p>}{deal.coupon ? <CouponCopy code={deal.coupon} compact /> : <p className="noCoupon">Precio directo, sin cupon extra</p>}<Link className="dealButton" href={dealHref(deal.id)}>Ver oferta y analisis <span aria-hidden="true">→</span></Link></div></article>;
+          return <article className="dealCard" key={deal.id}><Link className="imageWrap dealPreviewLink" href={dealHref(deal.id)} aria-label={`Ver oferta: ${deal.title}`}><img src={deal.imageUrl} alt={deal.title} width={720} height={560} />{discount > 0 && <span className="discountBadge">-{discount}%</span>}<span className="storeBadge">{deal.store}</span></Link><div className="dealBody"><p className="categoryLabel">{deal.category}</p><h3><Link href={dealHref(deal.id)}>{deal.title}</Link></h3><div className="priceRow"><strong>{money.format(deal.price)}</strong>{discount > 0 && <span>Antes <s>{money.format(deal.oldPrice)}</s></span>}</div>{tienda === "mediamarkt" && deal.verifiedDate && Number.isFinite(Date.parse(deal.verifiedDate)) && <p>Precio comprobado: <time dateTime={deal.verifiedDate}>{new Intl.DateTimeFormat("es-ES", {day:"numeric", month:"short", year:"numeric", timeZone:"Europe/Madrid"}).format(new Date(deal.verifiedDate))}</time></p>}{savings > 0 && <p className="saving">Ahorras {money.format(savings)}</p>}{deal.coupon ? <CouponCopy code={deal.coupon} compact /> : <p className="noCoupon">{tienda === "mediamarkt" ? "Sin código de cupón registrado" : "Precio directo, sin cupon extra"}</p>}<Link className="dealButton" href={dealHref(deal.id)}>Ver oferta y analisis <span aria-hidden="true">→</span></Link></div></article>;
         })}</div> : <div className="empty"><b>Ahora mismo no hay ofertas activas de {store.name} que pasen nuestro filtro.</b><span>Vuelve pronto o consulta todas las ofertas seleccionadas.</span><Link href="/#ofertas">Ver todas las ofertas</Link></div>}</section>
         <section className="storeAdvice"><div><h2>Cómo comprar más barato en {store.name}</h2></div><div><p>{store.guidance}</p>
           {(tienda==='amazon'||tienda==='aliexpress')&&<p><Link href={tienda==='amazon'?'/tesla/#amazon':'/tesla/#productos-recibidos'}>Accesorios Tesla en {store.name}</Link> · <Link href="/tesla/#comparar">Comparar el coste final</Link></p>}
