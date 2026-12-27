@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-27T02:13:19.573Z",
+  "updatedAt": "2026-12-27T02:23:02.085Z",
   "summary": {
-    "pending": 2883,
+    "pending": 2884,
     "published": 117,
     "duplicate": 62,
     "ignored": 312,
@@ -9,6 +9,19 @@
     "needs_review": 53
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101679:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101679,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101679",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101678:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -262,12 +275,12 @@
       "messageId": 101665,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/una_ganga/101665",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-27T01:33:13.842Z",
-      "nextAttemptAt": "2026-12-27T02:13:14.477Z"
+      "lastCheckedAt": "2026-12-27T02:23:01.335Z",
+      "nextAttemptAt": "2026-12-27T03:43:02.085Z"
     },
     {
       "id": "telegram-una-ganga:101664:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": "2026-12-26T23:01:53.431Z"
-    },
-    {
-      "id": "telegram-una-ganga:101610:miravia:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101610,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/una_ganga/101610",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-26T10:38:24.662Z",
-      "nextAttemptAt": ""
     }
   ]
 }
