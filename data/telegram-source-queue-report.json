@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:02:57.305Z",
+  "updatedAt": "2026-12-27T00:13:24.533Z",
   "summary": {
     "pending": 2883,
     "rejected": 454,
@@ -9,6 +9,19 @@
     "needs_review": 53
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101672:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101672,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/una_ganga/101672",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101671:miravia:0",
       "source": "telegram-una-ganga",
@@ -365,13 +378,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101653,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101653",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-26T22:51:36.673Z",
-      "nextAttemptAt": "2026-12-27T00:11:37.301Z"
+      "lastCheckedAt": "2026-12-27T00:13:23.871Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101652:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-26T07:40:37.269Z",
       "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:101603:amazon:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101603,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/una_ganga/101603",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-26T12:13:02.960Z",
-      "nextAttemptAt": "2026-12-26T12:54:01.846Z"
     }
   ]
 }
