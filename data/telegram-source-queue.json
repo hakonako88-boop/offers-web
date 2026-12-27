@@ -72443,17 +72443,16 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/aTWOYgp0tpwmgUxRUZA_yk7y_uWWy9JkE_8Ks0OYE6VHoBxqWQijo5WXrpL5ZZiP5Pg71JAYaxvepw-PW-uqZDv7NP_Hr2wO1VT6aF_qEImETmrIZxu5GkwoXjPF6JYd597vGOCi8V00B483-V_i5VKYWoG3al6uEaOpSXf4Nh5WuiFrEJSpADYCLAmIfHWwT7OkMn_jkmTfT3y-vponLbT_necIFs6LKLxHiTXykV5u8gmRx4tToH5QBcldCV6ZwXer1TQuyXzx8qaOvRVdrjdp9wzHKcOv6aj5zhYadTZAx1iPiPVMQc0TF64X4p16UylyherhCovkJpIxmR5RPQ.jpg",
       "store": "AliExpress",
       "merchantUrl": "https://s.click.aliexpress.com/e/_c4nlAkME",
-      "status": "pending",
-      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
+      "status": "ignored",
+      "reason": "Oferta de AliExpress caducada: se conserva como historial, pero no se publicará con un precio antiguo",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-25T02:01:38.564Z",
-      "updatedAt": "2026-12-26T22:41:41.211Z",
+      "updatedAt": "2026-12-27T02:02:31.382Z",
       "lastLookupAt": "2026-12-26T22:24:30.401Z",
-      "checkCount": 15,
-      "nextAttemptAt": "2026-12-27T00:01:41.211Z"
+      "checkCount": 15
     },
     {
       "id": "telegram-una-ganga:101534:amazon:0",
@@ -76575,9 +76574,10 @@
       "priority": false,
       "attempts": 4,
       "createdAt": "2026-12-26T13:43:32.234Z",
-      "updatedAt": "2026-12-27T01:53:48.148Z",
-      "lastCountedDiagnosticAt": "2026-12-27T01:53:47.396Z",
-      "retryPolicyVersion": "exact-official-page-v1"
+      "updatedAt": "2026-12-27T02:04:47.122Z",
+      "lastCountedDiagnosticAt": "2026-12-27T02:04:46.307Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "miraviaSelectionRetry": true
     },
     {
       "id": "telegram-una-ganga:101641:aliexpress:0",
@@ -76827,7 +76827,7 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4CTALpS",
       "status": "pending",
-      "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 3,
@@ -77066,9 +77066,10 @@
       "priority": false,
       "attempts": 4,
       "createdAt": "2026-12-26T20:09:30.965Z",
-      "updatedAt": "2026-12-27T01:53:48.148Z",
-      "lastCountedDiagnosticAt": "2026-12-27T01:53:47.396Z",
-      "retryPolicyVersion": "exact-official-page-v1"
+      "updatedAt": "2026-12-27T02:04:47.122Z",
+      "lastCountedDiagnosticAt": "2026-12-27T02:04:46.307Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "miraviaSelectionRetry": true
     },
     {
       "id": "telegram-tiesometro:8386:aliexpress:0",
@@ -77129,9 +77130,10 @@
       "priority": false,
       "attempts": 4,
       "createdAt": "2026-12-26T20:48:22.366Z",
-      "updatedAt": "2026-12-27T01:53:48.148Z",
-      "lastCountedDiagnosticAt": "2026-12-27T01:53:47.396Z",
-      "retryPolicyVersion": "exact-official-page-v1"
+      "updatedAt": "2026-12-27T02:04:47.122Z",
+      "lastCountedDiagnosticAt": "2026-12-27T02:04:46.307Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "miraviaSelectionRetry": true
     },
     {
       "id": "telegram-paramanitas:5604:amazon:0",
@@ -77404,14 +77406,16 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/CWgvYrq4yrnvEpLWez5SZDGa9NXEVaywLilsdRh3qhqWQSIMP8-mg_jaaL9eSZE2-HmlooaJYs83Zj2ksZ7_XV0yJqpK8YtnwG25Q2WLFYaO3ElBQZB4AtFdBU_BP-yOjMdbCBRUm2zMq9XUyuaDcV-dBo_cL8K08wnCq4QXlUlCPMPyGvruMqvtt9FFBk-FqQDVcK7am1oxWISi_PVrNimDTO2wL9T4UxIMPzVi5KtcdturyP690SHnbLF7JX5nFlSCuj1Dh-mJqojqxff696v5mFVJWmer6tg0w56s2msUWyeAdjyWG8LgVbM-RbVKgAgD9USMX2LdRuaCNglCMQ.jpg",
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4m8jYcr",
-      "status": "rejected",
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 4,
+      "attempts": 1,
       "createdAt": "2026-12-26T22:52:23.033Z",
-      "updatedAt": "2026-12-27T01:53:48.148Z",
-      "lastCountedDiagnosticAt": "2026-12-27T01:53:47.396Z"
+      "updatedAt": "2026-12-27T02:04:47.122Z",
+      "lastCountedDiagnosticAt": "2026-12-27T02:04:46.307Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "nextAttemptAt": "2026-12-27T02:24:47.122Z"
     },
     {
       "id": "telegram-una-ganga:101669:aliexpress:0",
@@ -77431,7 +77435,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T23:08:47.969Z",
-      "updatedAt": "2026-12-27T01:53:48.148Z"
+      "updatedAt": "2026-12-27T02:04:47.122Z"
     },
     {
       "id": "telegram-tiesometro:8388:aliexpress:0",
@@ -77451,7 +77455,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-26T23:08:48.211Z",
-      "updatedAt": "2026-12-27T01:53:48.148Z"
+      "updatedAt": "2026-12-27T02:04:47.122Z"
     },
     {
       "id": "telegram-una-ganga:101670:amazon:0",
@@ -77510,7 +77514,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-27T00:11:22.615Z",
-      "updatedAt": "2026-12-27T01:53:48.148Z"
+      "updatedAt": "2026-12-27T02:04:47.122Z"
     },
     {
       "id": "telegram-una-ganga:101673:amazon:0",
@@ -77570,7 +77574,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-27T01:11:06.366Z",
-      "updatedAt": "2026-12-27T01:53:48.148Z"
+      "updatedAt": "2026-12-27T02:04:47.122Z"
     },
     {
       "id": "telegram-una-ganga:101676:amazon:0",
@@ -77603,7 +77607,7 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4Bg1Ban",
       "status": "pending",
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 1,
