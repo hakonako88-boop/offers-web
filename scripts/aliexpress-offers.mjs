@@ -99,6 +99,19 @@ function productCoupon(product = {}) {
   return [...new Set(candidates.map((value) => String(value || '').trim()).filter(Boolean))].slice(0, 4).join(' / ');
 }
 
+export function couponTerms(product, code) {
+  const info = product?.promo_code_info;
+  if (!info || !code || ![info.promo_code,info.code,info.coupon_code].some(v=>typeof v==='string' && v.trim().toUpperCase()===code.toUpperCase())) return {};
+  const end = info.code_end_time ?? info.promo_code_end_time;
+  if (typeof end !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/i.test(end) || !Number.isFinite(Date.parse(end))) return {};
+  const result = {couponExpiresAt:new Date(end).toISOString()};
+  if (String(info.code_currency || info.currency || '').toUpperCase() !== 'EUR') return result;
+  for (const [field,key] of [['code_value','couponDiscount'],['code_mini_spend','couponMinimumSpend']]) {
+    if (/^\d+(?:\.\d{1,2})?$/.test(String(info[field]))) result[key]=Number(info[field]);
+  }
+  return result;
+}
+
 export function normalizeAliExpressProduct(product, category, titleTerms = [], minimumTitleMatches = 1) {
   const id = String(product?.product_id || '').trim();
   const title = String(product?.product_title || '').trim();
@@ -142,6 +155,7 @@ export function normalizeAliExpressProduct(product, category, titleTerms = [], m
     score: discount + Math.min(volume, 500) / 50 + commission,
     matchedTitleTerms,
     coupon: productCoupon(product),
+    ...couponTerms(product, productCoupon(product)),
   };
 }
 

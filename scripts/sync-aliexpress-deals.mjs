@@ -379,7 +379,8 @@ async function saveOfferForWeb(offer, message) {
     description: offer.description || offer.title,
     coupon: offer.coupon || '',
     couponDiscount: offer.couponDiscount || 0,
-    couponMinimumSpend: offer.couponMinimumSpend || 0,
+    couponMinimumSpend: offer.couponMinimumSpend,
+    couponExpiresAt: offer.couponExpiresAt,
     couponApplied: Boolean(offer.couponApplied),
   };
   const withoutPreviousVersion = existingOffers.filter((entry) => String(entry.source_product_id || '') !== offer.id);
