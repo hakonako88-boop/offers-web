@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-27T03:17:04.796Z",
+  "updatedAt": "2026-12-27T03:22:43.636Z",
   "summary": {
-    "pending": 2884,
-    "published": 116,
+    "pending": 2886,
     "duplicate": 62,
+    "published": 115,
     "ignored": 313,
-    "rejected": 457,
+    "rejected": 456,
     "needs_review": 53
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101682:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101682,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101682",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101681:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -105,13 +118,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101674,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/101674",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-27T03:17:04.203Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-27T03:22:42.853Z",
+      "nextAttemptAt": "2026-12-27T03:42:43.636Z"
     },
     {
       "id": "telegram-una-ganga:101673:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": "2026-12-26T22:34:04.395Z"
-    },
-    {
-      "id": "telegram-una-ganga:101613:miravia:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101613,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/una_ganga/101613",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-26T10:41:22.484Z",
-      "nextAttemptAt": ""
     }
   ]
 }
