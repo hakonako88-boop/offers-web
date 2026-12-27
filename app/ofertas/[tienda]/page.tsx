@@ -2,6 +2,7 @@ import BrandLink from "../../components/BrandLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CouponCopy from "../../components/CouponCopy";
+import AliCouponShelf from "../../components/AliCouponShelf";
 import { offerDisplayTitle } from '../../lib/display-title';
 import { notFound } from "next/navigation";
 import { dealDiscount, dealHref, dealSavings, publishedDeals } from "../../lib/deals";
@@ -132,6 +133,7 @@ export default async function StoreOffersPage({ params }: StorePageProps) {
       <article className="storeArticle shell">
         <nav className="offerBreadcrumb" aria-label="Migas de pan"><Link href="/">Inicio</Link><span>/</span><b>{store.label}</b></nav>
         <header className="storeHero"><div><h1>{store.title}</h1><p>{store.description}</p></div><aside><strong>{deals.length}</strong><span>ofertas activas</span><b>{averageDiscount ? `-${averageDiscount}%` : "Precio"}</b><small>{averageDiscount ? "descuento medio" : "registrado al publicar"}</small></aside></header>
+        {tienda === "aliexpress" && <AliCouponShelf deals={deals.filter(d => d.coupon && d.couponExpiresAt).map(({id,title,coupon,couponDiscount,couponMinimumSpend,couponExpiresAt,verifiedDate})=>({id,title,coupon,couponDiscount,couponMinimumSpend,couponExpiresAt,verifiedDate}))} />}
         <section className="storeDeals" aria-labelledby="store-deals-title"><div className="sectionIntro"><div><h2 id="store-deals-title">{store.label} de hoy</h2></div><p>Mostramos primero las {Math.min(60, deals.length)} ofertas más recientes. Los precios, el stock y los cupones pueden cambiar.</p></div>{deals.length ? <div className="dealGrid storeDealGrid">{displayedDeals.map((deal) => {
           const discount = dealDiscount(deal); const savings = dealSavings(deal);
           return <article className="dealCard" key={deal.id}><Link className="imageWrap dealPreviewLink" href={dealHref(deal.id)} aria-label={`Ver oferta: ${deal.title}`}><img src={deal.imageUrl} alt={deal.title} width={720} height={560} />{discount > 0 && <span className="discountBadge">-{discount}%</span>}<span className="storeBadge">{deal.store}</span></Link><div className="dealBody"><p className="categoryLabel">{deal.category}</p><h3><Link href={dealHref(deal.id)}>{deal.title}</Link></h3><div className="priceRow"><strong>{money.format(deal.price)}</strong>{discount > 0 && <span>Antes <s>{money.format(deal.oldPrice)}</s></span>}</div>{tienda === "mediamarkt" && deal.verifiedDate && Number.isFinite(Date.parse(deal.verifiedDate)) && <p>Precio comprobado: <time dateTime={deal.verifiedDate}>{new Intl.DateTimeFormat("es-ES", {day:"numeric", month:"short", year:"numeric", timeZone:"Europe/Madrid"}).format(new Date(deal.verifiedDate))}</time></p>}{savings > 0 && <p className="saving">Ahorras {money.format(savings)}</p>}{deal.coupon ? <CouponCopy code={deal.coupon} compact /> : <p className="noCoupon">{tienda === "mediamarkt" ? "Sin código de cupón registrado" : "Precio directo, sin cupon extra"}</p>}<Link className="dealButton" href={dealHref(deal.id)}>Ver oferta y analisis <span aria-hidden="true">→</span></Link></div></article>;

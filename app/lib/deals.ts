@@ -2,6 +2,7 @@ import rawOffers from "../../data/offers.json";
 import { classifyProduct } from "./taxonomy";
 
 export type PublishedDeal = {
+  couponExpiresAt?: string;
   id: string;
   sourceProductId?: string;
   amazonRadar?: string;
@@ -24,6 +25,7 @@ export type PublishedDeal = {
 };
 
 type LegacyOffer = {
+  couponExpiresAt?: string;
   description?: string;
   message_id?: number;
   chollometroId?: string;
@@ -235,8 +237,9 @@ const candidates: PublishedDeal[] = (rawOffers as LegacyOffer[]).flatMap((offer)
     price,
     oldPrice: previous > price ? previous : price,
     coupon,
+    couponExpiresAt: offer.couponExpiresAt,
     couponDiscount: Number(offer.couponDiscount) || undefined,
-    couponMinimumSpend: Number(offer.couponMinimumSpend) || undefined,
+    couponMinimumSpend: typeof offer.couponMinimumSpend === "number" && Number.isFinite(offer.couponMinimumSpend) ? offer.couponMinimumSpend : Number(offer.couponMinimumSpend) || undefined,
     priceCondition: /^Precio condicionado:/iu.test(String(offer.description || '')) ? String(offer.description).trim().slice(0, 500) : undefined,
     imageUrl: offer.image,
     affiliateUrl: offer.url,
