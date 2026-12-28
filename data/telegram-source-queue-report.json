@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-28T10:26:45.337Z",
+  "updatedAt": "2026-12-28T10:43:41.666Z",
   "summary": {
-    "pending": 2805,
+    "pending": 2803,
     "ignored": 277,
     "duplicate": 44,
-    "rejected": 420,
+    "rejected": 422,
     "published": 100,
     "needs_review": 164
   },
@@ -196,13 +196,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101772,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101772",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-28T08:34:04.528Z",
-      "nextAttemptAt": "2026-12-28T10:13:25.039Z"
+      "lastCheckedAt": "2026-12-28T10:29:10.849Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101771:amazon:0",
@@ -236,12 +236,12 @@
       "messageId": 101769,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/4)",
       "sourceUrl": "https://t.me/una_ganga/101769",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-28T09:44:56.057Z",
-      "nextAttemptAt": "2026-12-28T10:24:56.825Z"
+      "lastCheckedAt": "2026-12-28T10:29:10.849Z",
+      "nextAttemptAt": "2026-12-28T12:03:41.666Z"
     },
     {
       "id": "telegram-una-ganga:101768:amazon:0",
@@ -313,13 +313,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101763,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101763",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-28T08:34:04.528Z",
-      "nextAttemptAt": "2026-12-28T10:13:25.039Z"
+      "lastCheckedAt": "2026-12-28T10:29:10.849Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101762:amazon:0",
@@ -926,11 +926,11 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 0,
-      "reason": "Producto localizado; pendiente de selección y nueva comprobación del precio",
+      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
       "sourceUrl": "https://t.me/BrickClones/24697",
       "resultUrl": "",
       "lastCheckedAt": "",
-      "nextAttemptAt": ""
+      "nextAttemptAt": "2026-12-28T12:03:41.666Z"
     },
     {
       "id": "telegram-brickclones:24696:aliexpress:0",
@@ -951,12 +951,12 @@
       "messageId": 24695,
       "store": "AliExpress",
       "status": "pending",
-      "attempts": 2,
-      "reason": "Pendiente de reintento (2/6)",
+      "attempts": 3,
+      "reason": "Pendiente de reintento (3/6)",
       "sourceUrl": "https://t.me/BrickClones/24695",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-28T09:21:49.056Z",
-      "nextAttemptAt": "2026-12-28T10:16:08.566Z"
+      "lastCheckedAt": "2026-12-28T10:31:07.599Z",
+      "nextAttemptAt": "2026-12-28T12:03:41.666Z"
     },
     {
       "id": "telegram-brickclones:24694:aliexpress:0",
@@ -1060,7 +1060,7 @@
       "sourceUrl": "https://t.me/una_ganga/101736",
       "resultUrl": "",
       "lastCheckedAt": "",
-      "nextAttemptAt": "2026-12-28T00:22:05.561Z"
+      "nextAttemptAt": "2026-12-28T12:03:41.666Z"
     },
     {
       "id": "telegram-una-ganga:101732:aliexpress:0",
@@ -1307,7 +1307,7 @@
       "sourceUrl": "https://t.me/una_ganga/101717",
       "resultUrl": "",
       "lastCheckedAt": "",
-      "nextAttemptAt": "2026-12-28T00:01:34.107Z"
+      "nextAttemptAt": "2026-12-28T12:03:41.666Z"
     }
   ]
 }
