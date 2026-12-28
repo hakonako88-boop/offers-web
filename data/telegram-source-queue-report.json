@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-28T02:13:12.953Z",
+  "updatedAt": "2026-12-28T02:23:20.097Z",
   "summary": {
     "pending": 2835,
     "duplicate": 48,
-    "rejected": 434,
+    "rejected": 435,
     "ignored": 283,
     "published": 100,
     "needs_review": 134
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101759:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101759,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101759",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101758:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -118,13 +131,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101751,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101751",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-28T00:53:52.024Z",
-      "nextAttemptAt": "2026-12-28T02:13:52.677Z"
+      "lastCheckedAt": "2026-12-28T02:23:19.552Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101750:amazon:0",
@@ -1293,19 +1306,6 @@
       "reason": "Publicada automáticamente en Telegram y la web",
       "sourceUrl": "https://t.me/Ofertos/48311",
       "resultUrl": "https://www.amazon.es/dp/B0HC48G2VC?tag=chollos00a-21",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:48310:amazon:0",
-      "source": "telegram-ofertos",
-      "messageId": 48310,
-      "store": "Amazon",
-      "status": "needs_review",
-      "attempts": 0,
-      "reason": "Sin ahorro suficiente o fuera de la selección editorial automática",
-      "sourceUrl": "https://t.me/Ofertos/48310",
-      "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
