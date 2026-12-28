@@ -5,7 +5,7 @@ import fs from 'node:fs';
 test('selected reference is an interactive storefront with truthful alerts and real deal data', () => {
   const home = fs.readFileSync('app/components/DealExplorer.tsx', 'utf8');
   const css = fs.readFileSync('app/reference-storefront.css', 'utf8');
-  assert.match(home, /Las mejores ofertas<br \/>y <em>chollos del día/);
+  assert.match(home, /Las mejores ofertas<br \/>\s*y <em>chollos del día/);
   assert.match(home, /Unirme a Telegram/);
   assert.match(home, /<ShopIcon name="telegram"/);
   assert.match(home, /setCouponOnly\(value === 'cupones'\)/);

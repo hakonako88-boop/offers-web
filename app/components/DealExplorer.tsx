@@ -14,7 +14,6 @@ import AdSlot from "./AdSlot";
 import { adsenseHomeSlot } from "../lib/adsense";
 import { postHref } from "../lib/posts";
 import type { PublishedPost } from "../lib/posts";
-import { offerDisplayTitle } from "../lib/display-title";
 import StoreLogo from "./StoreLogo";
 import ShopIcon from "./ShopIcon";
 import FeaturedCoupons from "./FeaturedCoupons";
@@ -22,6 +21,7 @@ import TeslaHomeSection from "./TeslaHomeSection";
 import { campaignStage } from "../../scripts/black-friday-selection.mjs";
 
 export type Deal = {
+  catalogueTitle?: string;
   amazonRadar?: string;
   id: string;
   title: string;
@@ -260,7 +260,7 @@ export function DealExplorer({ featuredIds = [], initialDeals, posts, aliexpress
       <section className="hero buyerIntro shell" aria-labelledby="hero-title">
         <div className="heroCopy">
           <span className="heroKicker">TU RADAR DE OFERTAS</span>
-          <h1 id="hero-title">Las mejores ofertas<br />y <em>chollos del día</em></h1>
+          <h1 id="hero-title">Las mejores ofertas<br /> y <em>chollos del día</em></h1>
           <p className="heroLead">Busca un producto o empieza por la selección. Precios y condiciones, a la vista.</p>
           <form className="heroSearch" role="search" onSubmit={(event) => { event.preventDefault(); document.getElementById("ofertas")?.scrollIntoView({ behavior: "smooth" }); }}>
             <label htmlFor="home-offer-search">¿Qué estás buscando?</label>
@@ -304,7 +304,7 @@ export function DealExplorer({ featuredIds = [], initialDeals, posts, aliexpress
 
           <div className="offerToolbar"><label className="catalogueSort">Ordenar por:<select aria-label="Ordenar ofertas" value={sortBy} onChange={(event) => setSortBy(event.target.value)}><option value="recent">Más recientes</option><option value="discount">Mayor descuento</option><option value="saving">Mayor ahorro</option><option value="price">Menor precio</option></select></label><button type="button" className={savedOnly ? "savedFilter active" : "savedFilter"} onClick={() => setSavedOnly((active) => !active)} aria-pressed={savedOnly}>♥ Guardadas <span>{savedIds.length}</span></button></div>
           <div className="controls">
-            <details className="advancedFilters"><summary>Filtros <span>{filterTags.length || ""}</span></summary><div className="filterGrid">
+            <details className="advancedFilters"><summary>Filtrar <span>{filterTags.length || ""}</span></summary><div className="filterGrid">
               <label>Categoría<select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
               <label>Tienda<select value={store} onChange={(event) => setStore(event.target.value)}>{stores.map((item) => <option key={item}>{item}</option>)}</select></label>
               <label>Precio desde<input inputMode="decimal" value={minimumPrice} onChange={(event) => setMinimumPrice(event.target.value)} placeholder="0 €" /></label>
@@ -338,7 +338,7 @@ export function DealExplorer({ featuredIds = [], initialDeals, posts, aliexpress
                   <button className={savedIds.includes(deal.id) ? "saveDealButton active" : "saveDealButton"} type="button" onClick={() => toggleSaved(deal.id)} aria-pressed={savedIds.includes(deal.id)} aria-label={`${savedIds.includes(deal.id) ? "Quitar de guardadas" : "Guardar oferta"}: ${deal.title}`}>{savedIds.includes(deal.id) ? "♥ Guardada" : "♡ Guardar"}</button>
                   <div className="dealBody">
                     <p className="categoryLabel">{deal.category === 'Otros / Sin clasificar' ? 'Selección de ofertas' : deal.category}</p>
-                    <h3 title={deal.title}><a href={dealDetailsUrl(deal)}>{offerDisplayTitle(deal.title)}</a></h3>
+                    <h3><a href={dealDetailsUrl(deal)}>{deal.catalogueTitle || deal.title}</a></h3>
                     <div className="priceRow">
                       <span className="priceCurrent"><small>{deal.priceCondition ? 'DESDE · CON CONDICIONES' : 'PRECIO AHORA'}</small><strong>{money.format(deal.price)}</strong></span>
                       {meaningfulSaving && <span className="priceWas"><small>ANTES</small><s>{money.format(deal.oldPrice)}</s></span>}
@@ -349,7 +349,7 @@ export function DealExplorer({ featuredIds = [], initialDeals, posts, aliexpress
                       <CouponCopy code={deal.coupon} compact />
                     ) : <p className="noCoupon"><span aria-hidden="true">✓</span> Precio directo · sin código</p>}
                     {deal.priceCondition && <details className="offerConditionDetails"><summary>Condiciones de este precio</summary><p>{deal.priceCondition}</p></details>}
-                    <div className="dealActions"><a className="dealButton" href={dealDetailsUrl(deal)} onClick={() => window.gtag?.("event", "offer_card_open", { offer_id: deal.id, store: deal.store, price: deal.price })}>Ver oferta y detalles <span aria-hidden="true">→</span></a>
+                    <div className="dealActions"><a className="dealButton" href={dealDetailsUrl(deal)} onClick={() => window.gtag?.("event", "offer_card_open", { offer_id: deal.id, store: deal.store, price: deal.price })}>Ver oferta <span aria-hidden="true">→</span></a>
                     <button className="shareDealButton" type="button" onClick={() => void shareDeal(deal)} aria-label="Compartir oferta">{sharedId === deal.id ? "Copiado ✓" : "Compartir ↗"}</button></div>
                     <p className="verified"><span aria-hidden="true" /><OfferFreshness date={deal.verifiedDate} fallback={deal.verifiedAt} /> · confirma precio y stock</p>
                   </div>

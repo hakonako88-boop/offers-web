@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import catalogueHistory from "../data/price-history.json";
 import { DealExplorer, type Deal, type DealSummary } from "./components/DealExplorer";
 import { dealDiscount, dealHref, publishedDeals } from "./lib/deals";
 import { isProductSelection, publishedPosts } from "./lib/posts";
@@ -115,7 +116,16 @@ export default function Home() {
   // describe the same set. DealExplorer renders only 12 cards initially and
   // progressively reveals more on request, keeping the first visit focused.
   const budget = publishedDeals.filter(d=>d.active && d.price>0 && d.price<20).slice(0,4);
-  const homepageDeals = publishedDeals.map((deal) => ({ ...deal, store: deal.store as Deal["store"] }));
+  const homepageDeals = publishedDeals.map((deal) => {
+    // Product-level histories on marketplaces with selectable variants are
+    // not evidence of a previous price for the selected variant.
+    const asin = deal.store === "Amazon" && deal.affiliateUrl.match(/\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/i)?.[1]?.toUpperCase();
+    const day = deal.verifiedDate?.slice(0, 10);
+    const rows = asin ? (catalogueHistory as Record<string, {date:string;price:number}[]>)[`amazon:amazon-${asin}`] : undefined;
+    const previous = day ? rows?.filter(row => row.date < day && Date.parse(day)-Date.parse(row.date)<=30*86400000).sort((a,b)=>b.date.localeCompare(a.date))[0] : undefined;
+    const observed = previous && !deal.priceCondition && !deal.coupon && previous.price === deal.oldPrice;
+    return { ...deal, oldPrice: observed ? deal.oldPrice : deal.price, store: deal.store as Deal["store"] };
+  });
   const discountedDeals = publishedDeals.filter((deal) => deal.oldPrice > deal.price);
   const summary: DealSummary = {
     total: publishedDeals.length,

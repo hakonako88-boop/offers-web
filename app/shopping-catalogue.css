@@ -1,0 +1,39 @@
+/* Only the homepage shopping catalogue. Keep article and Tesla guide layouts independent. */
+#inicio .catalogueMain .dealGrid { gap:16px; }
+#inicio .catalogueMain .dealCard { min-width:0; align-content:start; }
+#inicio .catalogueMain .dealCard .dealBody { gap:8px; padding:14px; }
+#inicio .catalogueMain .dealCard h3 { font-size:1.04rem; line-height:1.35; margin:0; }
+#inicio .catalogueMain .dealCard .priceCurrent strong { color:#a93205; font-size:1.85rem; }
+#inicio .catalogueMain .dealCard .dealBody .priceRow { padding:8px; gap:6px; }
+#inicio .catalogueMain .dealCard .dealActions { flex-wrap:wrap; }
+#inicio .catalogueMain .dealCard .categoryLabel { padding-right:0; }
+@media(min-width:1100px){
+  #inicio .catalogueWithHighlights { display:grid; grid-template-columns:minmax(0,1fr) clamp(210px,19vw,268px); }
+  #inicio .catalogueMain { grid-area:1/1; min-width:0; }
+  #inicio .catalogueHighlights { grid-area:1/2; }
+  #inicio .catalogueMain .dealGrid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #inicio .catalogueMain .dealGrid>.dealCard { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; }
+  #inicio .catalogueMain .dealCard .imageWrap { grid-area:1/1; height:190px; min-height:0; border-right:0; }
+  #inicio .catalogueMain .dealCard .imageWrap>img { height:100%; min-height:0; padding:42px 12px 22px; object-fit:contain; }
+  #inicio .catalogueMain .dealCard .dealBody { grid-area:2/1; }
+}
+@media(max-width:600px){
+  #inicio .buyerIntro { min-height:0; height:auto; padding:10px 0; }
+  #inicio .buyerIntro .heroCopy { display:grid; grid-template-columns:1fr; grid-template-areas:'headline' 'search'; gap:8px; padding:0; }
+  #inicio .buyerIntro h1 { font-size:22px; line-height:1.15; margin:0; }
+  #inicio .buyerIntro h1 br { display:none; }
+  #inicio .buyerIntro :is(.shoppingHeroArt,.trustList,.heroSearchShortcuts,.heroActions,.heroLead,.heroKicker) { display:none; }
+  #inicio .buyerIntro .heroSearch { margin:0; }
+  #inicio .shoppingCategories { margin-block:8px; }
+  #inicio .catalogueWithHighlights { display:flex; flex-direction:column; }
+  #inicio .catalogueWithHighlights>* { width:100%; min-width:0; }
+  #inicio .catalogueHighlights { order:2; }
+  #inicio .catalogueMain .resultsInsights { display:none; }
+  #inicio .catalogueMain .dealGrid>.dealCard { grid-template-columns:clamp(94px,27vw,140px) minmax(0,1fr); }
+  #inicio .catalogueMain .dealCard .imageWrap { grid-area:1/1; align-self:start; height:170px; min-height:0; }
+  #inicio .catalogueMain .dealCard .imageWrap>img { min-height:0; height:100%; padding:38px 6px 26px; object-fit:contain; }
+  #inicio .catalogueMain .dealCard .dealBody { grid-area:1/2; padding:10px; }
+  #inicio .catalogueMain .dealCard .saveDealButton { top:178px; left:5px; right:auto; }
+  #inicio .catalogueMain .dealCard .storeBadge { left:3px; top:4px; }
+  #inicio .catalogueMain .dealCard .discountBadge { left:3px; bottom:0; padding:4px; }
+}

@@ -219,6 +219,7 @@ const candidates: PublishedDeal[] = (rawOffers as LegacyOffer[]).flatMap((offer)
     || String(offer.source || "") === "nolodejesescapar"
     || /^(?:manual-|aliexpress:)/i.test(String(offer.source_product_id || ""));
   const title = conciseTitle(cleanTitle(offer.title), isVerifiedTelegramOffer ? 18 : 22);
+  const catalogueTitle = cleanTitle(offer.title);
   const hasPublishablePrice = hasDemonstrableSaving || isVerifiedTelegramOffer;
   const hasValidTitle = isVerifiedTelegramOffer ? isValidManualTitle(title) : isUsefulTitle(title);
   if (!id || !price || !hasPublishablePrice || !hasValidTitle || !isWebworthyMiraviaOffer(offer, title, price) || !offer.url || !offer.image || !store || !isSupportedAffiliateUrl(offer.url, store)) return [];
@@ -229,6 +230,7 @@ const candidates: PublishedDeal[] = (rawOffers as LegacyOffer[]).flatMap((offer)
     sourceProductId: String(offer.source_product_id || "").trim() || undefined,
     amazonRadar: offer.store === 'Amazon' ? offer.amazonRadar : undefined,
     title,
+    catalogueTitle,
     store,
     category: classification.category,
     subcategory: classification.subcategory,
