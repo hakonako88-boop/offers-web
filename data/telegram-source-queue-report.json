@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-28T05:13:47.536Z",
+  "updatedAt": "2026-12-28T05:23:16.213Z",
   "summary": {
-    "pending": 2836,
-    "rejected": 436,
-    "duplicate": 46,
+    "pending": 2837,
+    "rejected": 435,
     "ignored": 286,
     "published": 100,
+    "duplicate": 45,
     "needs_review": 134
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101768:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101768,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101768",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101767:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -107,7 +120,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/101760",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-28T04:03:13.042Z",
@@ -240,7 +253,7 @@
       "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101751",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-28T05:13:46.762Z",
+      "lastCheckedAt": "2026-12-28T05:23:15.546Z",
       "nextAttemptAt": ""
     },
     {
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-27T17:36:50.268Z",
       "nextAttemptAt": "2026-12-27T18:17:46.794Z"
-    },
-    {
-      "id": "telegram-una-ganga:101703:amazon:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101703,
-      "store": "Amazon",
-      "status": "needs_review",
-      "attempts": 0,
-      "reason": "Sin ahorro suficiente o fuera de la selección editorial automática",
-      "sourceUrl": "https://t.me/una_ganga/101703",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
