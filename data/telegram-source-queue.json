@@ -73275,9 +73275,9 @@
       "attempts": 3,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-28T19:03:29.132Z",
-      "updatedAt": "2026-12-29T14:15:00.643Z",
-      "lastLookupAt": "2026-12-29T14:13:54.628Z",
-      "checkCount": 13,
+      "updatedAt": "2026-12-29T14:23:37.956Z",
+      "lastLookupAt": "2026-12-29T14:17:15.875Z",
+      "checkCount": 14,
       "lastCountedDiagnosticAt": "2026-12-29T12:43:15.056Z",
       "nextAttemptAt": "2026-12-29T14:12:54.862Z"
     },
@@ -73393,9 +73393,9 @@
       "attempts": 4,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-28T19:03:29.132Z",
-      "updatedAt": "2026-12-29T14:15:00.643Z",
-      "lastLookupAt": "2026-12-29T14:13:54.628Z",
-      "checkCount": 10,
+      "updatedAt": "2026-12-29T14:23:37.956Z",
+      "lastLookupAt": "2026-12-29T14:17:15.875Z",
+      "checkCount": 11,
       "lastCountedDiagnosticAt": "2026-12-29T11:17:38.482Z",
       "nextAttemptAt": "2026-12-29T14:10:30.825Z"
     },
@@ -74842,15 +74842,15 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4ulaixl",
       "status": "pending",
-      "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
+      "reason": "Pendiente de reintento (3/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 2,
+      "attempts": 3,
       "createdAt": "2026-12-29T05:41:06.809Z",
-      "updatedAt": "2026-12-29T13:56:55.995Z",
-      "lastCountedDiagnosticAt": "2026-12-29T13:49:50.870Z",
+      "updatedAt": "2026-12-29T14:23:37.956Z",
+      "lastCountedDiagnosticAt": "2026-12-29T14:18:03.586Z",
       "retryPolicyVersion": "exact-official-page-v1",
-      "nextAttemptAt": "2026-12-29T14:16:55.995Z"
+      "nextAttemptAt": "2026-12-29T15:43:37.956Z"
     },
     {
       "id": "telegram-tecnofertastop:61504:amazon:0",
@@ -75052,15 +75052,14 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/Mm6epn-1CLHLiAC4wkhwqeSxRlSw9XNTDtYE9tzaWNKW4OxdVW0V4jRqQr0Mjfy9_1oLfeIacUVhuTnNw8A2qULm2b9SXW54WWHnqTrkmfP3W4XE_feQ14s-fNTJRihR91Yr0Wi8wTYQZ4mnUSiniumWaRyCTgsbDG3vGgL_MOkk6e16YFQl_xzWdUzGZP-J8fJMb6-_UzbspuyyeSljCUJgJgHeFBKAVfXKVtC8v36WKNXLXprGEeRjN7-VMNzN62_LmC6497rqYeHH8HS3avmb04HH1p58EVahnEAo5Flhb5uW_ODnYc5HVA8a5komp7mPHC1a0O8a0YDxIRyuVQ.jpg",
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4AI500v",
-      "status": "pending",
-      "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
+      "status": "rejected",
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 3,
+      "attempts": 4,
       "createdAt": "2026-12-29T08:00:35.834Z",
-      "updatedAt": "2026-12-29T13:56:55.995Z",
-      "lastCountedDiagnosticAt": "2026-12-29T13:49:50.870Z",
-      "nextAttemptAt": "2026-12-29T14:16:55.995Z"
+      "updatedAt": "2026-12-29T14:23:37.956Z",
+      "lastCountedDiagnosticAt": "2026-12-29T14:18:03.586Z"
     },
     {
       "id": "telegram-brickclones:24712:aliexpress:0",
@@ -75988,12 +75987,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/3OrT1BS",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-29T14:15:46.496Z",
-      "updatedAt": "2026-12-29T14:15:46.496Z"
+      "updatedAt": "2026-12-29T14:23:37.956Z",
+      "lastCountedDiagnosticAt": "2026-12-29T14:18:03.586Z",
+      "nextAttemptAt": "2026-12-29T14:43:37.956Z"
     },
     {
       "id": "telegram-una-ganga:101868:aliexpress:0",
@@ -76007,13 +76008,17 @@
       "store": "AliExpress",
       "merchantUrl": "https://s.click.aliexpress.com/e/_c4cBF8em",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de reintento (1/6)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-29T14:15:46.496Z",
-      "updatedAt": "2026-12-29T14:15:46.496Z"
+      "updatedAt": "2026-12-29T14:23:37.956Z",
+      "lastLookupAt": "2026-12-29T14:17:15.875Z",
+      "checkCount": 1,
+      "lastCountedDiagnosticAt": "2026-12-29T14:23:33.250Z",
+      "nextAttemptAt": "2026-12-29T14:43:37.956Z"
     },
     {
       "id": "telegram-una-ganga:101870:miravia:0",
@@ -76027,12 +76032,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4k6dEzw",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-29T14:15:46.496Z",
-      "updatedAt": "2026-12-29T14:15:46.496Z"
+      "updatedAt": "2026-12-29T14:23:37.956Z",
+      "lastCountedDiagnosticAt": "2026-12-29T14:18:03.586Z",
+      "nextAttemptAt": "2026-12-29T14:43:37.956Z"
     },
     {
       "id": "telegram-una-ganga:101870:miravia:1",
@@ -76046,12 +76053,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4k6dHeG",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-29T14:15:46.496Z",
-      "updatedAt": "2026-12-29T14:15:46.496Z"
+      "updatedAt": "2026-12-29T14:23:37.956Z",
+      "lastCountedDiagnosticAt": "2026-12-29T14:18:03.586Z",
+      "nextAttemptAt": "2026-12-29T14:43:37.956Z"
     },
     {
       "id": "telegram-una-ganga:101872:aliexpress:0",
@@ -76065,13 +76074,16 @@
       "store": "AliExpress",
       "merchantUrl": "https://s.click.aliexpress.com/e/_c32U7KWM",
       "status": "pending",
-      "reason": "",
+      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-29T14:15:46.496Z",
-      "updatedAt": "2026-12-29T14:15:46.496Z"
+      "updatedAt": "2026-12-29T14:23:37.956Z",
+      "lastLookupAt": "2026-12-29T14:17:15.875Z",
+      "checkCount": 1,
+      "nextAttemptAt": "2026-12-29T15:43:37.956Z"
     },
     {
       "id": "telegram-una-ganga:101873:amazon:0",
@@ -76084,13 +76096,15 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/gmruFbstFb0dvColCPHZCETHCyLR3myLT3CFN9m4akJ3hlPddxLdtVU3_OTWGfPcAAVnNa3JI6AmOtCSqsnd-0LcZ7k1Gi0UbOK0T_gvgh2Jq-RPVcinqTsAsbXAFUJeFNbhgc7FQeWl9LQYt7adaZ5bQslRCBugsYAhauBttuoVf6uMpOmzdeSDe2uzZlk9OlGa65QhTKLGEFDnP6QkeEgXrjwX0H-0TQFsdm34p-DcsuAEkEmYuIa-szhhbDg-p-YSr6X3GCjqhtUFtn0rdXbzWKjs-eRFFfWXC52z2ODLZgAvtfxC2C2-lRPWJt4aVod5BfhMZqVHWskDyhLDgQ.jpg",
       "store": "Amazon",
       "merchantUrl": "https://link.amazon/B03iy5dUY",
-      "status": "pending",
-      "reason": "",
+      "status": "needs_review",
+      "reason": "Sin ahorro suficiente o fuera de la selección editorial automática",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-29T14:15:46.496Z",
-      "updatedAt": "2026-12-29T14:15:46.496Z"
+      "updatedAt": "2026-12-29T14:23:39.495Z",
+      "lastCountedDiagnosticAt": "2026-12-29T14:17:22.868Z",
+      "nextAttemptAt": "2026-12-29T14:43:37.956Z"
     },
     {
       "id": "telegram-tiesometro:8397:aliexpress:0",
@@ -76104,13 +76118,17 @@
       "store": "AliExpress",
       "merchantUrl": "https://chz.to/uw0cr",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de reintento (1/6)",
       "sourceWeight": 22,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-29T14:15:46.865Z",
-      "updatedAt": "2026-12-29T14:15:46.865Z"
+      "updatedAt": "2026-12-29T14:23:37.956Z",
+      "lastLookupAt": "2026-12-29T14:17:15.875Z",
+      "checkCount": 1,
+      "lastCountedDiagnosticAt": "2026-12-29T14:23:36.334Z",
+      "nextAttemptAt": "2026-12-29T14:43:37.956Z"
     },
     {
       "id": "telegram-tiesometro:8398:aliexpress:0",
@@ -76124,13 +76142,16 @@
       "store": "AliExpress",
       "merchantUrl": "https://chz.to/n5v5v",
       "status": "pending",
-      "reason": "",
+      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
       "sourceWeight": 22,
       "priority": false,
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-29T14:15:46.865Z",
-      "updatedAt": "2026-12-29T14:15:46.865Z"
+      "updatedAt": "2026-12-29T14:23:37.956Z",
+      "lastLookupAt": "2026-12-29T14:17:15.875Z",
+      "checkCount": 1,
+      "nextAttemptAt": "2026-12-29T15:43:37.956Z"
     }
   ]
 }
