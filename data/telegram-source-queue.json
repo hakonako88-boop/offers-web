@@ -75646,7 +75646,7 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/3XLy1ed",
       "status": "pending",
-      "reason": "Pendiente de reintento (3/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 3,
@@ -75773,14 +75773,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4AI500v",
       "status": "pending",
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 1,
       "createdAt": "2026-12-29T08:00:35.834Z",
-      "updatedAt": "2026-12-29T09:51:53.402Z",
-      "lastCountedDiagnosticAt": "2026-12-29T09:51:52.858Z",
-      "nextAttemptAt": "2026-12-29T10:11:53.402Z"
+      "updatedAt": "2026-12-29T10:15:37.740Z",
+      "lastCountedDiagnosticAt": "2026-12-29T10:15:37.061Z",
+      "nextAttemptAt": "2026-12-29T10:35:37.740Z"
     },
     {
       "id": "telegram-brickclones:24712:aliexpress:0",
@@ -76065,14 +76065,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/3YRwDXD",
       "status": "pending",
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "reason": "Pendiente de reintento (3/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 2,
+      "attempts": 3,
       "createdAt": "2026-12-29T08:58:49.809Z",
-      "updatedAt": "2026-12-29T09:23:29.493Z",
-      "lastCountedDiagnosticAt": "2026-12-29T09:23:28.779Z",
-      "nextAttemptAt": "2026-12-29T10:03:29.493Z"
+      "updatedAt": "2026-12-29T10:15:37.740Z",
+      "lastCountedDiagnosticAt": "2026-12-29T10:15:37.061Z",
+      "nextAttemptAt": "2026-12-29T11:35:37.740Z"
     },
     {
       "id": "telegram-paramanitas:5618:amazon:0",
@@ -76272,13 +76272,15 @@
       "sourceImageUrl": "",
       "store": "Amazon",
       "merchantUrl": "https://amzn.to/4gfEwwf",
-      "status": "pending",
-      "reason": "",
+      "status": "published",
+      "reason": "Oferta verificada y publicada con la afiliación de ChollosAlDía",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
       "createdAt": "2026-12-29T10:13:08.441Z",
-      "updatedAt": "2026-12-29T10:13:08.441Z"
+      "updatedAt": "2026-12-29T10:15:37.740Z",
+      "telegramMessageId": 9818,
+      "resultUrl": "https://www.amazon.es/dp/B0HJTPHZD6?tag=chollos00a-21&linkCode=osi&th=1&psc=1"
     },
     {
       "id": "telegram-una-ganga:101856:aliexpress:0",
@@ -76292,13 +76294,13 @@
       "store": "AliExpress",
       "merchantUrl": "https://s.click.aliexpress.com/e/_c3Pih3zq",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-29T10:13:09.546Z",
-      "updatedAt": "2026-12-29T10:13:09.546Z"
+      "updatedAt": "2026-12-29T10:15:37.740Z"
     }
   ]
 }
