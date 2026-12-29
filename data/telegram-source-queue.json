@@ -73927,10 +73927,10 @@
       "priority": false,
       "attempts": 3,
       "createdAt": "2026-12-29T08:00:35.834Z",
-      "updatedAt": "2026-12-29T20:17:12.391Z",
-      "lastCountedDiagnosticAt": "2026-12-29T20:10:12.227Z",
+      "updatedAt": "2026-12-29T20:44:06.360Z",
+      "lastCountedDiagnosticAt": "2026-12-29T20:44:05.748Z",
       "retryPolicyVersion": "exact-official-page-v1",
-      "nextAttemptAt": "2026-12-29T20:37:12.391Z"
+      "nextAttemptAt": "2026-12-29T21:04:06.360Z"
     },
     {
       "id": "telegram-brickclones:24712:aliexpress:0",
@@ -74958,9 +74958,10 @@
       "priority": false,
       "attempts": 4,
       "createdAt": "2026-12-29T14:15:46.496Z",
-      "updatedAt": "2026-12-29T20:33:40.983Z",
-      "lastCountedDiagnosticAt": "2026-12-29T20:33:40.186Z",
-      "retryPolicyVersion": "exact-official-page-v1"
+      "updatedAt": "2026-12-29T20:44:06.360Z",
+      "lastCountedDiagnosticAt": "2026-12-29T20:44:05.748Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "miraviaSelectionRetry": true
     },
     {
       "id": "telegram-una-ganga:101873:amazon:0",
@@ -75904,7 +75905,7 @@
       "store": "Amazon",
       "merchantUrl": "https://amzn.to/4BX0z2V",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
@@ -75923,12 +75924,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4CqhJqY",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2026-12-29T20:41:07.113Z",
-      "updatedAt": "2026-12-29T20:41:07.113Z"
+      "updatedAt": "2026-12-29T20:44:06.360Z",
+      "lastCountedDiagnosticAt": "2026-12-29T20:44:05.748Z",
+      "nextAttemptAt": "2026-12-29T21:04:06.360Z"
     }
   ]
 }
