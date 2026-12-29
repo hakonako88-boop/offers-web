@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-29T23:13:08.267Z",
+  "updatedAt": "2026-12-29T23:23:19.028Z",
   "summary": {
     "pending": 2823,
     "ignored": 248,
     "published": 92,
     "duplicate": 32,
-    "rejected": 383,
+    "rejected": 384,
     "needs_review": 244
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101907:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101907,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/101907",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101906:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -54,12 +67,12 @@
       "messageId": 101905,
       "store": "Miravia",
       "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "attempts": 2,
+      "reason": "Pendiente de reintento (2/4)",
       "sourceUrl": "https://t.me/una_ganga/101905",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-29T22:42:59.627Z",
-      "nextAttemptAt": "2026-12-29T23:18:33.586Z"
+      "lastCheckedAt": "2026-12-29T23:23:18.482Z",
+      "nextAttemptAt": "2026-12-30T00:03:19.028Z"
     },
     {
       "id": "telegram-una-ganga:101904:amazon:0",
@@ -690,13 +703,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101885,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101885",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-29T22:42:59.627Z",
-      "nextAttemptAt": "2026-12-29T23:18:33.586Z"
+      "lastCheckedAt": "2026-12-29T23:23:18.482Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-tecnofertastop:61518:amazon:0",
@@ -1294,19 +1307,6 @@
       "sourceUrl": "https://t.me/una_ganga/101855",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-29T16:39:12.645Z",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-lacestadelacompra:39221:amazon:0",
-      "source": "telegram-lacestadelacompra",
-      "messageId": 39221,
-      "store": "Amazon",
-      "status": "needs_review",
-      "attempts": 0,
-      "reason": "No se pudo preparar la vista previa: falta precio",
-      "sourceUrl": "https://t.me/laCestadelaCompra/39221",
-      "resultUrl": "",
-      "lastCheckedAt": "",
       "nextAttemptAt": ""
     }
   ]
