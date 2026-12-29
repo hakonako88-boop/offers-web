@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-29T01:33:22.288Z",
+  "updatedAt": "2026-12-29T01:43:19.787Z",
   "summary": {
     "pending": 2818,
     "published": 95,
-    "rejected": 400,
+    "rejected": 401,
     "ignored": 265,
     "needs_review": 206,
     "duplicate": 34
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101831:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101831,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/una_ganga/101831",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-29T01:43:18.922Z",
+      "nextAttemptAt": "2026-12-29T02:03:19.787Z"
+    },
     {
       "id": "telegram-una-ganga:101830:amazon:0",
       "source": "telegram-una-ganga",
@@ -1002,13 +1015,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101796,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101796",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-29T01:13:50.556Z",
-      "nextAttemptAt": "2026-12-29T01:33:51.377Z"
+      "lastCheckedAt": "2026-12-29T01:43:18.922Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-tiesometro:8391:aliexpress:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-28T17:19:05.191Z",
       "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:101779:aliexpress:0",
-      "source": "telegram-una-ganga",
-      "messageId": 101779,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "AliExpress: ficha localizada sin superar selección o control de duplicados; volver a comprobar",
-      "sourceUrl": "https://t.me/una_ganga/101779",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": "2026-12-29T00:10:11.499Z"
     }
   ]
 }
