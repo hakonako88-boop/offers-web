@@ -7,6 +7,10 @@
 #inicio .catalogueMain .dealCard .dealBody .priceRow { padding:8px; gap:6px; }
 #inicio .catalogueMain .dealCard .dealActions { flex-wrap:wrap; }
 #inicio .catalogueMain .dealCard .categoryLabel { padding-right:0; }
+#inicio .advancedFilters summary { cursor:pointer; display:flex; align-items:center; gap:.4rem; min-height:44px; }
+#inicio .advancedFilters summary::after { content:""; margin-inline-start:auto; width:.5rem; height:.5rem; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+#inicio .advancedFilters[open] summary::after { transform:rotate(225deg); }
+#inicio .advancedFilters summary:focus-visible { outline:3px solid #006653; outline-offset:2px; }
 @media(min-width:1100px){
   #inicio .catalogueWithHighlights { display:grid; grid-template-columns:minmax(0,1fr) clamp(210px,19vw,268px); }
   #inicio .catalogueMain { grid-area:1/1; min-width:0; }
