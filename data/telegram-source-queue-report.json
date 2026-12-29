@@ -1,14 +1,40 @@
 {
-  "updatedAt": "2026-12-29T14:23:37.956Z",
+  "updatedAt": "2026-12-29T14:28:19.770Z",
   "summary": {
-    "pending": 2815,
-    "rejected": 386,
-    "duplicate": 34,
+    "pending": 2817,
     "ignored": 261,
     "published": 94,
-    "needs_review": 226
+    "rejected": 384,
+    "duplicate": 33,
+    "needs_review": 227
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101874:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101874,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Producto localizado; pendiente de selección para publicar",
+      "sourceUrl": "https://t.me/una_ganga/101874",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
+    {
+      "id": "telegram-tecnofertastop:61515:amazon:0",
+      "source": "telegram-tecnofertastop",
+      "messageId": 61515,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
+      "sourceUrl": "https://t.me/tecnofertastop/61515",
+      "resultUrl": "",
+      "lastCheckedAt": "2026-12-29T14:27:44.078Z",
+      "nextAttemptAt": "2026-12-29T14:48:19.770Z"
+    },
     {
       "id": "telegram-tiesometro:8398:aliexpress:0",
       "source": "telegram-tiesometro",
@@ -40,9 +66,9 @@
       "source": "telegram-una-ganga",
       "messageId": 101873,
       "store": "Amazon",
-      "status": "pending",
+      "status": "needs_review",
       "attempts": 1,
-      "reason": "Ningún resultado superó la verificación de producto y oferta (1/3)",
+      "reason": "Sin ahorro suficiente o fuera de la selección editorial automática",
       "sourceUrl": "https://t.me/una_ganga/101873",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-29T14:17:22.868Z",
@@ -627,7 +653,7 @@
       "store": "AliExpress",
       "status": "pending",
       "attempts": 2,
-      "reason": "Pendiente de reintento (2/6)",
+      "reason": "Producto localizado; pendiente de selección y nueva comprobación del precio",
       "sourceUrl": "https://t.me/BrickClones/24713",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-29T13:37:44.190Z",
@@ -664,13 +690,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101849,
       "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
       "sourceUrl": "https://t.me/una_ganga/101849",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-29T14:18:03.586Z",
-      "nextAttemptAt": ""
+      "lastCheckedAt": "2026-12-29T14:28:18.977Z",
+      "nextAttemptAt": "2026-12-29T14:48:19.770Z"
     },
     {
       "id": "telegram-brickclones:24711:aliexpress:0",
@@ -1281,32 +1307,6 @@
       "sourceUrl": "https://t.me/paramanitas/5615",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-28T21:48:05.123Z",
-      "nextAttemptAt": "2026-12-28T22:23:35.219Z"
-    },
-    {
-      "id": "telegram-paramanitas:5615:amazon:6",
-      "source": "telegram-paramanitas",
-      "messageId": 5615,
-      "store": "Amazon",
-      "status": "needs_review",
-      "attempts": 1,
-      "reason": "No se pudo preparar la vista previa: falta precio",
-      "sourceUrl": "https://t.me/paramanitas/5615",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-28T21:48:03.283Z",
-      "nextAttemptAt": "2026-12-28T22:23:35.219Z"
-    },
-    {
-      "id": "telegram-paramanitas:5615:amazon:5",
-      "source": "telegram-paramanitas",
-      "messageId": 5615,
-      "store": "Amazon",
-      "status": "needs_review",
-      "attempts": 1,
-      "reason": "No se pudo preparar la vista previa: falta precio",
-      "sourceUrl": "https://t.me/paramanitas/5615",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-28T21:48:01.322Z",
       "nextAttemptAt": "2026-12-28T22:23:35.219Z"
     }
   ]
