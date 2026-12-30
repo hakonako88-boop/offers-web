@@ -75052,9 +75052,10 @@
       "priority": false,
       "attempts": 4,
       "createdAt": "2026-12-30T03:41:18.251Z",
-      "updatedAt": "2026-12-30T10:12:43.758Z",
-      "lastCountedDiagnosticAt": "2026-12-30T10:12:42.870Z",
-      "retryPolicyVersion": "exact-official-page-v1"
+      "updatedAt": "2026-12-30T10:15:29.305Z",
+      "lastCountedDiagnosticAt": "2026-12-30T10:15:28.550Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "miraviaSelectionRetry": true
     },
     {
       "id": "telegram-una-ganga:101921:aliexpress:0",
@@ -75262,14 +75263,16 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/hqaoZ1Md80maOzGeeOkTH5r6aUj-9OjymTJX1JyDrVK1_qAti1L_7P8iBWakRuSs0IenyvVWfbFGDerX6ASejgoy3OILYA31-iagpox92eO5cNYvHywpB7jSvW3qDCTjrvG3KJwc4RLyd5r3TslCQn53vwbWbSAz3He_FSN8g4PzIXOYDsBEY5p50dia4aMJHEjc1bU9I7qRDwksS9BZMUF5Ej7eVwi2hjdNi8xy_6RPGggNwXojsMBPT3dZ7V4goqmbERfQYS6LPc-pK352kxbIHEeEbIW_KnHskrHeneGd7hujsqarauMaXY20-7fEOallMLUy3XfMvw5HGQEY6A.jpg",
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/3Ur9KIS",
-      "status": "rejected",
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 4,
+      "attempts": 1,
       "createdAt": "2026-12-30T06:40:55.871Z",
-      "updatedAt": "2026-12-30T10:12:43.758Z",
-      "lastCountedDiagnosticAt": "2026-12-30T10:12:42.870Z"
+      "updatedAt": "2026-12-30T10:15:29.305Z",
+      "lastCountedDiagnosticAt": "2026-12-30T10:15:28.550Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "nextAttemptAt": "2026-12-30T10:35:29.305Z"
     },
     {
       "id": "telegram-lacestadelacompra:39227:amazon:0",
@@ -75984,7 +75987,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-30T10:10:23.293Z",
-      "updatedAt": "2026-12-30T10:12:43.758Z"
+      "updatedAt": "2026-12-30T10:15:29.305Z"
     },
     {
       "id": "telegram-errores-de-precio:15903:amazon:0",
@@ -76017,7 +76020,7 @@
       "store": "Amazon",
       "merchantUrl": "https://amzn.to/4amuINj",
       "status": "pending",
-      "reason": "",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
