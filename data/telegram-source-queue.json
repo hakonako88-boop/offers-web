@@ -74929,7 +74929,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-29T23:02:42.905Z",
-      "updatedAt": "2026-12-30T08:44:28.523Z"
+      "updatedAt": "2026-12-30T08:46:55.350Z"
     },
     {
       "id": "telegram-una-ganga:101907:amazon:0",
@@ -74992,7 +74992,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-29T23:41:04.841Z",
-      "updatedAt": "2026-12-30T08:44:28.523Z"
+      "updatedAt": "2026-12-30T08:46:55.350Z"
     },
     {
       "id": "telegram-tecnofertastop:61525:amazon:0",
@@ -75230,9 +75230,10 @@
       "priority": false,
       "attempts": 4,
       "createdAt": "2026-12-30T02:41:16.497Z",
-      "updatedAt": "2026-12-30T08:44:28.523Z",
-      "lastCountedDiagnosticAt": "2026-12-30T08:43:39.252Z",
-      "retryPolicyVersion": "exact-official-page-v1"
+      "updatedAt": "2026-12-30T08:46:55.350Z",
+      "lastCountedDiagnosticAt": "2026-12-30T08:46:54.607Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "miraviaSelectionRetry": true
     },
     {
       "id": "telegram-una-ganga:101918:aliexpress:0",
@@ -75419,14 +75420,16 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/DCn0yMVOvs98duMN2UkFWqxNJ2Nwo_5Wa7KcK6V5upxPfHf90RsqXx357l_DFGP6zxWgPS0YLitZjKYsYXcrYxUwyaGui7EXQEGUFVsxmjgjTqbRlbl-_x2Kd7ZreQh4qV-bunIk05merhThtExDz9dB2sRVgeHRQV5a6N1cMBbXgIonoNv1i2TkQI2oilF-JBxdAINRQOu5eXdREbTPqXRTT7ntRJZ6mSKjqOKqMjXVsBqYejVrocDBjvdQKPN9uYeMjulLZF4lOBb-eu3UGw-yAfR_IqjeAYgnHqLLdfcQ3AHZwcwSn6RxkeJcDywjOoEB4_wKW-pQDKsfHO7kwQ.jpg",
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4gPM5cY",
-      "status": "rejected",
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
+      "status": "pending",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 4,
+      "attempts": 1,
       "createdAt": "2026-12-30T05:40:56.814Z",
-      "updatedAt": "2026-12-30T08:44:28.523Z",
-      "lastCountedDiagnosticAt": "2026-12-30T08:43:39.252Z"
+      "updatedAt": "2026-12-30T08:46:55.350Z",
+      "lastCountedDiagnosticAt": "2026-12-30T08:46:54.607Z",
+      "retryPolicyVersion": "exact-official-page-v1",
+      "nextAttemptAt": "2026-12-30T09:06:55.350Z"
     },
     {
       "id": "telegram-tecnofertastop:61526:amazon:0",
@@ -75570,7 +75573,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-30T07:19:22.925Z",
-      "updatedAt": "2026-12-30T08:44:28.523Z"
+      "updatedAt": "2026-12-30T08:46:55.350Z"
     },
     {
       "id": "telegram-tiesometro:8404:aliexpress:0",
@@ -75590,7 +75593,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-30T07:19:23.247Z",
-      "updatedAt": "2026-12-30T08:44:28.523Z"
+      "updatedAt": "2026-12-30T08:46:55.350Z"
     },
     {
       "id": "telegram-una-ganga:101931:amazon:0",
@@ -75631,7 +75634,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-30T07:53:53.708Z",
-      "updatedAt": "2026-12-30T08:44:28.523Z"
+      "updatedAt": "2026-12-30T08:46:55.350Z"
     },
     {
       "id": "telegram-brickclones:24720:aliexpress:0",
@@ -75914,7 +75917,7 @@
       "store": "Amazon",
       "merchantUrl": "https://amzn.to/4umKMrL",
       "status": "pending",
-      "reason": "Producto localizado; pendiente de selección para publicar",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
@@ -75956,7 +75959,7 @@
       "store": "Amazon",
       "merchantUrl": "https://link.amazon/B001HDPFD",
       "status": "pending",
-      "reason": "Producto localizado; pendiente de selección para publicar",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceWeight": 24,
       "priority": false,
       "attempts": 0,
@@ -76017,7 +76020,7 @@
       "store": "Amazon",
       "merchantUrl": "https://www.amazon.es/dp/B0FDFB3SNP?tag=kodiadictos0a-21&amp;linkCode=ogi&amp;th=1&amp;psc=1",
       "status": "pending",
-      "reason": "Producto localizado; pendiente de selección para publicar",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceWeight": 40,
       "priority": true,
       "attempts": 0,
