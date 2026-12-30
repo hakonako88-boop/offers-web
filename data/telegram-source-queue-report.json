@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-30T05:02:36.683Z",
+  "updatedAt": "2026-12-30T05:13:02.176Z",
   "summary": {
-    "pending": 2832,
+    "pending": 2831,
     "duplicate": 31,
-    "ignored": 248,
-    "rejected": 388,
+    "ignored": 249,
+    "rejected": 389,
     "needs_review": 244,
     "published": 89
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:101924:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 101924,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/una_ganga/101924",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:101923:miravia:0",
       "source": "telegram-una-ganga",
@@ -16,7 +29,7 @@
       "store": "Miravia",
       "status": "pending",
       "attempts": 1,
-      "reason": "Pendiente de reintento (1/4)",
+      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
       "sourceUrl": "https://t.me/una_ganga/101923",
       "resultUrl": "",
       "lastCheckedAt": "2026-12-30T04:52:55.543Z",
@@ -248,13 +261,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101908,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101908",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-30T03:43:26.133Z",
-      "nextAttemptAt": "2026-12-30T05:03:26.864Z"
+      "lastCheckedAt": "2026-12-30T05:13:01.576Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:101907:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-29T20:05:50.538Z",
       "nextAttemptAt": "2026-12-29T22:45:58.878Z"
-    },
-    {
-      "id": "telegram-tiesometro:8396:aliexpress:0",
-      "source": "telegram-tiesometro",
-      "messageId": 8396,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 5,
-      "reason": "Pendiente de reintento (5/6)",
-      "sourceUrl": "https://t.me/tiesometro/8396",
-      "resultUrl": "",
-      "lastCheckedAt": "2026-12-29T19:36:52.276Z",
-      "nextAttemptAt": "2026-12-29T23:37:29.054Z"
     }
   ]
 }
