@@ -534,14 +534,14 @@
       "id": "telegram-errores-de-precio:15929:amazon:0",
       "seenAt": "2026-12-31T20:11:24.317Z",
       "disposition": "published"
+    },
+    {
+      "id": "nolodejesescapar:https://nolodejesescapar.com/pccooler-rz620m-x-bk/",
+      "seenAt": "2026-12-31T20:29:22.245Z",
+      "disposition": "duplicate"
     }
   ],
   "retryAfter": {
-    "telegram-tecnofertastop:61580:amazon:0": "2026-12-31T20:25:26.036Z",
-    "telegram-tecnofertastop:61579:amazon:0": "2026-12-31T20:25:26.036Z",
-    "telegram-errores-de-precio:15926:amazon:0": "2026-12-31T20:25:26.036Z",
-    "telegram-una-ganga:102072:amazon:0": "2026-12-31T20:25:26.036Z",
-    "telegram-lacestadelacompra:39233:amazon:0": "2026-12-31T20:25:26.036Z",
     "chollometro-subiendo:https://www.chollometro.com/ofertas/pala-plegable-5-funciones-estructura-de-acero-plegable-incluye-estuche-2137255?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=pala-plegable-5-funciones-estructura-de-acero-plegable-incluye-estuche-2137255": "2026-12-31T20:46:37.103Z",
     "chollometro-subiendo:https://www.chollometro.com/ofertas/topeak-power-lever-ii-alicates-cadena-bicicleta-1045eur-2137929?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=topeak-power-lever-ii-alicates-cadena-bicicleta-1045eur-2137929": "2026-12-31T21:10:58.085Z",
     "telegram-paramanitas:5638:amazon:0": "2026-12-31T21:10:58.085Z",
@@ -568,24 +568,28 @@
     "chollometro-subiendo:https://www.chollometro.com/ofertas/36-latas-de-alhambra-especial-cerveza-lager-fermentacion-lenta-3-packs-12-latas-x-33cl-36-latas-050eur-lata-2137897?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=36-latas-de-alhambra-especial-cerveza-lager-fermentacion-lenta-3-packs-12-latas-x-33cl-36-latas-050eur-lata-2137897": "2027-01-01T00:11:49.389Z",
     "telegram-una-ganga:102081:amazon:0": "2027-01-01T00:11:49.389Z",
     "telegram-lacestadelacompra:39236:amazon:0": "2027-01-01T00:11:49.389Z",
-    "telegram-una-ganga:102078:amazon:0": "2027-01-01T00:11:49.389Z"
+    "telegram-una-ganga:102078:amazon:0": "2027-01-01T00:11:49.389Z",
+    "chollometro-subiendo:https://www.chollometro.com/ofertas/pack-de-4-sujetalibros-de-metal-pesado-aselected-2-pares-negro-2138058?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=pack-de-4-sujetalibros-de-metal-pesado-aselected-2-pares-negro-2138058": "2027-01-01T00:29:39.303Z",
+    "telegram-una-ganga:102083:amazon:0": "2027-01-01T00:29:39.303Z",
+    "telegram-lacestadelacompra:39237:amazon:0": "2027-01-01T00:29:39.303Z"
   },
-  "lastCheckedAt": "2026-12-31T20:20:14.172Z",
-  "micholloLastCheckedAt": "2026-12-31T14:22:30.598Z",
+  "lastCheckedAt": "2026-12-31T20:29:22.245Z",
+  "micholloLastCheckedAt": "2026-12-31T20:29:22.245Z",
   "sourceHealth": [
     {
       "source": "telegram-source-queue",
       "status": "ok",
-      "found": 149
+      "found": 148
     },
     {
       "source": "chollometro-subiendo",
       "status": "ok",
-      "found": 29
+      "found": 30
     },
     {
       "source": "michollo",
-      "status": "deferred"
+      "status": "ok",
+      "found": 10
     },
     {
       "source": "nolodejesescapar",
@@ -593,5 +597,16 @@
       "found": 100
     }
   ],
-  "queueChecks": {}
+  "queueChecks": {
+    "telegram-una-ganga:102083:amazon:0": {
+      "checkedAt": "2026-12-31T20:29:31.851Z",
+      "status": "candidate",
+      "reason": "Ningún resultado superó la verificación de producto y oferta"
+    },
+    "telegram-lacestadelacompra:39237:amazon:0": {
+      "checkedAt": "2026-12-31T20:29:34.117Z",
+      "status": "candidate",
+      "reason": "Ningún resultado superó la verificación de producto y oferta"
+    }
+  }
 }
