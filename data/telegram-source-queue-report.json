@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2026-12-31T03:13:31.845Z",
+  "updatedAt": "2026-12-31T03:23:55.820Z",
   "summary": {
     "pending": 2921,
     "duplicate": 36,
     "ignored": 231,
-    "rejected": 357,
+    "rejected": 358,
     "needs_review": 288,
     "published": 85
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:102032:amazon:0",
+      "source": "telegram-una-ganga",
+      "messageId": 102032,
+      "store": "Amazon",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de una consulta de Amazon para este producto",
+      "sourceUrl": "https://t.me/una_ganga/102032",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:102031:aliexpress:0",
       "source": "telegram-una-ganga",
@@ -981,8 +994,8 @@
       "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
       "sourceUrl": "https://t.me/una_ganga/101973",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-31T02:53:46.960Z",
-      "nextAttemptAt": "2026-12-31T03:13:47.664Z"
+      "lastCheckedAt": "2026-12-31T03:23:54.992Z",
+      "nextAttemptAt": "2026-12-31T03:43:55.820Z"
     },
     {
       "id": "telegram-una-ganga:102008:miravia:0",
@@ -1210,13 +1223,13 @@
       "source": "telegram-una-ganga",
       "messageId": 101990,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/101990",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-31T00:23:47.324Z",
-      "nextAttemptAt": "2026-12-31T01:43:48.133Z"
+      "lastCheckedAt": "2026-12-31T03:23:54.992Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-ofertos:48337:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "2026-12-31T00:47:37.431Z",
       "nextAttemptAt": "2026-12-31T01:07:38.040Z"
-    },
-    {
-      "id": "telegram-tecnofertastop:61547:aliexpress:0",
-      "source": "telegram-tecnofertastop",
-      "messageId": 61547,
-      "store": "AliExpress",
-      "status": "pending",
-      "attempts": 0,
-      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
-      "sourceUrl": "https://t.me/tecnofertastop/61547",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
