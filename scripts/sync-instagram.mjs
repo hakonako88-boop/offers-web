@@ -35,7 +35,8 @@ const missing = Object.entries({
   INSTAGRAM_ACCESS_TOKEN: config.accessToken,
 }).filter(([, value]) => !value).map(([key]) => key);
 if (missing.length) {
-  console.log(`Instagram publication skipped: missing ${missing.join(', ')}.`);
+  const reason = `Falta configurar en GitHub: ${missing.join(', ')}. No se ha publicado nada.`;
+  console.log(checkOnly ? '::error::' + reason : '::notice::' + reason);
   process.exit(checkOnly ? 1 : 0);
 }
 
