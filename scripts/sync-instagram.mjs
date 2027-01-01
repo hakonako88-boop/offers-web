@@ -120,18 +120,41 @@ if (!window.allowed) {
 }
 
 const offers = readJson(OFFERS_FILE, []);
+// Arranque: solo la ficha revisada, sin forzar horarios ni sustituir el producto.
+const firstId = process.env.INSTAGRAM_FIRST_OFFER || '';
+if (firstId && state.published.length) {
+  report('Ya hay una publicación confirmada. Se cancela el arranque.');
+  process.exit(0);
+}
+const catalogue = firstId ? offers.filter(item =>
+  publicOfferId(item) === firstId &&
+  String(item.price || '').replace(/\s/gu, '') === process.env.INSTAGRAM_FIRST_PRICE &&
+  String(item.image || '') === '/tg/' + firstId + '.jpg'
+) : offers;
+if (firstId && catalogue.length !== 1) throw new Error('Oferta de estreno ausente, ambigua o modificada. No se publica.');
 const recent = await checkConnection();
 const excluded = { published: [...state.published] };
 let offer, imageUrl;
 let unavailable = 0;
 for (let i = 0; i < 6; i++) {
-  const candidate = selectInstagramOffer(offers, excluded, { siteUrl: config.siteUrl });
+  const candidate = selectInstagramOffer(catalogue, excluded, { siteUrl: config.siteUrl });
   if (!candidate) break;
   const offerId = publicOfferId(candidate);
   excluded.published.push({ offerId }); // Solo en memoria, no cuenta como envío.
   const detail = `${config.siteUrl.replace(/\/$/u, '')}/oferta/${encodeURIComponent(offerId)}/`;
   if (recent.some(item => item.caption?.includes(detail))) continue;
   const image = instagramImageUrl(candidate, config.siteUrl);
+  if (firstId) {
+    const page = await fetch(detail, { redirect: 'error', signal: AbortSignal.timeout(12_000) });
+    const html = await page.text();
+    const title = html.match(/<title>([^<]+)<\/title>/iu)?.[1] || '';
+    if (!page.ok || !title.includes('Philips Lumea') ||
+        !title.replace(/\s/gu, '').includes('por' + process.env.INSTAGRAM_FIRST_PRICE + '|') ||
+        !html.includes('pdt.tradedoubler.com') || !candidate.title.includes('BRI920/00')) {
+      throw new Error('Ficha o precio del estreno no verificables. No se publica.');
+    }
+    candidate.title = 'Philips Lumea Serie 7000 · Depiladora IPL BRI920/00 en MediaMarkt';
+  }
   if (!(await verifyPublicImage(image))) {
     unavailable++;
     continue;
@@ -181,3 +204,11 @@ writeJson(STATE_FILE, {
   lastResult: 'published',
 });
 report('Meta confirmó la publicación. Se ha actualizado el historial local de la ejecución.');
+try {
+  const media = await graph(`${encodeURIComponent(publishedMedia.id)}?fields=permalink`);
+  if (/^https:\/\/(?:www\.)?instagram\.com\/p\/[a-zA-Z0-9_-]+\/?$/u.test(media.permalink)) {
+    report('Ver publicación: ' + media.permalink);
+  }
+} catch {
+  console.log('Envío confirmado; enlace público no disponible todavía.');
+}
