@@ -1,0 +1,53 @@
+name: Instagram de Chollos al Día
+
+on:
+  workflow_dispatch: # Solo comprueba el perfil, nunca publica.
+  schedule:
+    - cron: '36 7-20 * * *' # El programa aplica el horario de Madrid.
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-publicaciones
+  cancel-in-progress: false
+
+jobs:
+  instagram:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.INSTAGRAM_AUTO_PUBLISH != 'false')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Probar selección y publicación simulada
+        run: node --test tests/instagram-*.test.mjs
+      - name: Comprobar la cuenta o publicar si corresponde
+        id: instagram
+        env:
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_GRAPH_PROVIDER: ${{ vars.INSTAGRAM_GRAPH_PROVIDER || 'facebook' }}
+          INSTAGRAM_CHECK_ONLY: ${{ github.event_name != 'schedule' }}
+        run: |
+          node scripts/sync-instagram.mjs
+          if test -f data/instagram-publications.json && test -n "$(git status --porcelain -- data/instagram-publications.json)"; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Guardar solo las publicaciones confirmadas
+        if: github.event_name == 'schedule' && steps.instagram.outputs.published == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/instagram-publications.json
+          git commit -m "Guardar publicación de Instagram [instagram-state]"
+          for intento in 1 2 3; do
+            git pull --rebase origin main
+            git push origin HEAD:main && exit 0
+          done
+          exit 1

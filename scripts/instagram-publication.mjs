@@ -44,7 +44,9 @@ export function selectInstagramOffer(offers = [], state = {}, { now = new Date()
       return id
         && !publishedIds.has(id)
         && !isGamingOffer(offer)
-        && stamp(offer) >= recentCutoff
+        && stamp(offer) >= recentCutoff && stamp(offer) <= now.getTime()
+        && !offer.expired && !offer.removed && !offer.hidden
+        && !/^(?:expired|deleted|rejected|inactive|sold_out)$/iu.test(compact(offer.status))
         && compact(offer.title).length >= 8
         && compact(offer.price)
         && instagramImageUrl(offer, siteUrl)
@@ -80,22 +82,22 @@ export function instagramCaption(offer = {}, siteUrl = 'https://chollosaldia.com
   const title = compact(offer.title).slice(0, 150);
   const store = compact(offer.store || 'Tienda');
   const price = compact(offer.price);
-  const text = compact(offer.text);
-  const previous = compact(offer.previousPrice || offer.previous_price || text.match(/Antes:\s*([^→\n]+)/iu)?.[1] || '');
+  const text = String(offer.text || '');
+  const previous = compact(offer.previousPrice || offer.previous_price || text.match(/Antes:\s*(\d[\d.,]*\s*€)/iu)?.[1] || '');
   const discount = offerDiscount(offer);
   const coupon = compact(offer.coupon || text.match(/Cup[oó]n:\s*([A-Z0-9-]{3,24})/iu)?.[1] || '');
   const detailUrl = `${String(siteUrl).replace(/\/$/u, '')}/oferta/${encodeURIComponent(id)}/`;
-  return [
-    `🔥 ${title}`,
-    '',
+  const facts = [
     `💶 Precio: ${price}`,
     previous ? `📛 Antes: ${previous}` : '',
     discount ? `📉 Descuento: -${discount}%` : '',
     coupon ? `🎟️ Cupón: ${coupon}` : '',
-    '',
-    `🔎 Oferta y condiciones: ${detailUrl}`,
-    '👉 Más chollos en el enlace de la bio',
-    '',
+  ].filter(Boolean).join('\n');
+  return [
+    `🔥 ${title}`,
+    facts,
+    `🔎 Oferta y condiciones: ${detailUrl}\n👉 Más chollos en el enlace de la bio`,
+    'Publicidad · Enlace de afiliado',
     `#ChollosAlDia #Ofertas #Chollos #${store.replace(/[^\p{L}\p{N}]/gu, '')}`,
-  ].filter((line, index) => line || [1, 6, 9].includes(index)).join('\n').slice(0, 2_000);
+  ].join('\n\n').slice(0, 2_000);
 }

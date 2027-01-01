@@ -9,6 +9,21 @@ import {
 
 const recent = Math.floor(Date.parse('2026-08-31T12:00:00+02:00') / 1000);
 
+test('excluye ofertas futuras, agotadas, ocultas y retiradas', () => {
+  const now = new Date(recent * 1000);
+  const offer = { message_id: 7, title: 'Pizarra de madera', price: '12 €', image: '/tg/7.jpg', date: recent };
+  for (const fields of [{ date: recent + 1 }, { expired: true }, { hidden: true }, { removed: true }, { status: 'sold_out' }]) {
+    assert.equal(selectInstagramOffer([{ ...offer, ...fields }], {}, { now }), null);
+  }
+});
+
+test('separa precio, ficha y publicidad sin arrastrar el resto del texto', () => {
+  const caption = instagramCaption({ message_id: 25, title: 'Pizarra de madera', price: '12 €', text: 'Antes: 22 €\nAhora: 12 €' });
+  assert.match(caption, /12 €\n📛 Antes: 22 €\n\n🔎/u);
+  assert.match(caption, /Publicidad · Enlace de afiliado/u);
+  assert.doesNotMatch(caption, /Ahora:|\n\n\n/u);
+});
+
 test('selects a recent visual offer that has not been posted to Instagram', () => {
   const offers = [
     { source_product_id: 'a1', title: 'Auriculares con cancelación de ruido', price: '29,99 €', store: 'AliExpress', image: '/tg/a1.jpg', date: recent, text: 'DESCUENTO: 40%' },
