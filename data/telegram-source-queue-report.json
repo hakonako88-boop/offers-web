@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2027-01-01T02:03:27.314Z",
+  "updatedAt": "2027-01-01T02:13:41.303Z",
   "summary": {
     "pending": 2906,
-    "ignored": 204,
-    "published": 64,
+    "published": 63,
+    "ignored": 203,
     "needs_review": 377,
-    "rejected": 319,
+    "rejected": 320,
     "duplicate": 38
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:102100:aliexpress:0",
+      "source": "telegram-una-ganga",
+      "messageId": 102100,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/una_ganga/102100",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:102099:miravia:0",
       "source": "telegram-una-ganga",
@@ -1184,13 +1197,13 @@
       "source": "telegram-una-ganga",
       "messageId": 102070,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/102070",
       "resultUrl": "",
-      "lastCheckedAt": "2026-12-31T23:54:24.494Z",
-      "nextAttemptAt": "2027-01-01T01:14:25.215Z"
+      "lastCheckedAt": "2027-01-01T02:13:40.737Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-tecnofertastop:61580:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": "2026-12-31T23:33:23.815Z"
-    },
-    {
-      "id": "telegram-lacestadelacompra:39232:amazon:0",
-      "source": "telegram-lacestadelacompra",
-      "messageId": 39232,
-      "store": "Amazon",
-      "status": "needs_review",
-      "attempts": 0,
-      "reason": "No se pudo preparar la vista previa: falta precio",
-      "sourceUrl": "https://t.me/laCestadelaCompra/39232",
-      "resultUrl": "",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
