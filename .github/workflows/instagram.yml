@@ -1,9 +1,6 @@
 name: Instagram de Chollos al Día
 
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/instagram.yml']
   workflow_dispatch: # Solo comprueba el perfil, nunca publica.
   schedule:
     - cron: '36 7-20 * * *' # El programa aplica el horario de Madrid.
@@ -17,7 +14,7 @@ concurrency:
 
 jobs:
   instagram:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.INSTAGRAM_AUTO_PUBLISH != 'false') && (github.event_name != 'push' || (github.run_attempt == 1 && github.event.head_commit.message == 'Instagram ofertas del dia [instagram-batch]'))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.INSTAGRAM_AUTO_PUBLISH != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -50,8 +47,6 @@ jobs:
             /scripts/editorial-interest.mjs
             /scripts/instagram-publication.mjs
             /scripts/sync-instagram.mjs
-            /scripts/instagram-today.mjs
-            /data/instagram-batch.json
             /tests/instagram-*.test.mjs
             /data/offers.json
             /data/instagram-publications.json
@@ -69,17 +64,14 @@ jobs:
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_GRAPH_PROVIDER: ${{ vars.INSTAGRAM_GRAPH_PROVIDER || 'facebook' }}
-          INSTAGRAM_CHECK_ONLY: ${{ github.event_name == 'workflow_dispatch' }}
-          INSTAGRAM_BATCH_TODAY: ${{ github.event_name == 'push' }}
+          INSTAGRAM_CHECK_ONLY: ${{ github.event_name != 'schedule' }}
         run: |
-          result=0
-          node scripts/sync-instagram.mjs || result=$?
+          node scripts/sync-instagram.mjs
           if test -f data/instagram-publications.json && test -n "$(git status --porcelain -- data/instagram-publications.json)"; then
             echo "published=true" >> "$GITHUB_OUTPUT"
           fi
-          exit "$result"
       - name: Guardar solo las publicaciones confirmadas
-        if: always() && !cancelled() && github.event_name != 'workflow_dispatch' && steps.instagram.outputs.published == 'true'
+        if: github.event_name == 'schedule' && steps.instagram.outputs.published == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

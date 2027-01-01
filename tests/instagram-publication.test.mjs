@@ -17,6 +17,15 @@ test('excluye ofertas futuras, agotadas, ocultas y retiradas', () => {
   }
 });
 
+test('el envío general no recupera la cerveza pendiente al día siguiente', () => {
+  const now = new Date(recent * 1000);
+  const base = { message_id: 7, price: '12 €', image: '/tg/7.jpg', date: recent };
+  for (const title of ['Cerveza lager especial', 'Pack de cervezas', 'Alhambra Especial 12 botellas']) {
+    assert.equal(selectInstagramOffer([{ ...base, title }], {}, { now }), null);
+  }
+  assert.ok(selectInstagramOffer([{ ...base, title: 'Cafetera italiana' }], {}, { now }));
+});
+
 test('separa precio, ficha y publicidad sin arrastrar el resto del texto', () => {
   const caption = instagramCaption({ message_id: 25, title: 'Pizarra de madera', price: '12 €', text: 'Antes: 22 €\nAhora: 12 €' });
   assert.match(caption, /12 €\n📛 Antes: 22 €\n\n🔎/u);

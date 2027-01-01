@@ -121,15 +121,6 @@ if (checkOnly) {
 }
 const state = readJson(STATE_FILE, { published: [] });
 if (!Array.isArray(state?.published)) throw new Error('Historial de Instagram no válido.');
-if (process.env.INSTAGRAM_BATCH_TODAY === 'true') {
-  const {publishAlbums} = await import('./instagram-today.mjs');
-  await publishAlbums({
-    batch:readJson(path.join(ROOT,'data','instagram-batch.json'),null),
-    offers:readJson(OFFERS_FILE,[]),state,recent:await checkConnection(),config,graph,
-    verifyPublicImage,verifyPublicDetail,save:value=>writeJson(STATE_FILE,value),report,
-  });
-  process.exit(0);
-}
 const force = String(process.env.INSTAGRAM_FORCE || '').toLowerCase() === 'true';
 const window = instagramPublicationWindow(state, { force });
 if (!window.allowed) {

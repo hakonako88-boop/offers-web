@@ -44,6 +44,8 @@ export function selectInstagramOffer(offers = [], state = {}, { now = new Date()
       return id
         && !publishedIds.has(id)
         && !isGamingOffer(offer)
+        // No promocionar bebidas con alcohol desde el publicador general.
+        && !/\b(?:cervezas?|alhambra especial|mahou maestra|whisk(?:e)?y|ginebra|vodka|ron añejo|vino (?:tinto|blanco|rosado)|licor|champ[aá]n)\b/iu.test(compact(offer.title))
         && stamp(offer) >= recentCutoff && stamp(offer) <= now.getTime()
         && !offer.expired && !offer.removed && !offer.hidden
         && !/^(?:expired|deleted|rejected|inactive|sold_out)$/iu.test(compact(offer.status))
