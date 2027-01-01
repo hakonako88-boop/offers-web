@@ -12,6 +12,14 @@ const ROOT = process.cwd();
 const OFFERS_FILE = path.join(ROOT, 'data', 'offers.json');
 const STATE_FILE = path.join(ROOT, 'data', 'instagram-publications.json');
 
+// Solo mensajes propios: ni textos de la API ni valores de credenciales.
+function report(message) {
+  console.log(message);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Instagram · @chollosaldia.esp\n\n' + message + '\n\n');
+  }
+}
+
 function readJson(file, fallback) {
   if (!fs.existsSync(file)) return fallback;
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
@@ -36,8 +44,9 @@ const missing = Object.entries({
 }).filter(([, value]) => !value).map(([key]) => key);
 if (missing.length) {
   const reason = `Falta configurar en GitHub: ${missing.join(', ')}. No se ha publicado nada.`;
-  console.log(checkOnly ? '::error::' + reason : '::notice::' + reason);
-  process.exit(checkOnly ? 1 : 0);
+  report('Acceso pendiente. ' + reason);
+  console.log('::error::' + reason);
+  process.exit(1);
 }
 
 if (!/^\d+$/u.test(config.userId) || !/^v\d+\.\d+$/u.test(config.graphVersion)) {
@@ -68,12 +77,14 @@ async function graph(pathname, { method = 'GET', parameters } = {}) {
 }
 
 async function verifyPublicImage(imageUrl) {
-  const response = await fetch(imageUrl, { signal: AbortSignal.timeout(20_000) });
-  const type = response.headers.get('content-type') || '';
-  if (!response.ok || !type.toLowerCase().startsWith('image/')) {
-    throw new Error(`La foto pública todavía no está disponible (${response.status}).`);
+  try {
+    const response = await fetch(imageUrl, { signal: AbortSignal.timeout(12_000) });
+    const type = (response.headers.get('content-type') || '').split(';')[0].trim();
+    await response.body?.cancel();
+    return response.ok && /^image\/jpeg$/iu.test(type);
+  } catch {
+    return false;
   }
-  await response.body?.cancel();
 }
 
 async function verifyAccount() {
@@ -83,9 +94,16 @@ async function verifyAccount() {
   }
 }
 
-if (checkOnly) {
+async function checkConnection() {
   await verifyAccount();
-  console.log('Instagram: perfil @chollosaldia.esp verificado en modo de lectura. Sin publicar.');
+  const recent = await graph(`${config.userId}/media?fields=caption&limit=25`);
+  if (!Array.isArray(recent.data)) throw new Error('No se pudo consultar el historial de Instagram.');
+  return recent.data;
+}
+
+if (checkOnly) {
+  await checkConnection();
+  report('Perfil e historial verificados en modo de lectura. No se ha publicado nada.');
   process.exit(0);
 }
 const state = readJson(STATE_FILE, { published: [] });
@@ -93,28 +111,40 @@ if (!Array.isArray(state?.published)) throw new Error('Historial de Instagram no
 const force = String(process.env.INSTAGRAM_FORCE || '').toLowerCase() === 'true';
 const window = instagramPublicationWindow(state, { force });
 if (!window.allowed) {
-  console.log(`Instagram publication deferred: ${window.reason}.`);
+  report('Sin publicar: ' + ({
+    'quiet-hours': 'fuera del horario de Madrid',
+    'daily-limit': 'límite diario alcanzado',
+    'publication-interval': 'todavía no han pasado tres horas',
+  }[window.reason] || 'fuera de turno') + '.');
   process.exit(0);
 }
 
 const offers = readJson(OFFERS_FILE, []);
-const offer = selectInstagramOffer(offers, state, { siteUrl: config.siteUrl });
+const recent = await checkConnection();
+const excluded = { published: [...state.published] };
+let offer, imageUrl;
+let unavailable = 0;
+for (let i = 0; i < 6; i++) {
+  const candidate = selectInstagramOffer(offers, excluded, { siteUrl: config.siteUrl });
+  if (!candidate) break;
+  const offerId = publicOfferId(candidate);
+  excluded.published.push({ offerId }); // Solo en memoria, no cuenta como envío.
+  const detail = `${config.siteUrl.replace(/\/$/u, '')}/oferta/${encodeURIComponent(offerId)}/`;
+  if (recent.some(item => item.caption?.includes(detail))) continue;
+  const image = instagramImageUrl(candidate, config.siteUrl);
+  if (!(await verifyPublicImage(image))) {
+    unavailable++;
+    continue;
+  }
+  offer = candidate;
+  imageUrl = image;
+  break;
+}
 if (!offer) {
-  console.log('Instagram publication skipped: no recent unpublished offer with a public photo.');
+  report(`Sin publicar: no hay otra oferta apta. Fotos no disponibles o incompatibles: ${unavailable}.`);
   process.exit(0);
 }
-
-await verifyAccount();
-// Si un envío llegó a Instagram pero falló el guardado en Git, no repetirlo.
-const recent = await graph(`${config.userId}/media?fields=caption&limit=25`);
-if (!Array.isArray(recent.data)) throw new Error('No se pudo consultar el historial de Instagram.');
-const detail = `${config.siteUrl.replace(/\/$/u, '')}/oferta/${encodeURIComponent(publicOfferId(offer))}/`;
-if (recent.data.some(item => item.caption?.includes(detail))) {
-  console.log('La oferta ya aparece en Instagram. No se repite.');
-  process.exit(0);
-}
-const imageUrl = instagramImageUrl(offer, config.siteUrl);
-await verifyPublicImage(imageUrl);
+// No cambiar de oferta después de empezar a enviar contenido a Meta.
 const container = await graph(`${config.userId}/media`, {
   method: 'POST',
   parameters: { image_url: imageUrl, caption: instagramCaption(offer, config.siteUrl) },
@@ -150,4 +180,4 @@ writeJson(STATE_FILE, {
   lastRunAt: publishedAt,
   lastResult: 'published',
 });
-console.log(`Instagram published offer ${publicOfferId(offer)} as media ${publishedMedia.id}.`);
+report('Meta confirmó la publicación. Se ha actualizado el historial local de la ejecución.');
