@@ -75042,7 +75042,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-31T23:19:04.895Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-una-ganga:102091:aliexpress:0",
@@ -75062,7 +75062,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-31T23:19:04.895Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-una-ganga:102089:amazon:0",
@@ -75125,7 +75125,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-31T23:19:05.518Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-errores-de-precio:15933:aliexpress:1",
@@ -75145,7 +75145,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-31T23:19:05.518Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-errores-de-precio:15931:amazon:0",
@@ -75205,7 +75205,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-31T23:19:32.933Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-errores-de-precio:15934:aliexpress:1",
@@ -75225,7 +75225,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-31T23:19:32.934Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-errores-de-precio:15934:aliexpress:2",
@@ -75245,7 +75245,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2026-12-31T23:19:32.934Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-ofertos:48365:aliexpress:0",
@@ -75395,15 +75395,15 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4ARlDa2",
       "status": "pending",
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "reason": "Pendiente de reintento (3/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 2,
+      "attempts": 3,
       "createdAt": "2026-12-31T23:52:49.546Z",
-      "updatedAt": "2027-01-01T14:20:22.833Z",
-      "lastCountedDiagnosticAt": "2027-01-01T14:20:22.088Z",
+      "updatedAt": "2027-01-01T15:09:36.101Z",
+      "lastCountedDiagnosticAt": "2027-01-01T15:09:35.292Z",
       "retryPolicyVersion": "exact-official-page-v1",
-      "nextAttemptAt": "2027-01-01T15:00:22.833Z"
+      "nextAttemptAt": "2027-01-01T16:29:36.101Z"
     },
     {
       "id": "telegram-una-ganga:102094:aliexpress:0",
@@ -76141,16 +76141,15 @@
       "sourceImageUrl": "https://cdn4.telesco.pe/file/NHo7tEu-pt2383EC23gSToAVMmPPLTQwI8O5p94OGoKJZIF7yEseANF8HkHZaJaPAz6gUP-F0hPUgEjZH9SZNj98PxWFcOEe1ZQdZPysVhYuSZU0ZFMTwJaI9gD-ySO7VzaW3yqXWe0LIwk4OmBQzFCyCVehaUWaWBRrbmnqubscEffGecIDNq014Y6tqCwkj8pONbGTrgy7lt8uOD4Zv35JEaVaDlW10kF6P1CdmOBLRi8iJriFwFYmVFCd4wC_mFASqdlbWko0X2sT4dLSiA-JBq7kiE5S2FUZgmmaCPBbNiCnscJclo7eSh23AF5PVEgTxPNCbVVfzdzGTIOAYw.jpg",
       "store": "Miravia",
       "merchantUrl": "https://www.awin1.com/cread.php?awinmid=37166&amp;awinaffid=965977&amp;ued=https%3A%2F%2Fwww.miravia.es%2Fproducts%2Faigostar-freidora-de-aire-sin-aceite-7l1900w-pantalla-led-tactil-7-funciones-preestablecidas-mantener-caliente-y-modo-manual-libro-de-recetas-incluido-libre-de-bpa-i1357763677969261-s2072564222868333.html",
-      "status": "pending",
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceWeight": 40,
       "priority": true,
-      "attempts": 3,
+      "attempts": 4,
       "createdAt": "2027-01-01T08:10:00.482Z",
-      "updatedAt": "2027-01-01T13:48:34.804Z",
-      "lastCountedDiagnosticAt": "2027-01-01T13:48:34.027Z",
-      "retryPolicyVersion": "exact-official-page-v1",
-      "nextAttemptAt": "2027-01-01T15:08:34.804Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z",
+      "lastCountedDiagnosticAt": "2027-01-01T15:09:35.292Z",
+      "retryPolicyVersion": "exact-official-page-v1"
     },
     {
       "id": "telegram-ofertos:48368:miravia:1",
@@ -77508,7 +77507,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24780:aliexpress:0",
@@ -77528,7 +77527,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24781:aliexpress:0",
@@ -77548,7 +77547,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24782:aliexpress:0",
@@ -77568,7 +77567,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24783:aliexpress:0",
@@ -77588,7 +77587,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24784:aliexpress:0",
@@ -77608,7 +77607,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24785:aliexpress:0",
@@ -77628,7 +77627,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24786:aliexpress:0",
@@ -77648,7 +77647,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24787:aliexpress:0",
@@ -77668,7 +77667,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24788:aliexpress:0",
@@ -77688,7 +77687,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24789:aliexpress:0",
@@ -77708,7 +77707,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24790:aliexpress:0",
@@ -77728,7 +77727,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24791:aliexpress:0",
@@ -77748,7 +77747,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24792:aliexpress:0",
@@ -77768,7 +77767,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24793:aliexpress:0",
@@ -77788,7 +77787,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24794:aliexpress:0",
@@ -77808,7 +77807,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:20:46.458Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-una-ganga:102128:amazon:0",
@@ -77847,7 +77846,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24796:aliexpress:0",
@@ -77867,7 +77866,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24797:aliexpress:0",
@@ -77887,7 +77886,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24798:aliexpress:0",
@@ -77907,7 +77906,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24799:aliexpress:0",
@@ -77927,7 +77926,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24800:aliexpress:0",
@@ -77947,7 +77946,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24801:aliexpress:0",
@@ -77967,7 +77966,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24802:aliexpress:0",
@@ -77987,7 +77986,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24803:aliexpress:0",
@@ -78007,7 +78006,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24804:aliexpress:0",
@@ -78027,7 +78026,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24805:aliexpress:0",
@@ -78047,7 +78046,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24806:aliexpress:0",
@@ -78067,7 +78066,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24807:aliexpress:0",
@@ -78087,7 +78086,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24808:aliexpress:0",
@@ -78107,7 +78106,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24809:aliexpress:0",
@@ -78127,7 +78126,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24810:aliexpress:0",
@@ -78147,7 +78146,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24811:aliexpress:0",
@@ -78167,7 +78166,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24812:aliexpress:0",
@@ -78187,7 +78186,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-brickclones:24813:aliexpress:0",
@@ -78207,7 +78206,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T11:30:47.548Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-tecnofertastop:61587:amazon:0",
@@ -78290,7 +78289,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T12:04:10.040Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-lacestadelacompra:39246:amazon:0",
@@ -78331,7 +78330,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T12:11:16.517Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-una-ganga:102131:amazon:0",
@@ -78598,7 +78597,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T12:53:15.327Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-errores-de-precio:15942:aliexpress:0",
@@ -78618,7 +78617,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T12:53:15.637Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-errores-de-precio:15943:amazon:0",
@@ -78716,7 +78715,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T13:21:23.354Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-una-ganga:102134:amazon:0",
@@ -78757,7 +78756,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T13:22:14.180Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-tecnofertastop:61591:amazon:0",
@@ -78810,14 +78809,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4CGfdNm",
       "status": "pending",
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "reason": "Pendiente de reintento (3/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 2,
+      "attempts": 3,
       "createdAt": "2027-01-01T13:49:11.555Z",
-      "updatedAt": "2027-01-01T14:23:10.816Z",
-      "lastCountedDiagnosticAt": "2027-01-01T14:23:10.071Z",
-      "nextAttemptAt": "2027-01-01T15:03:10.816Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z",
+      "lastCountedDiagnosticAt": "2027-01-01T15:09:35.292Z",
+      "nextAttemptAt": "2027-01-01T16:29:36.101Z"
     },
     {
       "id": "telegram-errores-de-precio:15945:aliexpress:0",
@@ -78837,7 +78836,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T13:49:12.229Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-lacestadelacompra:39248:amazon:0",
@@ -78895,7 +78894,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T14:17:37.249Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-errores-de-precio:15946:aliexpress:0",
@@ -78915,7 +78914,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T14:17:38.317Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     },
     {
       "id": "telegram-una-ganga:102137:amazon:0",
@@ -78967,12 +78966,14 @@
       "store": "Miravia",
       "merchantUrl": "https://tidd.ly/4AvDvHj",
       "status": "pending",
-      "reason": "Pendiente de turno para consultar el producto exacto en Miravia; no se consume un intento",
+      "reason": "Pendiente de reintento (1/4)",
       "sourceWeight": 24,
       "priority": false,
-      "attempts": 0,
+      "attempts": 1,
       "createdAt": "2027-01-01T14:45:22.506Z",
-      "updatedAt": "2027-01-01T14:45:22.506Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z",
+      "lastCountedDiagnosticAt": "2027-01-01T15:09:35.292Z",
+      "nextAttemptAt": "2027-01-01T15:29:36.101Z"
     },
     {
       "id": "telegram-tiesometro:8434:aliexpress:0",
@@ -78992,7 +78993,7 @@
       "attempts": 0,
       "retryPolicyVersion": "exact-id-query-and-diagnostics-v15-republication-cooldown",
       "createdAt": "2027-01-01T14:45:22.719Z",
-      "updatedAt": "2027-01-01T15:07:21.302Z"
+      "updatedAt": "2027-01-01T15:09:36.101Z"
     }
   ]
 }
