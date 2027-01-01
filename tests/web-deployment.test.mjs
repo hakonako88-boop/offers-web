@@ -36,6 +36,14 @@ test('editorial and bot completion can deploy GITHUB_TOKEN-authored content with
   assert.deepEqual(config.on.workflow_run.branches,['main']);
   assert(source.includes("github.event_name != 'push' || contains(github.event.head_commit.message, '[recheck-aliexpress]')"));
 });
+test('el escaparate de Instagram se exporta y se actualiza al recibir publicaciones confirmadas',()=>{
+  const config=yaml.load(web);
+  const instagram=yaml.load(fs.readFileSync('.github/workflows/instagram.yml','utf8'));
+  assert(config.on.workflow_run.workflows.includes(instagram.name));
+  assert(config.on.push.paths.includes('data/instagram-publications.json'));
+  assert(fs.readFileSync('scripts/export-github.mjs','utf8').includes('"/instagram", "instagram/index.html"'));
+  assert(fs.readFileSync('app/components/DealExplorer.tsx','utf8').includes('href="/instagram/"'));
+});
 test('fingerprints ignore bot cursors but detect real public data and layout changes',t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'chollos-web-deploy-test-'));
   // Only this freshly-created test repository is removed.
@@ -51,6 +59,9 @@ test('fingerprints ignore bot cursors but detect real public data and layout cha
   assert.equal(publishedFingerprint(dir),'');
   fs.writeFileSync(path.join(dir,'data','telegram-source-queue.json'),'[1]');git('add','.');git('commit','-m','cursor');
   assert.equal(webFingerprint('HEAD',dir),initial);
+  fs.writeFileSync(path.join(dir,'data/instagram-publications.json'),'{"published":[{"offerId":"ig-123"}]}');
+  git('add','.');git('commit','-m','instagram');
+  assert.notEqual(webFingerprint('HEAD',dir),initial);
   fs.writeFileSync(path.join(dir,'data','offers.json'),'[{"id":1}]');git('add','.');git('commit','-m','offer');
   assert.notEqual(webFingerprint('HEAD',dir),initial);
   const content=webFingerprint('HEAD',dir);
