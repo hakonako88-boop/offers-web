@@ -96,7 +96,8 @@ export function instagramCaption(offer = {}, siteUrl = 'https://chollosaldia.com
   return [
     `🔥 ${title}`,
     facts,
-    `🔎 Oferta y condiciones: ${detailUrl}\n👉 Más chollos en el enlace de la bio`,
+    '🔎 Abre chollosaldia.com/instagram y toca la foto del producto.',
+    `Ficha de la oferta: ${detailUrl}`,
     'Publicidad · Enlace de afiliado',
     `#ChollosAlDia #Ofertas #Chollos #${store.replace(/[^\p{L}\p{N}]/gu, '')}`,
   ].join('\n\n').slice(0, 2_000);

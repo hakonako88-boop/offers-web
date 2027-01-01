@@ -4,6 +4,15 @@
 .telegramQuickJoin>a { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:10px 16px; border-radius:10px; background:#087eb7; color:#fff; font-weight:700; font-size:14px; text-decoration:none; }
 .telegramQuickJoin>a span { font-size:11px; font-weight:400; }
 .telegramQuickJoin svg { width:23px; height:23px; }
+.telegramQuickJoin.socialLinks { gap:10px; flex-wrap:wrap; }
+.telegramQuickJoin.socialLinks>a.igOffersShortcut { background:#912455; color:white; }
+.telegramQuickJoin.socialLinks>a.igOffersShortcut:hover { background:#71143f; }
+@media(max-width:600px){
+  .telegramQuickJoin.socialLinks { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+  .telegramQuickJoin.socialLinks>a { width:auto; min-width:0; gap:5px; padding:7px 4px; font-size:12px; line-height:1.2; text-align:center; }
+  .telegramQuickJoin.socialLinks>a span { display:none; }
+  .telegramQuickJoin.socialLinks svg { flex:none; width:18px; height:18px; }
+}
 .homeCoupons { margin-bottom:24px; }
 .homeCoupons details { border:1px solid #e5e8e5; border-radius:12px; background:#fff; }
 .homeCoupons summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; cursor:pointer; list-style:none; min-height:54px; }

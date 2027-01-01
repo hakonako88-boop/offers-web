@@ -56,4 +56,6 @@ test('builds an Instagram caption with price, coupon and the web offer', () => {
   assert.match(caption, /99,99 €/u);
   assert.match(caption, /AHORRO10/u);
   assert.match(caption, /chollosaldia\.com\/oferta\/ali-123\//u);
+  assert.match(caption, /chollosaldia\.com\/instagram y toca la foto/u);
+  assert.doesNotMatch(caption, /enlace de la bio/iu);
 });

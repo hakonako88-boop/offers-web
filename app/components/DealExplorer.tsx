@@ -247,6 +247,7 @@ export function DealExplorer({ featuredIds = [], initialDeals, posts, aliexpress
               <a href="/chollosbrick/">ChollosBrick · Bloques de construcción</a>
               <a href="/tesla/">Accesorios Tesla Model 3 y Model Y</a>
               <a href="/blog/">Mejores productos</a>
+              <a href="/instagram/">Lo que viste en Instagram</a>
               <a href="/black-friday-2026/">Black Friday 2026</a>
               <a href="/chollos/tecnologia/">Tecnología</a>
               <a href="/chollos/hogar/">Hogar y cocina</a>
@@ -289,7 +290,10 @@ export function DealExplorer({ featuredIds = [], initialDeals, posts, aliexpress
       <nav className="shoppingCategories shell" id="categorias-rapidas" aria-label="Categorías rápidas">
         {[['fire', 'Destacados', 'Todos'], ['tech', 'Tecnología', 'Tecnología'], ['home', 'Hogar', 'Hogar'], ['sport', 'Deporte', 'Deporte'], ['appliance', 'Electrodomésticos', 'Electrodomésticos'], ['fashion', 'Moda', 'Moda'], ['game', 'Gaming', 'Gaming'], ['tag', 'Cupones', 'cupones']].map(([icon, label, value]) => <button key={value} type="button" aria-pressed={value === 'cupones' ? couponOnly : category === value && !couponOnly} onClick={() => { setCategory(value === 'cupones' ? 'Todos' : value); setCouponOnly(value === 'cupones'); setVisibleLimit(18); document.getElementById('ofertas')?.scrollIntoView({ behavior: 'smooth' }); }}><ShopIcon name={icon} /><span>{label}</span></button>)}
       </nav>
-      <div className="telegramQuickJoin shell"><a href="https://t.me/aldiachollos" target="_blank" rel="noreferrer"><ShopIcon name="telegram" />Unirme a Telegram <span>Gratis ↗</span></a></div>
+      <div className="telegramQuickJoin shell socialLinks">
+        <a className="igOffersShortcut" href="/instagram/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Ofertas de Instagram</a>
+        <a href="https://t.me/aldiachollos" target="_blank" rel="noreferrer"><ShopIcon name="telegram" />Unirme a Telegram <span>Gratis ↗</span></a>
+      </div>
 
 
       <section className="offersSection" id="ofertas" aria-labelledby="offers-title">

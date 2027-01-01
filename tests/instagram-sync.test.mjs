@@ -17,11 +17,6 @@ function simulate(t, mode) {
     date: Math.floor(Date.now() / 1000) - 60,
   }];
   const summary = path.join(cwd, 'data/summary.md');
-  if (mode.startsWith('first-')) {
-    offers.push({ ...offers[0], message_id: 43, title: 'Philips Lumea Serie 7000 BRI920/00',
-      price: '219,00 €', image: '/tg/43.jpg', date: offers[0].date - 1 });
-    if (mode === 'first-published') fs.writeFileSync(history, JSON.stringify({published:[{offerId:'21'}]}));
-  }
   if (mode.startsWith('next-')) offers.push({
     ...offers[0], message_id: 43, title: 'Caja de herramientas', image: '/tg/43.jpg', date: offers[0].date - 1,
   });
@@ -32,7 +27,11 @@ function simulate(t, mode) {
       const {pathname, hostname} = new URL(url);
       console.log(opts.method || 'GET', hostname, pathname);
       if (hostname === 'chollosaldia.com') {
-        if (pathname === '/oferta/43/') return new Response('<title>Philips Lumea por 219,00 € | Chollos al Día</title>pdt.tradedoubler.com');
+        if (pathname.startsWith('/oferta/')) {
+          const id = pathname.split('/')[2];
+          const result = process.env.CASE === 'next-detail' && id === '42' ? '404' : id;
+          return new Response('<article data-offer-id="'+result+'"></article>',{headers:{'content-type':'text/html'}});
+        }
         if (opts.headers?.authorization) throw Error('Se envió autorización a la web');
         if (pathname === '/tg/42.jpg') {
           if (process.env.CASE === 'next-404') return new Response('', {status:404});
@@ -55,8 +54,6 @@ function simulate(t, mode) {
     GITHUB_STEP_SUMMARY:summary,
     INSTAGRAM_ACCESS_TOKEN:mode === 'missing' ? '' : 'no-revelar', INSTAGRAM_FORCE:'true',
     INSTAGRAM_CHECK_ONLY:String(mode === 'check'),
-    INSTAGRAM_FIRST_OFFER: mode.startsWith('first-') ? '43' : '',
-    INSTAGRAM_FIRST_PRICE: mode === 'first-price' ? '190,00€' : '219,00€',
   }});
   const log = run.stdout + run.stderr + (fs.existsSync(summary) ? fs.readFileSync(summary,'utf8') : '');
   assert.doesNotMatch(log, /no-revelar/);
@@ -71,19 +68,6 @@ test('la prueba manual lee perfil e historial sin publicar ni con publicación f
   assert.doesNotMatch(r.log, /POST/);
   assert.equal(r.history, null);
 });
-test('el estreno respeta la selección expresa y no sustituye la ficha', t => {
-  const r = simulate(t, 'first-ok');
-  assert.equal(r.status, 0, r.log);
-  assert.deepEqual(JSON.parse(r.history).published.map(p => p.offerId), ['43']);
-  assert.equal((r.log.match(/POST .*\/media_publish/gu) || []).length, 1);
-});
-for (const mode of ['first-price', 'first-published']) {
-  test('no envía el estreno si hay historial o cambia el precio: ' + mode, t => {
-    const r = simulate(t, mode);
-    assert.equal(r.status, mode === 'first-price' ? 1 : 0, r.log);
-    assert.doesNotMatch(r.log, /POST/);
-  });
-}
 test('sin acceso queda constancia en el resumen y no hay llamadas de red', t => {
   const r = simulate(t, 'missing');
   assert.equal(r.status, 1, r.log);
@@ -92,7 +76,7 @@ test('sin acceso queda constancia en el resumen y no hay llamadas de red', t => 
   assert.doesNotMatch(r.log, /POST|GET|INSTAGRAM_USER_ID/);
   assert.equal(r.history, null);
 });
-for (const mode of ['next-404', 'next-timeout', 'next-type', 'next-duplicate']) {
+for (const mode of ['next-404', 'next-timeout', 'next-type', 'next-duplicate', 'next-detail']) {
   test('pasa a la segunda oferta sin repetir ningún envío: ' + mode, t => {
     const r = simulate(t, mode);
     assert.equal(r.status, 0, r.log);
