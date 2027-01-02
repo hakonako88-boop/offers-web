@@ -17,7 +17,7 @@ const stores = {
     label: "Ofertas Amazon",
     eyebrow: "SELECCION AMAZON",
     title: "Ofertas de Amazon España: chollos y bajadas de precio",
-    description: "Ofertas y chollos de Amazon: productos rebajados con precio actual, descuento y precio anterior cuando está disponible. Compara antes de comprar.",
+    description: "Chollos de Amazon España para comparar por modelo y precio. Busca el cupón si lo hay y consulta qué ofertas requieren Prime o compra recurrente.",
     guidance: "Compara el mismo tamaño, capacidad y vendedor. Si ves un cupón, comprueba si hay que marcarlo en la ficha. Revisa si el precio requiere Prime o una compra recurrente y cuánto cuesta el envío sin suscripción.",
   },
   aliexpress: {
@@ -25,7 +25,7 @@ const stores = {
     label: "Ofertas AliExpress",
     eyebrow: "SELECCION ALIEXPRESS",
     title: "Chollos de AliExpress España y cupones de descuento",
-    description: "Ofertas y chollos de AliExpress con precio publicado, descuentos y cupones cuando figuran en la oferta. Revisa las condiciones para ahorrar en tu pedido.",
+    description: "Ofertas de AliExpress en España: consulta el precio y los códigos publicados. Antes de pagar, revisa la variante, el mínimo de compra y los gastos de envío.",
     guidance: "Selecciona la variante y el destino antes de aplicar el código. Si te faltan 4 € para conseguir un cupón de 3 €, añadir algo que no necesitas encarece el pedido en 1 €. Compara los dos totales con envío.",
   },
   miravia: {
@@ -94,7 +94,7 @@ export async function generateMetadata({ params }: StorePageProps): Promise<Meta
   const store = getStore(tienda);
   if (!store) return { title: "Pagina no encontrada", robots: { index: false, follow: false } };
   const path = `/ofertas/${tienda}/`;
-  const title = tienda === "mediamarkt" ? "Ofertas MediaMarkt hoy: tecnología y electrodomésticos" : tienda==='aliexpress' ? 'Ofertas AliExpress de hoy: cupones y chollos' : `${store.label} de hoy: descuentos y precios`;
+  const title = tienda === "amazon" ? "Chollos Amazon hoy: ofertas, precios y cupones" : tienda === "mediamarkt" ? "Ofertas MediaMarkt hoy: tecnología y electrodomésticos" : tienda==='aliexpress' ? 'Ofertas AliExpress de hoy: cupones y chollos' : `${store.label} de hoy: descuentos y precios`;
   return {
     title,
     description: store.description,
@@ -139,7 +139,7 @@ export default async function StoreOffersPage({ params }: StorePageProps) {
       <header className="siteHeader"><div className="shell headerInner"><BrandLink /><nav aria-label="Navegacion principal"><Link href="/#ofertas">Ofertas de hoy</Link><a className="telegramLink" href="https://t.me/aldiachollos" target="_blank" rel="noreferrer">Telegram ↗</a></nav></div></header>
       <article className="storeArticle shell">
         <nav className="offerBreadcrumb" aria-label="Migas de pan"><Link href="/">Inicio</Link><span>/</span><b>{store.label}</b></nav>
-        <header className="storeHero"><div><h1>{store.title}</h1><p>{store.description}</p></div><aside><strong>{deals.length}</strong><span>ofertas activas</span><b>{averageDiscount ? `-${averageDiscount}%` : "Precio"}</b><small>{averageDiscount ? "descuento medio" : "registrado al publicar"}</small></aside></header>
+        <header className="storeHero"><div><h1>{tienda === "amazon" ? "Chollos de Amazon de hoy" : store.title}</h1><p>{store.description}</p></div><aside><strong>{deals.length}</strong><span>ofertas activas</span><b>{averageDiscount ? `-${averageDiscount}%` : "Precio"}</b><small>{averageDiscount ? "descuento medio" : "registrado al publicar"}</small></aside></header>
         {picks.length > 0 && <section className="mmPicks" aria-label="Selección de MediaMarkt">
           <h2>Una oferta por categoría</h2>
           <p>De las ofertas que ves abajo, elegimos en cada categoría la que más euros rebaja sobre el precio de referencia publicado. No contamos cupones ni precios condicionados.</p>
@@ -157,6 +157,8 @@ export default async function StoreOffersPage({ params }: StorePageProps) {
           return <article className="dealCard" key={deal.id}><Link className="imageWrap dealPreviewLink" href={dealHref(deal.id)} aria-label={`Ver oferta: ${deal.title}`}><img src={deal.imageUrl} alt={deal.title} width={720} height={560} />{discount > 0 && <span className="discountBadge">-{discount}%</span>}<span className="storeBadge">{deal.store}</span></Link><div className="dealBody"><p className="categoryLabel">{deal.category}</p><h3><Link href={dealHref(deal.id)}>{deal.title}</Link></h3><div className="priceRow"><strong>{money.format(deal.price)}</strong>{discount > 0 && <span>Antes <s>{money.format(deal.oldPrice)}</s></span>}</div>{tienda === "mediamarkt" && deal.verifiedDate && Number.isFinite(Date.parse(deal.verifiedDate)) && <p>Precio comprobado: <time dateTime={deal.verifiedDate}>{new Intl.DateTimeFormat("es-ES", {day:"numeric", month:"short", year:"numeric", timeZone:"Europe/Madrid"}).format(new Date(deal.verifiedDate))}</time></p>}{savings > 0 && <p className="saving">Ahorras {money.format(savings)}</p>}{deal.coupon ? <CouponCopy code={deal.coupon} compact /> : <p className="noCoupon">{tienda === "mediamarkt" ? "Sin código de cupón registrado" : "Precio directo, sin cupon extra"}</p>}<Link className="dealButton" href={dealHref(deal.id)}>Ver oferta y analisis <span aria-hidden="true">→</span></Link></div></article>;
         })}</div> : <div className="empty"><b>Ahora mismo no hay ofertas activas de {store.name} que pasen nuestro filtro.</b><span>Vuelve pronto o consulta todas las ofertas seleccionadas.</span><Link href="/#ofertas">Ver todas las ofertas</Link></div>}</section>
         <section className="storeAdvice"><div><h2>Cómo comprar más barato en {store.name}</h2></div><div><p>{store.guidance}</p>
+          {tienda === "amazon" && <p><strong>¿Te sale otro precio en Amazon?</strong> Si cuesta 35 € y el cupón resta 5 €, pagarás 30 € solo si se aplica a esa variante. Con 4 € de envío, el coste sería 34 €. <Link href="/guias/ofertas-amazon/">Cómo comparar las ofertas de Amazon</Link>.</p>}
+          {tienda === "mediamarkt" && <p><strong>¿Es el mismo modelo?</strong> Busca el código completo, incluidas las letras finales. Si una tienda marca 299 € más 19 € de entrega y otra 309 € con envío incluido, la segunda cuesta 9 € menos. <Link href="/guias/detectar-chollos-reales/">Cómo comprobar una rebaja</Link>.</p>}
           {(tienda==='amazon'||tienda==='aliexpress')&&<p><Link href={tienda==='amazon'?'/tesla/#amazon':'/tesla/#productos-recibidos'}>Accesorios Tesla en {store.name}</Link> · <Link href="/tesla/#comparar">Comparar el coste final</Link></p>}
           <p><Link href="/telegram/">Recibir avisos gratis en Telegram</Link> · <Link href="/como-verificamos-ofertas/">Cómo revisamos las ofertas</Link></p></div></section>
       </article>

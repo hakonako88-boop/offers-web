@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+.blogHub .storeShortcuts { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:16px; margin:18px 0 24px; background:#edf7f4; border:1px solid #cce4de; border-radius:16px; color:#063c35; }
+.blogHub .storeShortcuts b { margin-right:auto; font-size:17px; }
+.blogHub .storeShortcuts a { display:inline-flex; align-items:center; min-height:44px; padding:9px 14px; background:white; border:1px solid #bbd5ce; border-radius:12px; color:#06433a; font-size:15px; font-weight:700; text-decoration:none; }
+.blogHub .storeShortcuts a:is(:hover,:focus-visible) { color:white; background:#075648; }
+@media(max-width:620px) { .blogHub .storeShortcuts { display:grid; grid-template-columns:1fr; gap:6px; } .blogHub .storeShortcuts a { justify-content:space-between; } }
+
 :root { --ink: #14213d; --ink-soft: #25375b; --paper: #fff9f0; --surface: #ffffff; --coral: #f04b37; --coral-dark: #d93d2c; --yellow: #f6c64a; --teal: #2d6a5f; --muted: #61708a; --line: #e5dfd4; --shadow: 0 20px 50px rgb(20 33 61 / 9%); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

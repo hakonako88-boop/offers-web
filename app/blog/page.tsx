@@ -6,10 +6,10 @@ import { isProductSelection, postHref, publishedPosts } from "../lib/posts";
 const siteUrl = "https://chollosaldia.com";
 
 export const metadata: Metadata = {
-  title: "Blog de chollos: guías, ofertas y consejos para ahorrar",
-  description: "Blog de chollos con guías para comprobar ofertas, utilizar cupones y comprar mejor en Amazon, AliExpress y otras tiendas.",
+  title: "Blog de chollos: ofertas por tienda y guías de compra",
+  description: "Compara ofertas de Amazon, AliExpress y MediaMarkt. Aprende a calcular el precio con envío, aplicar cupones y distinguir una rebaja de un precio de referencia.",
   alternates: { canonical: "/blog/" },
-  openGraph: { title: "Blog de chollos y guías para ahorrar | Chollos al Día", description: "Guías prácticas, novedades y consejos para reconocer ofertas reales y comprobar el precio antes de comprar.", url: "/blog/", images: [{ url: "/og-chollosaldia-v2.png", width: 1731, height: 909, alt: "Blog de Chollos al Día" }] },
+  openGraph: { title: "Blog de chollos: ofertas por tienda y guías de compra", description: "Compara ofertas de Amazon, AliExpress y MediaMarkt. Aprende a calcular el precio con envío, aplicar cupones y distinguir una rebaja de un precio de referencia.", url: "/blog/", images: [{ url: "/og-chollosaldia-v2.png", width: 1731, height: 909, alt: "Blog de Chollos al Día" }] },
 };
 
 const guideCards = [
@@ -30,13 +30,19 @@ export default function BlogPage() {
   const featured = posts[0];
   const editorialItems = posts.map((post) => ({ name: post.title, url: `${siteUrl}${postHref(post.id)}` }));
   const guideItems = guideCards.map((guide) => ({ name: guide.title, url: `${siteUrl}${guide.href}` }));
-  const schema = { "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${siteUrl}/blog/`, name: "Blog de chollos y guías para ahorrar", description: "Guías y publicaciones de Chollos al Día para comprobar ofertas y comprar mejor.", inLanguage: "es-ES", isPartOf: { "@id": `${siteUrl}/#website` }, mainEntity: { "@type": "ItemList", numberOfItems: editorialItems.length + guideItems.length, itemListElement: [...editorialItems, ...guideItems].map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: item.url })) } };
+  const schema = { "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${siteUrl}/blog/`, name: metadata.title, description: metadata.description, inLanguage: "es-ES", isPartOf: { "@id": `${siteUrl}/#website` }, mainEntity: { "@type": "ItemList", numberOfItems: editorialItems.length + guideItems.length, itemListElement: [...editorialItems, ...guideItems].map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: item.url })) } };
   return <main className="blogHub">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</gu, "\\u003c") }} />
     <header className="siteHeader"><div className="shell headerInner"><BrandLink /><nav aria-label="Navegación principal"><Link href="/#ofertas">Ofertas de hoy</Link><a className="telegramLink" href="https://t.me/aldiachollos" target="_blank" rel="noreferrer">Telegram ↗</a></nav></div></header>
     <article className="shell blogHubArticle">
       <nav className="offerBreadcrumb" aria-label="Migas de pan"><Link href="/">Inicio</Link><span>/</span><b>Blog de chollos</b></nav>
-      <header className="blogHubHero"><h1>Buenas compras empiezan aquí.</h1><p>Selecciones de productos, precios a la vista y guías útiles. Encuentra una idea, consulta la oferta y decide con todos los datos.</p><div><Link href="/#ofertas">Ver ofertas de hoy</Link><a href={posts.length > 1 ? "#ultimas-publicaciones" : "#guias-practicas"}>Leer el blog ↓</a></div>{featured && <aside className="blogHeroVisual" aria-label="Última publicación"><span>ÚLTIMA PUBLICACIÓN</span><Link href={postHref(featured.id)}><img src={featured.imageUrl} alt={featured.title} width={640} height={420} loading="eager" /></Link><b>{featured.title}</b></aside>}</header>
+      <header className="blogHubHero"><h1>Blog de chollos y guías de compra</h1><p>Buenas compras empiezan aquí. Compara el precio final, descubre qué modelo te conviene y revisa cómo usar los cupones antes de pagar.</p><div><Link href="/#ofertas">Ver ofertas de hoy</Link><a href={posts.length > 1 ? "#ultimas-publicaciones" : "#guias-practicas"}>Leer el blog ↓</a></div>{featured && <aside className="blogHeroVisual" aria-label="Última publicación"><span>ÚLTIMA PUBLICACIÓN</span><Link href={postHref(featured.id)}><img src={featured.imageUrl} alt={featured.title} width={640} height={420} loading="eager" /></Link><b>{featured.title}</b></aside>}</header>
+      <nav className="storeShortcuts" aria-label="Ofertas por tienda">
+        <b>Compara por tienda</b>
+        <Link href="/ofertas/amazon/">Chollos de Amazon →</Link>
+        <Link href="/ofertas/mediamarkt/">Ofertas de MediaMarkt →</Link>
+        <Link href="/ofertas/aliexpress/">Cupones y ofertas de AliExpress →</Link>
+      </nav>
       {featured && <section className="blogFeatured" aria-label="Publicación destacada"><Link className="blogFeaturedImage" href={postHref(featured.id)}><img src={featured.imageUrl} alt={featured.title} width={960} height={640} /></Link><div><time dateTime={featured.publishedAt}>{featured.publishedLabel}</time><h2><Link href={postHref(featured.id)}>{featured.title}</Link></h2><p>{featured.body.replace(/\s+/gu, " ").slice(0, 190)}…</p><Link className="blogFeaturedLink" href={postHref(featured.id)}>Leer selección <span aria-hidden="true">↗</span></Link></div></section>}
       {posts.length > 1 && <section className="editorialPosts blogPosts" id="ultimas-publicaciones" aria-labelledby="blog-posts-title"><div className="sectionIntro"><div><h2 id="blog-posts-title">Lo último en el blog</h2></div><p>Productos destacados y contenido para comprar con más criterio.</p></div><div className="postGrid">{posts.slice(1).map((post) => <article className="postCard" key={post.id}><Link className="postCardImage" href={postHref(post.id)}><img src={post.imageUrl} alt={post.title} loading="lazy" width={720} height={480} /></Link><div><time dateTime={post.publishedAt}>{post.publishedLabel}</time><h3><Link href={postHref(post.id)}>{post.title}</Link></h3><p>{post.body.replace(/\s+/gu, " ").slice(0, 145)}{post.body.length > 145 ? "…" : ""}</p><Link className="postRead" href={postHref(post.id)}>Leer artículo →</Link></div></article>)}</div></section>}
       <section className="blogGuideSection" id="guias-practicas" aria-labelledby="blog-guides-title"><div className="sectionIntro"><div><h2 id="blog-guides-title">Aprende a reconocer una buena oferta</h2></div><p>Consejos útiles según la tienda o el producto que estés comparando.</p></div><div className="blogGuideGrid">{guideCards.map((guide) => <article key={guide.href}><span>{guide.label}</span><h3><Link href={guide.href}>{guide.title}</Link></h3><p>{guide.text}</p><Link href={guide.href}>Leer guía <b aria-hidden="true">→</b></Link></article>)}</div></section>

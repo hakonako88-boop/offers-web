@@ -190,7 +190,9 @@ test("renders store pages with active offers and collection SEO", async () => {
   const response = await render("/ofertas/amazon");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Ofertas Amazon de hoy/);
+  assert.match(html, /<h1>Chollos de Amazon de hoy<\/h1>/);
+  assert.match(html, /<title>Chollos Amazon hoy: ofertas, precios y cupones/);
+  assert.match(html, /href="\/guias\/ofertas-amazon\/"/);
   assert.match(html, /"@type":"CollectionPage"/);
   assert.match(html, /rel="canonical" href="https:\/\/chollosaldia\.com\/ofertas\/amazon\/"/);
   assert.match(html, /href="\/oferta\//);
@@ -302,6 +304,8 @@ test("renders an indexable blog hub for existing search demand", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /Buenas compras empiezan aquí/);
+  assert.match(html, /<h1>Blog de chollos y guías de compra<\/h1>/);
+  for (const shop of ["amazon","aliexpress","mediamarkt"]) assert.ok(html.includes('href="/ofertas/'+shop+'/"'));
   assert.match(html, /ÚLTIMA PUBLICACIÓN/);
   assert.match(html, /"@type":"CollectionPage"/);
   assert.match(html, /rel="canonical" href="https:\/\/chollosaldia\.com\/blog\/"/);
