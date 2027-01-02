@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T06:22:31.772Z",
+  "updatedAt": "2027-01-02T06:32:48.821Z",
   "summary": {
     "pending": 3024,
     "rejected": 270,
@@ -9,6 +9,19 @@
     "duplicate": 40
   },
   "recent": [
+    {
+      "id": "telegram-tecnofertastop:61614:aliexpress:0",
+      "source": "telegram-tecnofertastop",
+      "messageId": 61614,
+      "store": "AliExpress",
+      "status": "pending",
+      "attempts": 0,
+      "reason": "Pendiente de turno para verificar el producto exacto en AliExpress",
+      "sourceUrl": "https://t.me/tecnofertastop/61614",
+      "resultUrl": "",
+      "lastCheckedAt": "",
+      "nextAttemptAt": ""
+    },
     {
       "id": "telegram-una-ganga:102192:amazon:0",
       "source": "telegram-una-ganga",
@@ -157,13 +170,13 @@
       "source": "telegram-una-ganga",
       "messageId": 102184,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/102184",
       "resultUrl": "",
-      "lastCheckedAt": "2027-01-02T05:03:31.197Z",
-      "nextAttemptAt": "2027-01-02T06:23:31.787Z"
+      "lastCheckedAt": "2027-01-02T06:32:48.172Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:102183:amazon:0",
@@ -344,8 +357,8 @@
       "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
       "sourceUrl": "https://t.me/una_ganga/102172",
       "resultUrl": "",
-      "lastCheckedAt": "2027-01-02T06:03:46.730Z",
-      "nextAttemptAt": "2027-01-02T06:23:47.412Z"
+      "lastCheckedAt": "2027-01-02T06:32:48.172Z",
+      "nextAttemptAt": "2027-01-02T06:52:48.821Z"
     },
     {
       "id": "telegram-una-ganga:102171:amazon:0",
@@ -1033,8 +1046,8 @@
       "reason": "Miravia: producto localizado, pendiente de selección y revisión del precio",
       "sourceUrl": "https://t.me/una_ganga/102155",
       "resultUrl": "",
-      "lastCheckedAt": "2027-01-02T06:03:46.730Z",
-      "nextAttemptAt": "2027-01-02T06:23:47.412Z"
+      "lastCheckedAt": "2027-01-02T06:32:48.172Z",
+      "nextAttemptAt": "2027-01-02T06:52:48.821Z"
     },
     {
       "id": "telegram-una-ganga:102157:aliexpress:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": "2027-01-01T21:21:28.943Z"
-    },
-    {
-      "id": "telegram-tecnofertastop:61606:aliexpress:0",
-      "source": "telegram-tecnofertastop",
-      "messageId": 61606,
-      "store": "AliExpress",
-      "status": "published",
-      "attempts": 0,
-      "reason": "Oferta verificada y publicada con la afiliación de ChollosAlDía",
-      "sourceUrl": "https://t.me/tecnofertastop/61606",
-      "resultUrl": "https://s.click.aliexpress.com/e/_c3bsemGU",
-      "lastCheckedAt": "",
-      "nextAttemptAt": ""
     }
   ]
 }
