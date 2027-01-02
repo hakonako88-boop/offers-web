@@ -1,14 +1,27 @@
 {
-  "updatedAt": "2027-01-02T08:41:34.582Z",
+  "updatedAt": "2027-01-02T08:43:59.262Z",
   "summary": {
     "pending": 3029,
     "published": 74,
-    "rejected": 275,
+    "rejected": 276,
     "ignored": 234,
     "needs_review": 375,
     "duplicate": 42
   },
   "recent": [
+    {
+      "id": "telegram-una-ganga:102199:miravia:0",
+      "source": "telegram-una-ganga",
+      "messageId": 102199,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/una_ganga/102199",
+      "resultUrl": "",
+      "lastCheckedAt": "2027-01-02T08:43:58.425Z",
+      "nextAttemptAt": "2027-01-02T09:03:59.262Z"
+    },
     {
       "id": "telegram-tecnofertastop:61617:aliexpress:0",
       "source": "telegram-tecnofertastop",
@@ -417,13 +430,13 @@
       "source": "telegram-una-ganga",
       "messageId": 102190,
       "store": "Miravia",
-      "status": "pending",
-      "attempts": 3,
-      "reason": "Pendiente de reintento (3/4)",
+      "status": "rejected",
+      "attempts": 4,
+      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
       "sourceUrl": "https://t.me/una_ganga/102190",
       "resultUrl": "",
-      "lastCheckedAt": "2027-01-02T07:03:46.561Z",
-      "nextAttemptAt": "2027-01-02T08:42:25.311Z"
+      "lastCheckedAt": "2027-01-02T08:43:58.425Z",
+      "nextAttemptAt": ""
     },
     {
       "id": "telegram-una-ganga:102189:amazon:0",
@@ -1295,19 +1308,6 @@
       "resultUrl": "",
       "lastCheckedAt": "",
       "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-una-ganga:102158:amazon:0",
-      "source": "telegram-una-ganga",
-      "messageId": 102158,
-      "store": "Amazon",
-      "status": "pending",
-      "attempts": 1,
-      "reason": "Pendiente de una consulta de Amazon para este producto",
-      "sourceUrl": "https://t.me/una_ganga/102158",
-      "resultUrl": "",
-      "lastCheckedAt": "2027-01-02T08:12:36.887Z",
-      "nextAttemptAt": "2027-01-02T08:33:31.026Z"
     }
   ]
 }
