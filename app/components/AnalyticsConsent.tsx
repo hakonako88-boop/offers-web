@@ -60,6 +60,8 @@ export default function AnalyticsConsent() {
       const href = link.getAttribute("href") || "";
       const eventName = href.includes("t.me/aldiachollos")
         ? "telegram_click"
+        : href.startsWith("https://www.instagram.com/chollosaldia.esp/") ? "instagram_profile_click"
+        : href === "/instagram/" ? "instagram_offers_click"
         : link.rel.includes("sponsored") ? "affiliate_click"
           : href.startsWith("/oferta/") ? "offer_click" : null;
       if (eventName) window.gtag("event", eventName, { link_url: link.href, link_text: link.textContent?.trim().slice(0, 100), ...(link.dataset.teslaProduct ? { tesla_product_id: link.dataset.teslaProduct, page_path: window.location.pathname } : {}) });

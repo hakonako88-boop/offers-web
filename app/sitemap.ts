@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import instagramHistory from "../data/instagram-publications.json";
 import { categoryDeals, categoryIsIndexable, categoryPages } from "./lib/categories";
 import { dealHref, dealIsIndexable, publishedDeals } from "./lib/deals";
 import { isProductSelection, postHref, postIsIndexable, publishedPosts } from "./lib/posts";
@@ -32,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/blog/`, lastModified: latest(blogDates), changeFrequency: "weekly", priority: 0.74 },
     { url: `${siteUrl}/black-friday-2026/`, changeFrequency: "daily", priority: 0.88 },
     { url: `${siteUrl}/telegram/`, lastModified: new Date("2026-08-26T00:00:00.000Z"), changeFrequency: "weekly", priority: 0.82 },
+    ...(instagramHistory.published.length ? [{ url: `${siteUrl}/instagram/`, lastModified: latest(instagramHistory.published.map(p => p.publishedAt)), changeFrequency: "daily" as const, priority: 0.75 }] : []),
     { url: `${siteUrl}/gta-vi-mas-barato-ps5/`, lastModified: new Date("2026-11-18T00:00:00+01:00"), changeFrequency: "daily", priority: 0.95 },
     { url: `${siteUrl}/como-verificamos-ofertas/`, lastModified: new Date("2026-08-12T00:00:00.000Z"), changeFrequency: "monthly", priority: 0.65 },
     ...Object.keys(categoryPages)

@@ -5,10 +5,16 @@ import history from "../../data/instagram-publications.json";
 import "./instagram.css";
 
 export const metadata: Metadata = {
-  title: "Ofertas de Instagram · @chollosaldia.esp",
-  description: "Encuentra por la foto las ofertas de nuestro Instagram. Consulta el precio publicado, el cupón y el enlace a la tienda.",
+  title: "Ofertas de Instagram de Chollos al Día · @chollosaldia.esp",
+  description: "Localiza por la foto los productos de @chollosaldia.esp. Consulta el precio, los cupones y la tienda de cada oferta de Instagram de Chollos al Día.",
   alternates: { canonical: "/instagram/" },
-  robots: { index: false, follow: true },
+  robots: { index: history.published.length > 0, follow: true },
+  openGraph: {
+    title: "Chollos al Día en Instagram | Ofertas por foto",
+    description: "Encuentra el producto del carrusel, revisa su precio y consulta cómo aplicar el cupón.",
+    url: "/instagram/", type: "website", locale: "es_ES", siteName: "Chollos al Día",
+    images: ["/og-chollosaldia-v3.png"],
+  },
 };
 
 const euros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
@@ -30,9 +36,9 @@ export default function InstagramPage() {
   return <main className="igHub">
     <header className="igHead"><BrandLink /><a href="/">Todas las ofertas →</a></header>
     <section className="igIntro">
-      <a href="https://www.instagram.com/chollosaldia.esp/" rel="noreferrer">@chollosaldia.esp ↗</a>
-      <h1>¿Lo viste en Instagram?</h1>
-      <p>Toca la foto para ver la oferta y el botón de compra. Las más recientes aparecen primero.</p>
+      <h1>Ofertas de Instagram</h1>
+      <p>¿Qué foto te llamó la atención? Elige el producto del carrusel para consultar su precio, ver si tiene cupón y abrir la tienda.</p>
+      <a className="igFollow" href="https://www.instagram.com/chollosaldia.esp/" target="_blank" rel="noopener noreferrer">Seguir a @chollosaldia.esp en Instagram ↗</a>
     </section>
     <p className="igNotice">Publicidad · Algunos enlaces generan comisión. Comprueba el precio final en la tienda.</p>
     {posts.length ? <ul className="igGrid">

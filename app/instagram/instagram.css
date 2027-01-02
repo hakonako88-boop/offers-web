@@ -3,7 +3,9 @@
 .igHead { min-height:80px; padding:12px 0; font-size:14px; font-weight:700; }
 .igHead>a:last-child { color:#075346; }
 .igIntro { background:#063b36; border-radius:20px; padding:clamp(20px,4vw,36px); border-bottom:5px solid #ff792b; }
-.igIntro>a { color:#ffb678; font-size:14px; font-weight:750; }
+.igIntro .igFollow { display:inline-flex; align-items:center; min-height:44px; margin-top:16px; padding:10px 16px; border-radius:12px; background:#ffb678; color:#073630; font-size:clamp(13px,3.8vw,16px); font-weight:750; text-decoration:none; overflow-wrap:anywhere; max-width:100%; box-sizing:border-box; }
+.igIntro .igFollow:hover { background:#ffd0a6; }
+.igIntro .igFollow:focus-visible { outline:3px solid white; outline-offset:3px; }
 .igIntro h1 { font-size:clamp(1.7rem,5vw,2.7rem); margin:9px 0; line-height:1.08; letter-spacing:-.04em; color:white; }
 .igIntro p { max-width:36rem; color:#e4fffa; line-height:1.45; margin:0; }
 .igNotice { font-size:13px; line-height:1.45; margin:15px 0; color:#48615d; }

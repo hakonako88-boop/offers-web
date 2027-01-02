@@ -1,0 +1,23 @@
+name: Presentar Instagram en el canal principal
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/instagram-announcement.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Presentar Instagram en el canal [ig-unico]' && vars.INSTAGRAM_PROMO_DISABLED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/announce-instagram-once.mjs
+            /data/instagram-publications.json
+      - run: node scripts/announce-instagram-once.mjs --send-once
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
