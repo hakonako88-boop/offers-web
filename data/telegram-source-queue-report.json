@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-02T13:23:29.285Z",
+  "updatedAt": "2027-01-02T13:32:49.209Z",
   "summary": {
     "pending": 3080,
-    "ignored": 235,
-    "rejected": 270,
+    "ignored": 236,
+    "rejected": 269,
     "published": 79,
     "needs_review": 373,
     "duplicate": 43
@@ -29,7 +29,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 0,
-      "reason": "Producto localizado; pendiente de selección para publicar",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/una_ganga/102215",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -712,6 +712,19 @@
       "nextAttemptAt": "2027-01-02T11:12:31.860Z"
     },
     {
+      "id": "telegram-ofertos:48446:miravia:0",
+      "source": "telegram-ofertos",
+      "messageId": 48446,
+      "store": "Miravia",
+      "status": "pending",
+      "attempts": 1,
+      "reason": "Pendiente de reintento (1/4)",
+      "sourceUrl": "https://t.me/Ofertos/48446",
+      "resultUrl": "",
+      "lastCheckedAt": "2027-01-02T13:32:48.553Z",
+      "nextAttemptAt": "2027-01-02T13:52:49.209Z"
+    },
+    {
       "id": "telegram-ofertos:48447:amazon:0",
       "source": "telegram-ofertos",
       "messageId": 48447,
@@ -722,19 +735,6 @@
       "sourceUrl": "https://t.me/Ofertos/48447",
       "resultUrl": "",
       "lastCheckedAt": "",
-      "nextAttemptAt": ""
-    },
-    {
-      "id": "telegram-ofertos:48446:miravia:0",
-      "source": "telegram-ofertos",
-      "messageId": 48446,
-      "store": "Miravia",
-      "status": "rejected",
-      "attempts": 4,
-      "reason": "No se pudo verificar el producto exacto, el precio, la imagen y el enlace afiliado después de 4 intentos",
-      "sourceUrl": "https://t.me/Ofertos/48446",
-      "resultUrl": "",
-      "lastCheckedAt": "2027-01-02T13:23:28.440Z",
       "nextAttemptAt": ""
     },
     {
@@ -978,7 +978,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 0,
-      "reason": "Producto localizado; pendiente de selección para publicar",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/laCestadelaCompra/39262",
       "resultUrl": "",
       "lastCheckedAt": "",
@@ -1173,7 +1173,7 @@
       "store": "Amazon",
       "status": "pending",
       "attempts": 2,
-      "reason": "Ningún resultado superó la verificación de producto y oferta (2/3)",
+      "reason": "Pendiente de una consulta de Amazon para este producto",
       "sourceUrl": "https://t.me/paramanitas/5654",
       "resultUrl": "",
       "lastCheckedAt": "2027-01-02T12:32:50.695Z",
