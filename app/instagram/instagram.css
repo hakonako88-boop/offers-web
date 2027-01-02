@@ -10,8 +10,19 @@
 .igIntro p { max-width:36rem; color:#e4fffa; line-height:1.45; margin:0; }
 .igNotice { font-size:13px; line-height:1.45; margin:15px 0; color:#48615d; }
 .igGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:15px; list-style:none; padding:0; margin:0; }
-.igGrid>li { min-width:0; }
-.igProduct { color:inherit; display:flex; flex-direction:column; background:white; border:1px solid #d5e4de; border-radius:18px; text-decoration:none; height:100%; overflow:hidden; }
+.igGrid>li { min-width:0; display:flex; flex-direction:column; background:white; border:1px solid #d5e4de; border-radius:18px; }
+.igFinder { display:grid; grid-template-columns:2fr 1fr 1fr; gap:8px; }
+.igFinder :is(input,select) { width:100%; min-width:0; padding:10px; height:46px; background:white; border:1px solid #a2beb9; border-radius:12px; color:#073630; font:inherit; font-size:16px; }
+.igResults { display:flex; align-items:center; justify-content:space-between; min-height:46px; gap:8px; font-size:14px; font-weight:650; }
+.igResults button { border:none; background:none; color:#075346; font:inherit; text-decoration:underline; padding:10px 0; cursor:pointer; }
+.igSlide { display:block; font-size:12px; margin-top:5px; color:#54635d; }
+.igCode { padding:0 12px 12px; overflow-wrap:anywhere; }
+@media(max-width:620px) {
+  .igFinder { grid-template-columns:1fr 1fr; }
+  .igFinder input { grid-column:1/-1; }
+  .igFinder select { font-size:14px; }
+}
+.igProduct { color:inherit; display:flex; flex-direction:column; background:white;  border-radius:18px; text-decoration:none; flex:1; overflow:hidden; }
 .igProduct:is(:hover,:focus-visible) { outline:3px solid #078071; outline-offset:2px; }
 .igPhoto { padding:14px; background:#fff; }
 .igPhoto img { display:block; object-fit:contain; height:195px; width:100%; }

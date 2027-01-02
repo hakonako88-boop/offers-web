@@ -3,6 +3,9 @@ import BrandLink from "../components/BrandLink";
 import { getDealById, dealHref } from "../lib/deals";
 import history from "../../data/instagram-publications.json";
 import "./instagram.css";
+import PhotoFinder from "./PhotoFinder";
+import CouponCopy from "../components/CouponCopy";
+import { couponOptions } from "../../scripts/coupon-options.mjs";
 
 export const metadata: Metadata = {
   title: "Ofertas de Instagram de Chollos al Día · @chollosaldia.esp",
@@ -31,7 +34,10 @@ export default function InstagramPage() {
       const deal = getDealById(p.offerId);
       if (!deal || seen.has(deal.id) || !deal.imageUrl || !(deal.price > 0) || !deal.affiliateUrl) return [];
       seen.add(deal.id);
-      return [{ deal, at: p.publishedAt, title: p.title || deal.title }];
+      const code = deal.active && deal.coupon && (!deal.couponExpiresAt || Date.parse(deal.couponExpiresAt) > Date.now())
+        && couponOptions(deal.coupon).codes.length ? deal.coupon : "";
+      const slide = "slide" in p && typeof p.slide === "number" ? p.slide : 0;
+      return [{ deal, code, slide, at: p.publishedAt, title: p.title || deal.title }];
     }).slice(0, 40);
   return <main className="igHub">
     <header className="igHead"><BrandLink /><a href="/">Todas las ofertas →</a></header>
@@ -41,13 +47,17 @@ export default function InstagramPage() {
       <a className="igFollow" href="https://www.instagram.com/chollosaldia.esp/" target="_blank" rel="noopener noreferrer">Seguir a @chollosaldia.esp en Instagram ↗</a>
     </section>
     <p className="igNotice">Publicidad · Algunos enlaces generan comisión. Comprueba el precio final en la tienda.</p>
-    {posts.length ? <ul className="igGrid">
-      {posts.map(({ deal, at, title }, index) =>
+    {posts.length ? <PhotoFinder entries={posts.map(({deal,title,code})=>({
+      store: deal.store, active: deal.active, hasCode: Boolean(code),
+      words: [title,deal.title,deal.category,deal.store,code].join(" ")
+    }))}>
+      {posts.map(({ deal, at, title, code, slide }, index) =>
         <li key={deal.id}>
           <a className="igProduct" href={dealHref(deal.id)}>
             <div className="igPhoto"><img src={deal.imageUrl} alt="" loading={index < 3 ? "eager" : "lazy"} /></div>
             <div className="igInfo">
               <div className="igMeta"><b>{deal.store}</b><time dateTime={at}>{madrid.format(new Date(at))}</time></div>
+              {slide > 0 && <small className="igSlide">Foto {slide} del carrusel</small>}
               <h2>{title}</h2>
               <div className="igLine">
                 <strong>{deal.active ? euros.format(deal.price) : "Finalizada"}</strong>
@@ -55,8 +65,9 @@ export default function InstagramPage() {
               </div>
             </div>
           </a>
+          {code && <div className="igCode"><CouponCopy code={code} compact /></div>}
         </li>)}
-    </ul> : <p>No hay ofertas de Instagram disponibles en este momento. <a href="/">Ver los chollos de hoy →</a></p>}
+    </PhotoFinder> : <p>No hay ofertas de Instagram disponibles en este momento. <a href="/">Ver los chollos de hoy →</a></p>}
     <a className="igAll" href="/#ofertas">Explorar todos los chollos →</a>
   </main>;
 }

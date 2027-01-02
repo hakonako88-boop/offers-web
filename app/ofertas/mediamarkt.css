@@ -1,0 +1,13 @@
+.storePage .mmPicks { padding:clamp(14px,2vw,24px); margin:18px 0 30px; border:1px solid #bddcd5; background:#edf8f5; color:#073f37; border-radius:20px; }
+.mmPicks h2 { margin:0; font-size:clamp(20px,3vw,27px); letter-spacing:-.03em; }
+.mmPicks p { font-size:14px; line-height:1.55; margin:9px 0 0; }
+.mmPicks p a { color:#075346; text-decoration:underline; font-weight:700; }
+.mmPicks ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; list-style:none; padding:0; margin:16px 0; }
+.mmPicks li a { display:flex; background:white; align-items:center; gap:12px; padding:12px; height:100%; box-sizing:border-box; border-radius:14px; color:#10342d; text-decoration:none; }
+.mmPicks li a:is(:hover,:focus-visible) { outline:2px solid #007b65; }
+.mmPicks li img { object-fit:contain; flex:none; width:clamp(56px,17vw,80px); }
+.mmPicks li div { min-width:0; overflow-wrap:anywhere; }
+.mmPicks li small { font-size:12px; font-weight:700; color:#076455; }
+.mmPicks li b { display:block; font-size:15px; line-height:1.35; margin:4px 0 8px; }
+.mmPicks li strong { color:#b93800; font-size:20px; }
+.mmPicks li span { font-size:13px; white-space:nowrap; }

@@ -6,6 +6,7 @@ import AliCouponShelf from "../../components/AliCouponShelf";
 import { offerDisplayTitle } from '../../lib/display-title';
 import { notFound } from "next/navigation";
 import { dealDiscount, dealHref, dealSavings, publishedDeals } from "../../lib/deals";
+import "../mediamarkt.css";
 
 const siteUrl = "https://chollosaldia.com";
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
@@ -64,7 +65,7 @@ const stores = {
     label: "Ofertas de MediaMarkt",
     eyebrow: "TECNOLOGÍA Y HOGAR",
     title: "Ofertas de MediaMarkt de hoy",
-    description: "Compara precios de MediaMarkt en tecnología y electrodomésticos. Consulta el modelo, cuándo comprobamos el precio y si necesitas un cupón antes de comprar.",
+    description: "Encuentra ofertas de MediaMarkt por modelo y precio. Compara tecnología y electrodomésticos, consulta cuándo se publicó cada precio y revisa si requiere cupón.",
     guidance: "Comprueba la disponibilidad, la modalidad de entrega o recogida, la variante y el vendedor antes de finalizar la compra.",
   },
 } as const;
@@ -93,7 +94,7 @@ export async function generateMetadata({ params }: StorePageProps): Promise<Meta
   const store = getStore(tienda);
   if (!store) return { title: "Pagina no encontrada", robots: { index: false, follow: false } };
   const path = `/ofertas/${tienda}/`;
-  const title = tienda==='aliexpress' ? 'Ofertas AliExpress de hoy: cupones y chollos' : `${store.label} de hoy: descuentos y precios`;
+  const title = tienda === "mediamarkt" ? "Ofertas MediaMarkt hoy: tecnología y electrodomésticos" : tienda==='aliexpress' ? 'Ofertas AliExpress de hoy: cupones y chollos' : `${store.label} de hoy: descuentos y precios`;
   return {
     title,
     description: store.description,
@@ -110,6 +111,12 @@ export default async function StoreOffersPage({ params }: StorePageProps) {
 
   const deals = publishedDeals.filter((deal) => deal.store === store.name);
   const displayedDeals = deals.slice(0, 60).map(deal=>({...deal,title:offerDisplayTitle(deal.title)}));
+  // Selección entre los artículos visibles, sin dar por comprobados precios históricos.
+  const picks = tienda === "mediamarkt" ? displayedDeals
+    .filter(d => !d.priceCondition && !d.coupon && dealSavings(d) > 0)
+    .sort((a,b) => dealSavings(b) - dealSavings(a))
+    .filter((d,i,all) => all.findIndex(other => other.category === d.category) === i)
+    .slice(0,3) : [];
   const averageDiscount = deals.length ? Math.round(deals.reduce((total, deal) => total + dealDiscount(deal), 0) / deals.length) : 0;
   const collectionSchema = {
     "@context": "https://schema.org",
@@ -133,6 +140,17 @@ export default async function StoreOffersPage({ params }: StorePageProps) {
       <article className="storeArticle shell">
         <nav className="offerBreadcrumb" aria-label="Migas de pan"><Link href="/">Inicio</Link><span>/</span><b>{store.label}</b></nav>
         <header className="storeHero"><div><h1>{store.title}</h1><p>{store.description}</p></div><aside><strong>{deals.length}</strong><span>ofertas activas</span><b>{averageDiscount ? `-${averageDiscount}%` : "Precio"}</b><small>{averageDiscount ? "descuento medio" : "registrado al publicar"}</small></aside></header>
+        {picks.length > 0 && <section className="mmPicks" aria-label="Selección de MediaMarkt">
+          <h2>Una oferta por categoría</h2>
+          <p>De las ofertas que ves abajo, elegimos en cada categoría la que más euros rebaja sobre el precio de referencia publicado. No contamos cupones ni precios condicionados.</p>
+          <ul>{picks.map(d => <li key={d.id}>
+            <Link href={dealHref(d.id)}>
+              <img src={d.imageUrl} alt="" width="80" height="80" />
+              <div><small>{d.category}</small><b>{d.title}</b><strong>{money.format(d.price)}</strong> <span>Ver ficha →</span></div>
+            </Link>
+          </li>)}</ul>
+          <p>¿Buscas alternativas? <Link href="/ofertas/amazon/">Amazon</Link> · <Link href="/ofertas/pccomponentes/">PcComponentes</Link> · <Link href="/instagram/">Ofertas de Instagram por foto</Link></p>
+        </section>}
         {tienda === "aliexpress" && <AliCouponShelf deals={deals.filter(d => d.coupon && d.couponExpiresAt).map(({id,title,coupon,couponDiscount,couponMinimumSpend,couponExpiresAt,verifiedDate})=>({id,title,coupon,couponDiscount,couponMinimumSpend,couponExpiresAt,verifiedDate}))} />}
         <section className="storeDeals" aria-labelledby="store-deals-title"><div className="sectionIntro"><div><h2 id="store-deals-title">{store.label} de hoy</h2></div><p>Mostramos primero las {Math.min(60, deals.length)} ofertas más recientes. Los precios, el stock y los cupones pueden cambiar.</p></div>{deals.length ? <div className="dealGrid storeDealGrid">{displayedDeals.map((deal) => {
           const discount = dealDiscount(deal); const savings = dealSavings(deal);
