@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   instagramCaption,
+  assetName,
   instagramImageUrl,
   instagramPublicationWindow,
   publicOfferId,
@@ -147,6 +148,14 @@ for (let i = 0; i < 6; i++) {
   if (!(await verifyPublicDetail(detail, offerId))) {
     unavailable++;
     continue;
+  }
+  if (process.env.INSTAGRAM_COVERS === 'true' && String(candidate.image).startsWith('/tg/')) {
+    const cover = new URL('/ig-covers/'+assetName(candidate),config.siteUrl).href;
+    if (await verifyPublicImage(cover)) {
+      offer=candidate;
+      imageUrl=cover;
+      break;
+    }
   }
   const image = instagramImageUrl(candidate, config.siteUrl);
   if (!(await verifyPublicImage(image))) {

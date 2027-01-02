@@ -202,6 +202,12 @@ await writeRedirect("blog/top-5-chollos-julio", "/guias/detectar-chollos-reales/
 await writeRedirect("blog/mejores-chollos-julio-2025", "/guias/detectar-chollos-reales/");
 await writeFile(path.join(output, "CNAME"), "chollosaldia.com\n", "utf8");
 await writeFile(path.join(output, ".nojekyll"), "", "utf8");
+if (process.env.INSTAGRAM_COVERS !== 'false') {
+  try {
+    const {exportCovers}=await import('./instagram-cover.mjs');
+    await exportCovers(output);
+  } catch { console.warn('Instagram usará las fotos habituales en este despliegue.'); }
+}
 
 console.log(`Web estática preparada en ${output}`);
 console.log(`${historicalOfferCount} fichas históricas válidas conservadas fuera del sitemap activo.`);

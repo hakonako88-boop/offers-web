@@ -46,6 +46,7 @@ jobs:
           sparse-checkout: |
             /scripts/editorial-interest.mjs
             /scripts/instagram-publication.mjs
+            /scripts/instagram-design.mjs
             /scripts/sync-instagram.mjs
             /tests/instagram-*.test.mjs
             /data/offers.json
@@ -65,6 +66,7 @@ jobs:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_GRAPH_PROVIDER: ${{ vars.INSTAGRAM_GRAPH_PROVIDER || 'facebook' }}
           INSTAGRAM_CHECK_ONLY: ${{ github.event_name != 'schedule' }}
+          INSTAGRAM_COVERS: ${{ vars.INSTAGRAM_COVERS != 'false' }}
         run: |
           node scripts/sync-instagram.mjs
           if test -f data/instagram-publications.json && test -n "$(git status --porcelain -- data/instagram-publications.json)"; then

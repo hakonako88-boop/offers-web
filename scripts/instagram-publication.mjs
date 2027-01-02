@@ -1,6 +1,13 @@
 import { isGamingOffer } from './editorial-interest.mjs';
+import { coverTitle, tidy, saving, photoRef, offerTopic, shownPrice } from './instagram-design.mjs';
 
+import { createHash } from 'node:crypto';
 const TIME_ZONE = 'Europe/Madrid';
+
+export function assetName(o) {
+  const hash=createHash('sha256').update(JSON.stringify([publicOfferId(o),o.title,o.store,o.price,o.image,o.date,o.previousPrice,o.previous_price,o.priceCondition,o.coupon])).digest('hex');
+  return hash.slice(0,24)+'.jpg';
+}
 
 function compact(value = '') {
   return String(value).replace(/\s+/gu, ' ').trim();
@@ -38,6 +45,15 @@ function stamp(offer = {}) {
 export function selectInstagramOffer(offers = [], state = {}, { now = new Date(), siteUrl = 'https://chollosaldia.com' } = {}) {
   const publishedIds = new Set((state.published || []).map((entry) => String(entry.offerId || '')));
   const recentCutoff = now.getTime() - 72 * 60 * 60 * 1000;
+  const last = [...(state.published || [])].filter(p=>p.publishedAt && p.title)
+    .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))[0];
+  const repeated = o => {
+    if(!last) return 0;
+    const topic = offerTopic(o)[0];
+    const sameTopic = topic !== 'Compras' && topic === offerTopic(last)[0];
+    const sameShop = o.store && o.store === last.store;
+    return (sameTopic ? 3_600_000 : 0) + (sameShop ? 900_000 : 0);
+  };
   return offers
     .filter((offer) => {
       const id = publicOfferId(offer);
@@ -50,13 +66,13 @@ export function selectInstagramOffer(offers = [], state = {}, { now = new Date()
         && !offer.expired && !offer.removed && !offer.hidden
         && !/^(?:expired|deleted|rejected|inactive|sold_out)$/iu.test(compact(offer.status))
         && compact(offer.title).length >= 8
-        && compact(offer.price)
+        && shownPrice(offer.price)
         && instagramImageUrl(offer, siteUrl)
         && !/daily-summary|campaign/iu.test(String(offer.source || ''));
     })
     .sort((left, right) => {
-      const leftScore = offerDiscount(left) * 1_000 + stamp(left);
-      const rightScore = offerDiscount(right) * 1_000 + stamp(right);
+      const leftScore = offerDiscount(left) * 1_000 + stamp(left) - repeated(left);
+      const rightScore = offerDiscount(right) * 1_000 + stamp(right) - repeated(right);
       return rightScore - leftScore;
     })[0] || null;
 }
@@ -70,8 +86,13 @@ export function instagramPublicationWindow(state = {}, { now = new Date(), force
   const hour = Number(parts.hour);
   if (hour < 9 || hour >= 22) return { allowed: false, reason: 'quiet-hours' };
   const date = `${parts.year}-${parts.month}-${parts.day}`;
-  const today = (state.published || []).filter((entry) => String(entry.publishedAt || '').startsWith(date));
-  if (today.length >= 4) return { allowed: false, reason: 'daily-limit' };
+  const today = new Set((state.published || []).filter(entry=>{
+    const stamp = Date.parse(entry.publishedAt || '');
+    if (!Number.isFinite(stamp)) return false;
+    const local = new Intl.DateTimeFormat("sv-SE",{timeZone:TIME_ZONE}).format(stamp);
+    return local===date;
+  }).map((entry,i)=>entry.mediaId || "single-"+i));
+  if (today.size >= 4) return { allowed: false, reason: 'daily-limit' };
   const lastPublishedAt = Math.max(0, ...(state.published || []).map((entry) => Date.parse(entry.publishedAt || '') || 0));
   if (lastPublishedAt && now.getTime() - lastPublishedAt < 3 * 60 * 60 * 1000) {
     return { allowed: false, reason: 'publication-interval' };
@@ -84,23 +105,27 @@ export function instagramCaption(offer = {}, siteUrl = 'https://chollosaldia.com
   const title = compact(offer.title).slice(0, 150);
   const store = compact(offer.store || 'Tienda');
   const price = compact(offer.price);
-  const text = String(offer.text || '');
-  const previous = compact(offer.previousPrice || offer.previous_price || text.match(/Antes:\s*(\d[\d.,]*\s*€)/iu)?.[1] || '');
-  const discount = offerDiscount(offer);
-  const coupon = compact(offer.coupon || text.match(/Cup[oó]n:\s*([A-Z0-9-]{3,24})/iu)?.[1] || '');
+  const [topic,tip,tag] = offerTopic(offer);
+  const old = saving(offer);
+  const raw = tidy(offer.coupon);
+  const coupon = /^[A-Z0-9][A-Z0-9_-]{2,23}$/iu.test(raw) && (!offer.couponExpiresAt || Date.parse(offer.couponExpiresAt)>Date.now()) ? raw : "";
   const detailUrl = `${String(siteUrl).replace(/\/$/u, '')}/oferta/${encodeURIComponent(id)}/`;
-  const facts = [
-    `💶 Precio: ${price}`,
-    previous ? `📛 Antes: ${previous}` : '',
-    discount ? `📉 Descuento: -${discount}%` : '',
-    coupon ? `🎟️ Cupón: ${coupon}` : '',
-  ].filter(Boolean).join('\n');
+  const name=coverTitle(title);
+  const ref=photoRef(id);
+  const shopTag=store.replace(/[^\p{L}\p{N}]/gu,'');
   return [
-    `🔥 ${title}`,
-    facts,
-    '🔎 Abre chollosaldia.com/instagram y toca la foto del producto.',
-    `Ficha de la oferta: ${detailUrl}`,
+    name + " · " + price + (offer.store ? " en " + store : "") + (old ? "\n📛 Antes: "+old.before : ""),
+    "🔎 Abre chollosaldia.com/instagram y toca la foto del producto. Busca "+ref+".",
     'Publicidad · Enlace de afiliado',
-    `#ChollosAlDia #Ofertas #Chollos #${store.replace(/[^\p{L}\p{N}]/gu, '')}`,
-  ].join('\n\n').slice(0, 2_000);
+    [name !== title && !title.startsWith(name+" ·") ? title : "",
+      coupon ? "✂️ Código: "+coupon+" · comprueba las condiciones en la cesta." : "",
+      offer.priceCondition ? tidy(offer.priceCondition).slice(0,200) : ""].filter(Boolean).join("\n"),
+    tip,
+    "Ficha: "+detailUrl,
+    ["Guárdalo para comparar precios y sigue la cuenta si buscas más ofertas de "+topic.toLowerCase()+".",
+     "¿Con quién compartirías esta oferta? Envíale la foto y la referencia.",
+     "¿Qué modelo te gustaría que comparásemos la próxima vez? Te leemos en comentarios."
+    ][parseInt(ref.slice(-2),36)%3],
+    [...new Set(["#ChollosAlDia",tag,shopTag && "#"+shopTag])].filter(Boolean).join(" "),
+  ].filter(Boolean).join("\n\n").slice(0,2000);
 }

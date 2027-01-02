@@ -33,6 +33,7 @@ function simulate(t, mode) {
           return new Response('<article data-offer-id="'+result+'"></article>',{headers:{'content-type':'text/html'}});
         }
         if (opts.headers?.authorization) throw Error('Se envió autorización a la web');
+        if (pathname.startsWith('/ig-covers/')) return new Response('portada',{status:process.env.CASE==='cover-ok'?200:404,headers:{'content-type':'image/jpeg'}});
         if (pathname === '/tg/42.jpg') {
           if (process.env.CASE === 'next-404') return new Response('', {status:404});
           if (process.env.CASE === 'next-timeout') throw Error('timeout');
@@ -51,6 +52,7 @@ function simulate(t, mode) {
     await import('${entry.href}');
   `], { cwd, encoding:'utf8', env: {
     SystemRoot:process.env.SystemRoot, CASE:mode, INSTAGRAM_USER_ID:'42',
+    INSTAGRAM_COVERS:mode.startsWith("cover-")?"true":"false",
     GITHUB_STEP_SUMMARY:summary,
     INSTAGRAM_ACCESS_TOKEN:mode === 'missing' ? '' : 'no-revelar', INSTAGRAM_FORCE:'true',
     INSTAGRAM_CHECK_ONLY:String(mode === 'check'),
@@ -95,6 +97,15 @@ for (const mode of ['wrong', 'expired', 'duplicate', 'corrupt', 'failed']) {
     if (mode === 'expired') assert.match(r.log,/190/);
   });
 }
+test('usa la portada validada y conserva la foto cuando la portada no está publicada', t=>{
+  for (const mode of ["cover-ok","cover-404"]){
+    const r=simulate(t,mode);
+    assert.equal(r.status,0,r.log);
+    assert.match(r.log,/GET .*\/ig-covers\/[a-f0-9]{24}\.jpg/u);
+    assert.equal(r.log.includes('/tg/42.jpg'),mode==='cover-404');
+    assert.equal((r.log.match(/POST .*\/media_publish/gu)||[]).length,1);
+  }
+});
 test('solo guarda el envío confirmado después de comprobar la foto', t => {
   const r = simulate(t, 'ok');
   assert.equal(r.status, 0, r.log);

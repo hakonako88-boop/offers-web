@@ -3,6 +3,7 @@ import BrandLink from "../components/BrandLink";
 import { getDealById, dealHref } from "../lib/deals";
 import history from "../../data/instagram-publications.json";
 import "./instagram.css";
+import { photoRef } from "../../scripts/instagram-design.mjs";
 import PhotoFinder from "./PhotoFinder";
 import CouponCopy from "../components/CouponCopy";
 import { couponOptions } from "../../scripts/coupon-options.mjs";
@@ -43,13 +44,13 @@ export default function InstagramPage() {
     <header className="igHead"><BrandLink /><a href="/">Todas las ofertas →</a></header>
     <section className="igIntro">
       <h1>Ofertas de Instagram</h1>
-      <p>¿Qué foto te llamó la atención? Elige el producto del carrusel para consultar su precio, ver si tiene cupón y abrir la tienda.</p>
+      <p>Busca la referencia que empieza por CD o escribe el modelo. Si vienes de un carrusel, comprueba el número de foto y toca el producto para abrir su ficha.</p>
       <a className="igFollow" href="https://www.instagram.com/chollosaldia.esp/" target="_blank" rel="noopener noreferrer">Seguir a @chollosaldia.esp en Instagram ↗</a>
     </section>
     <p className="igNotice">Publicidad · Algunos enlaces generan comisión. Comprueba el precio final en la tienda.</p>
     {posts.length ? <PhotoFinder entries={posts.map(({deal,title,code})=>({
       store: deal.store, active: deal.active, hasCode: Boolean(code),
-      words: [title,deal.title,deal.category,deal.store,code].join(" ")
+      words: [photoRef(deal.id),title,deal.title,deal.category,deal.store,code].join(" ")
     }))}>
       {posts.map(({ deal, at, title, code, slide }, index) =>
         <li key={deal.id}>
@@ -57,7 +58,7 @@ export default function InstagramPage() {
             <div className="igPhoto"><img src={deal.imageUrl} alt="" loading={index < 3 ? "eager" : "lazy"} /></div>
             <div className="igInfo">
               <div className="igMeta"><b>{deal.store}</b><time dateTime={at}>{madrid.format(new Date(at))}</time></div>
-              {slide > 0 && <small className="igSlide">Foto {slide} del carrusel</small>}
+              <small className="igSlide">{slide > 0 ? "Foto "+slide+" · " : ""}Ref. {photoRef(deal.id)}</small>
               <h2>{title}</h2>
               <div className="igLine">
                 <strong>{deal.active ? euros.format(deal.price) : "Finalizada"}</strong>

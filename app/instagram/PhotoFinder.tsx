@@ -25,7 +25,7 @@ export default function PhotoFinder({ entries, children }: { entries: Entry[]; c
   const reset = () => { setQuery(""); setShop(""); setMode("all"); };
   return <>
     <div className="igFinder" role="search" aria-label="Buscar en las publicaciones de Instagram">
-      <input type="search" aria-label="Producto, modelo o cupón" placeholder="Busca producto, modelo o cupón" value={query} onChange={e=>setQuery(e.target.value)} />
+      <input type="search" aria-label="Referencia, modelo o cupón" placeholder="Busca referencia, modelo o cupón" value={query} onChange={e=>setQuery(e.target.value)} />
       <select aria-label="Tienda" value={shop} onChange={e=>setShop(e.target.value)}>
         <option value="">Todas las tiendas</option>
         {[...new Set(entries.map(e=>e.store))].sort().map(store=><option key={store} value={store}>{store}</option>)}
